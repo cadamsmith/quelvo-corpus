@@ -22,8 +22,10 @@ $corpus = (Resolve-Path "$PSScriptRoot\..\..").Path
 Set-Location $corpus
 $quelvo = Join-Path $corpus "quelvo"
 if (-not (Test-Path "$quelvo\src\Quelvo.Cli")) { throw "quelvo must be checked out at $quelvo." }
-# The forms' fields worth keeping. Not Username, which replay fills in at sign-in, nor Email; passwords never.
-$recordFields = "ReturnUrl,RememberMe,Name,Surname,Description,AllowAnonymous"
+# The forms' fields worth keeping, so the replayed creates do what the recorded ones did. Every value is the smoke
+# session's own invention (or upstream's public default admin name). Passwords are never kept: replay sends the same
+# placeholder to both sides, which still matches its confirmation.
+$recordFields = "ReturnUrl,RememberMe,Username,Name,Surname,Email,Description,AllowAnonymous,LinksUseGlobal"
 $env:QUELVO_HASH_KEY = if ($env:QUELVO_HASH_KEY) { $env:QUELVO_HASH_KEY } else { "quelvo-check-$([guid]::NewGuid())" }
 # Upstream's documented default administrator, which the app creates on its first start. Not a secret.
 $env:BONOBO_PASSWORD = "admin"
