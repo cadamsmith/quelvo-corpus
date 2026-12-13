@@ -6,11 +6,19 @@
 param([Parameter(Mandatory)][string]$BaseUrl)
 . "$PSScriptRoot\..\..\tools\smoke-common.ps1"
 
-function Get-Status([string]$url, $session = $null) {
-    $arguments = @{ Uri = $url; UseBasicParsing = $true; SkipHttpErrorCheck = $true; MaximumRedirection = 0 }
-    if ($session) { $arguments.WebSession = $session }
-    (Invoke-WebRequest @arguments).StatusCode
+# A response without following its redirect, with the session's cookies. Invoke-WebRequest throws on a redirect it may
+# not follow, so a plain HttpClient asks, as MarloweFleet's replay-stubs.ps1 does.
+function Get-Unfollowed([string]$url, $session = $null) {
+    $cookies = if ($session) { $session.Cookies } else { [System.Net.CookieContainer]::new() }
+    $client = [System.Net.Http.HttpClient]::new([System.Net.Http.HttpClientHandler]@{ AllowAutoRedirect = $false; CookieContainer = $cookies })
+    try {
+        $response = $client.GetAsync($url).GetAwaiter().GetResult()
+        [pscustomobject]@{ StatusCode = [int]$response.StatusCode; Content = $response.Content.ReadAsStringAsync().GetAwaiter().GetResult() }
+    }
+    finally { $client.Dispose() }
 }
+
+function Get-Status([string]$url, $session = $null) { (Get-Unfollowed $url $session).StatusCode }
 
 # Posts a form of the page at $path, its hidden fields with these values over them; returns the page it ends on.
 function Submit-Form([string]$path, [hashtable]$values, $session) {
@@ -23,7 +31,7 @@ $session = New-Object Microsoft.PowerShell.Commands.WebRequestSession
 
 # Anonymous: everything but the sign-in page sends you there. The first request also starts the app (its database is
 # created then), so when it fails, the error page's text says why: customErrors is off here.
-$first = Invoke-WebRequest -Uri "$BaseUrl/" -UseBasicParsing -SkipHttpErrorCheck -MaximumRedirection 0
+$first = Get-Unfollowed "$BaseUrl/"
 if ($first.StatusCode -ne 302) {
     $text = [regex]::Replace([System.Net.WebUtility]::HtmlDecode(($first.Content -replace '(?s)<(script|style)[^>]*>.*?</\1>', '')), '<[^>]+>', ' ')
     Write-Host (($text -replace '\s+', ' ').Trim() | ForEach-Object { $_.Substring(0, [Math]::Min(3000, $_.Length)) })
