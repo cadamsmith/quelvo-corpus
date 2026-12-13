@@ -1,6 +1,7 @@
 # Creates an app's database on LocalDB, serves its published site with IIS Express and runs its smoke.ps1.
 #   ./run-smoke.ps1 -App fat-controller-app -Site C:\temp\site -Database MarloweFleet
 # An app without a db folder creates its own database on first use (EF6 initializer): only an old copy is dropped.
+# -NoDatabase is for an app that brings its own (Bonobo's SQLite file): no LocalDB, and its connection strings are kept.
 param(
     [Parameter(Mandatory)][string]$App,
     [string]$AppFolder,         # folder holding smoke.ps1 and db/, relative to the repo root
@@ -15,26 +16,29 @@ param(
     [string]$RecorderTrace,     # file for its trace output
     [string]$RecordFields,      # its Quelvo.Recorder:KeepFields allow-list
     [string]$RecorderHashKey,   # its Quelvo.Recorder:HashKey (quelvo ADR 0038); unset is a random key
-    [switch]$Probe              # also run the probe handler's requests (recorder/probe.ps1)
+    [switch]$Probe,             # also run the probe handler's requests (recorder/probe.ps1)
+    [switch]$NoDatabase         # the app brings its own database: LocalDB is not used and connection strings are left
 )
 $ErrorActionPreference = "Stop"
 $appFolder = if ($AppFolder) { Resolve-Path (Join-Path $PSScriptRoot ".." $AppFolder) } else { Join-Path $PSScriptRoot $App }
 $dbFolder = Join-Path $appFolder "db"
 $server = "(localdb)\MSSQLLocalDB"
 
-sqllocaldb start MSSQLLocalDB | Out-Null
-$create = if (Test-Path $dbFolder) { "CREATE DATABASE [$Database];" } else { "" }
-sqlcmd -S $server -b -Q "IF DB_ID('$Database') IS NOT NULL BEGIN ALTER DATABASE [$Database] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [$Database]; END; $create"
-if ($LASTEXITCODE -ne 0) { throw "Could not reset the database $Database." }
-foreach ($script in Get-ChildItem $dbFolder -Filter *.sql -ErrorAction SilentlyContinue | Sort-Object Name) {
-    sqlcmd -S $server -d $Database -b -I -i $script.FullName
-    if ($LASTEXITCODE -ne 0) { throw "$($script.Name) failed." }
+if (-not $NoDatabase) {
+    sqllocaldb start MSSQLLocalDB | Out-Null
+    $create = if (Test-Path $dbFolder) { "CREATE DATABASE [$Database];" } else { "" }
+    sqlcmd -S $server -b -Q "IF DB_ID('$Database') IS NOT NULL BEGIN ALTER DATABASE [$Database] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [$Database]; END; $create"
+    if ($LASTEXITCODE -ne 0) { throw "Could not reset the database $Database." }
+    foreach ($script in Get-ChildItem $dbFolder -Filter *.sql -ErrorAction SilentlyContinue | Sort-Object Name) {
+        sqlcmd -S $server -d $Database -b -I -i $script.FullName
+        if ($LASTEXITCODE -ne 0) { throw "$($script.Name) failed." }
+    }
 }
 
 # The published Web.config has the Release transform applied; point it back at LocalDB.
 $configPath = Join-Path $Site "Web.config"
 $config = Get-Content $configPath -Raw
-$config = $config -replace '(?i)data source=[^;"&]+', 'data source=(localdb)\MSSQLLocalDB'
+if (-not $NoDatabase) { $config = $config -replace '(?i)data source=[^;"&]+', 'data source=(localdb)\MSSQLLocalDB' }
 $config = $config -replace '<customErrors[^>]*/>', '<customErrors mode="Off" />'
 # This runs over plain HTTP, so a sign-in cookie that demands SSL would never be accepted.
 $config = $config -replace 'requireSSL="true"', 'requireSSL="false"'

@@ -1,0 +1,11 @@
+{
+  // How `quelvo replay --sign-in` signs in to Bonobo (quelvo ADR 0038): the administrator the app creates on its first
+  // start. Its password comes from BONOBO_PASSWORD (upstream's documented default, set by record-and-replay.ps1) and
+  // the recorder's hash key from QUELVO_HASH_KEY.
+  "loginPath": "/Home/LogOn",
+  "userNameField": "Username",
+  "passwordField": "Password",
+  "extraFields": { "RememberMe": "false" },
+  "hashKeyVariable": "QUELVO_HASH_KEY",
+  "users": [ { "userName": "admin", "passwordVariable": "BONOBO_PASSWORD" } ]
+}
