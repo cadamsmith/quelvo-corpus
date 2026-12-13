@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{8FAF739D-1058-4240-9466-BCA5DB8525D4}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Chiro.Gap.ServiceContracts</RootNamespace>
+    <AssemblyName>Chiro.Gap.ServiceContracts</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <UseVSHostingProcess>true</UseVSHostingProcess>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DataContracts\ActieveAfdelingInfo.cs" />
+    <Compile Include="DataContracts\AfdelingDetail.cs" />
+    <Compile Include="DataContracts\AfdelingInfo.cs" />
+    <Compile Include="DataContracts\AfdelingsJaarInfo.cs" />
+    <Compile Include="DataContracts\AfdelingsJaarDetail.cs" />
+    <Compile Include="DataContracts\BivakAangifteInfo.cs" />
+    <Compile Include="DataContracts\BivakAangifteLijstInfo.cs" />
+    <Compile Include="DataContracts\CategorieInfo.cs" />
+    <Compile Include="DataContracts\CommunicatieDetail.cs" />
+    <Compile Include="DataContracts\CommunicatieInfo.cs" />
+    <Compile Include="DataContracts\CommunicatieTypeInfo.cs" />
+    <Compile Include="DataContracts\InschrijvingsVerzoek.cs" />
+    <Compile Include="DataContracts\LidOverzichtZonderAdres.cs" />
+    <Compile Include="DataContracts\GebruikersDetail.cs" />
+    <Compile Include="DataContracts\GebruikersInfo.cs" />
+    <Compile Include="DataContracts\GebruikersRecht.cs" />
+    <Compile Include="DataContracts\InschrijvingsVoorstel.cs" />
+    <Compile Include="DataContracts\DeelnemerInfo.cs" />
+    <Compile Include="DataContracts\GroepsWerkJaarDetail.cs" />
+    <Compile Include="DataContracts\LandInfo.cs" />
+    <Compile Include="DataContracts\LedenProbleemInfo.cs" />
+    <Compile Include="DataContracts\NieuwePersoonDetails.cs" />
+    <Compile Include="DataContracts\PersoonLidGebruikersInfo.cs" />
+    <Compile Include="DataContracts\PersoonsWijziging.cs" />
+    <Compile Include="DataContracts\PlaatsInfo.cs" />
+    <Compile Include="DataContracts\FunctieInfo.cs" />
+    <Compile Include="DataContracts\FunctieProbleemInfo.cs" />
+    <Compile Include="DataContracts\GezinInfo.cs" />
+    <Compile Include="DataContracts\GroepDetail.cs" />
+    <Compile Include="DataContracts\LidAfdelingInfo.cs" />
+    <Compile Include="DataContracts\LidOverzicht.cs" />
+    <Compile Include="DataContracts\OfficieleAfdelingDetail.cs" />
+    <Compile Include="DataContracts\IDPersEnGP.cs" />
+    <Compile Include="DataContracts\PersoonInfo.cs" />
+    <Compile Include="DataContracts\PersoonLidInfo.cs" />
+    <Compile Include="DataContracts\FunctieDetail.cs" />
+    <Compile Include="DataContracts\PersoonOverzicht.cs" />
+    <Compile Include="DataContracts\PersoonsAdresInfo.cs" />
+    <Compile Include="DataContracts\StraatInfo.cs" />
+    <Compile Include="DataContracts\DeelnemerDetail.cs" />
+    <Compile Include="DataContracts\UitstapOverzicht.cs" />
+    <Compile Include="DataContracts\UitstapInfo.cs" />
+    <Compile Include="DataContracts\WerkJaarInfo.cs" />
+    <Compile Include="DataContracts\WoonPlaatsInfo.cs" />
+    <Compile Include="DataContracts\BewonersInfo.cs" />
+    <Compile Include="DataContracts\GroepInfo.cs" />
+    <Compile Include="DataContracts\LidInfo.cs" />
+    <Compile Include="DataContracts\PersoonDetail.cs" />
+    <Compile Include="FaultContracts\BestaatAlFault.cs" />
+    <Compile Include="FaultContracts\FoutNummerFault.cs" />
+    <Compile Include="FaultContracts\OngeldigObjectFault.cs" />
+    <Compile Include="FaultContracts\BlokkerendeObjectenFault.cs" />
+    <Compile Include="FaultContracts\GapFault.cs" />
+    <Compile Include="IDbHacksService.cs" />
+    <Compile Include="IGebruikersService.cs" />
+    <Compile Include="IGelieerdePersonenService.cs" />
+    <Compile Include="IGroepenService.cs" />
+    <Compile Include="IHelloService.cs" />
+    <Compile Include="ILedenService.cs" />
+    <Compile Include="IUitstappenService.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Chiro.Cdf.Validation\Chiro.Cdf.Validation.csproj">
+      <Project>{B55EDF1F-DE3F-4E00-A359-0D56BE67E197}</Project>
+      <Name>Chiro.Cdf.Validation</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Chiro.Gap.Domain\Chiro.Gap.Domain.csproj">
+      <Project>{65D1DB34-9F12-48C6-88F8-3943E5A4609B}</Project>
+      <Name>Chiro.Gap.Domain</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="ClassDiagram1.cd" />
+  </ItemGroup>
+  <ItemGroup>
+    <CodeAnalysisDictionary Include="..\CustomDictionary.xml">
+      <Link>CustomDictionary.xml</Link>
+    </CodeAnalysisDictionary>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

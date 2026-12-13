@@ -1,0 +1,11 @@
+# GitHub Actions updates only. No NuGet updates: the legacy apps must stay legacy, and the migrated apps are a
+# record of what a migration produced (quelvo ADR 0020).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

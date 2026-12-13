@@ -1,0 +1,26 @@
+﻿@model JoinRpg.Web.Models.Print.PrintCharacterViewModel[]
+
+@{
+  Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>@Model.First().ProjectName</title>
+    <link href="~/Content/Print.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,700,700i&amp;subset=cyrillic" rel="stylesheet" />
+</head>
+<body>
+
+    @foreach (var item in Model)
+    {
+
+        @Html.Partial("CharacterListHeader", item)
+        @Html.Partial("_CharacterHandout", item.Handouts)
+        @Html.Partial("PrintCharacter", item)
+    }
+
+</body>
+</html>

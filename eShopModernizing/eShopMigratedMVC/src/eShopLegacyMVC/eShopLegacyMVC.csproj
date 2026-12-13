@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Properties/AssemblyInfo.cs keeps version 1.0.0.0 and the log4net attribute. The assembly name and
+         version are written into the /api/files BinaryFormatter payload, so neither may change. -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AssemblyName>eShopLegacyMVC</AssemblyName>
+    <RootNamespace>eShopLegacyMVC</RootNamespace>
+    <!-- Off on purpose: with nullable on, MVC treats every non-nullable reference property as [Required],
+         and the forms never post PictureUri, CatalogBrand or CatalogType. -->
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- /api/files still answers with a BinaryFormatter payload: see MIGRATION-LOG.md and quelvo ADR 0014. -->
+    <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\eShopLegacy.Utilities\eShopLegacy.Utilities.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="11.0.2" />
+    <PackageReference Include="EntityFramework" Version="6.5.2" />
+    <PackageReference Include="LigerShark.WebOptimizer.Core" Version="3.0.477" />
+    <PackageReference Include="log4net" Version="3.6.0" />
+    <PackageReference Include="Microsoft.ApplicationInsights.AspNetCore" Version="2.23.0" />
+    <PackageReference Include="Microsoft.EntityFramework.SqlServer" Version="6.5.2" />
+    <!-- Microsoft.Data.SqlClient 6.1.4, from Microsoft.EntityFramework.SqlServer, pulls 9.0.11, which has known vulnerabilities. -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Read at run time from the app's folder, as legacy read them from the site root. Not under wwwroot: never served. -->
+    <None Update="log4Net.xml" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Models\Infrastructure\*.sql" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Setup\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

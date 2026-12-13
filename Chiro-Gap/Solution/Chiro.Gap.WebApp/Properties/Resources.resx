@@ -1,0 +1,426 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AfdelingenAanpassen" xml:space="preserve">
+    <value>Afdeling(en) bewerken</value>
+  </data>
+  <data name="AfdelingNietLeeg" xml:space="preserve">
+    <value>De geselecteerde afdeling bevat leden of leiding, en kan dus niet verwijderd worden.</value>
+  </data>
+  <data name="AfdelingsCodeBestaatAl" xml:space="preserve">
+    <value>Er bestaat al een afdeling met code '{0}': '{1}'.</value>
+  </data>
+  <data name="AfdelingsNaamBestaatAl" xml:space="preserve">
+    <value>Er bestaat al een afdeling met die naam: '{1}' ('{0}').</value>
+  </data>
+  <data name="AlgemeneValidatieFout" xml:space="preserve">
+    <value>De opgegeven waarde voldoet niet aan de voorwaarden.</value>
+  </data>
+  <data name="CategorieCodeBestaatAl" xml:space="preserve">
+    <value>Er bestaat al een categorie met code '{0}': '{1}'.</value>
+    <comment>Parameters: 0 - code, 1 - naam</comment>
+  </data>
+  <data name="CategorieNaamBestaatAl" xml:space="preserve">
+    <value>Er bestaat al een categorie met die naam: '{1}' ('{0}').</value>
+  </data>
+  <data name="GeenCategorieenFout" xml:space="preserve">
+    <value>Je hebt nog geen categorieën, dus kun je er ook geen mensen in stoppen. Maak categorieën aan op het tabblad 'Groep'.</value>
+  </data>
+  <data name="FormatValidatieFout" xml:space="preserve">
+    <value>De waarde voor {0} voldoet niet aan de verplichte structuur: {1}</value>
+    <comment>Parameters: 0 = inputcontrol, 1 = formatvoorbeeld</comment>
+  </data>
+  <data name="FunctieCodeBestaatAl" xml:space="preserve">
+    <value>Je groep heeft al een functie met code '{0}': '{1}'.</value>
+    <comment>Parameters: 0 - code, 1 - naam</comment>
+  </data>
+  <data name="FunctieMeerdereKeren" xml:space="preserve">
+    <value>Er zijn &lt;a href='{3}'&gt;{2} ingeschreven personen&lt;/a&gt; met de functie {0} ({1}), en er mag er zo maar één zijn.</value>
+  </data>
+  <data name="FunctieNaamBestaatAl" xml:space="preserve">
+    <value>Je groep heeft al een functie met die naam: '{1}' ('{0}').</value>
+  </data>
+  <data name="FunctieOntbreekt" xml:space="preserve">
+    <value>Er is nog &lt;a href='{2}'&gt;niemand&lt;/a&gt; met de functie {0} ({1}). &lt;a href='{3}'&gt;Gelieve deze functie toe te kennen&lt;/a&gt;.</value>
+  </data>
+  <data name="FunctieTeVeel" xml:space="preserve">
+    <value>Er zijn &lt;a href='{4}'&gt;te veel leden&lt;/a&gt; met de functie {0} ({1}).  Huidig aantal: {2}, verplicht maximum: {3}.</value>
+  </data>
+  <data name="FunctieTeWeinig" xml:space="preserve">
+    <value>Er zijn &lt;a href='{4}'&gt;te weinig ingeschreven personen&lt;/a&gt; met de functie {0} ({1}).  Huidig aantal: {2}, verplicht minimum: {3}.</value>
+  </data>
+  <data name="GeenActieveAfdelingen" xml:space="preserve">
+    <value>Er zijn geen afdelingen geactiveerd voor dit werkjaar.  Pas eerst je &lt;a href='{0}'&gt;afdelingsverdeling&lt;/a&gt; aan.</value>
+  </data>
+  <data name="GroepsInstellingenTitel" xml:space="preserve">
+    <value>Groepsinstellingen</value>
+  </data>
+  <data name="LidGegevens" xml:space="preserve">
+    <value>inschrijvingsgegevens</value>
+  </data>
+  <data name="IngeschrevenFeedback" xml:space="preserve">
+    <value>De persoon is nu ingeschreven in je groep.  Voor het einde van zijn/haar probeerperiode kan je hem/haar opnieuw uitschrijven zonder kosten.</value>
+  </data>
+  <data name="MultiIngeschrevenFeedback" xml:space="preserve">
+    <value>De personen zijn nu ingeschreven in je groep.</value>
+  </data>
+  <data name="InschrijvenMisluktFout" xml:space="preserve">
+    <value>Er is iets foutgelopen, de persoon kon niet worden ingeschreven.</value>
+  </data>
+  <data name="MultiInschrijvenMisluktFout" xml:space="preserve">
+    <value>Er is iets foutgelopen, niet alle personen konden worden ingeschreven.</value>
+  </data>
+  <data name="NiemandGeselecteerdFout" xml:space="preserve">
+    <value>Je hebt nog niemand geselecteerd, dus kun je die actie niet uitvoeren</value>
+  </data>
+  <data name="NieuweAfdelingTitel" xml:space="preserve">
+    <value>Nieuwe afdeling</value>
+  </data>
+  <data name="NieuwePersoonTitel" xml:space="preserve">
+    <value>Nieuwe persoon</value>
+  </data>
+  <data name="Overzicht" xml:space="preserve">
+    <value>overzicht</value>
+  </data>
+  <data name="WijzigingenOpgeslagenFeedback" xml:space="preserve">
+    <value>De wijzigingen zijn opgeslagen</value>
+  </data>
+  <data name="WoontDaarAl" xml:space="preserve">
+    <value>Deze persoon woont al op het gevraagde adres.</value>
+  </data>
+  <data name="WijzigingenNietOpgeslagenFout" xml:space="preserve">
+    <value>Er is iets foutgelopen, de wijzigingen zijn niet opgeslagen</value>
+  </data>
+  <data name="OnbestaandeActieFeedback" xml:space="preserve">
+    <value>Er bestaat zo geen actie om uit te voeren op een selectie personen.</value>
+  </data>
+  <data name="OngeldigeGeboorteJarenVoorAfdeling" xml:space="preserve">
+    <value>Er is iets mis met de geboortejaren. Staan ze overal in de juiste volgorde? Let er ook op dat je geen kleuters mag aansluiten bij de Chiro.</value>
+  </data>
+  <data name="FunctiesBewerkenTitel" xml:space="preserve">
+    <value>Functies bewerken</value>
+  </data>
+  <data name="GegevensOpvragenMisluktFout" xml:space="preserve">
+    <value>Er is iets foutgelopen toen we de gegevens wilden opvragen.</value>
+  </data>
+  <data name="LidActiefGemaakt" xml:space="preserve">
+    <value>Lid is opnieuw op actief gezet.</value>
+  </data>
+  <data name="LidNonActiefGemaakt" xml:space="preserve">
+    <value>Lid is op non-actief gezet.</value>
+  </data>
+  <data name="GroepNietBijGroepsWerKjaar" xml:space="preserve">
+    <value>Het gegeven groepswerkjaar hoort niet bij de gegeven groeps.</value>
+  </data>
+  <data name="GroepPlaatsDefault" xml:space="preserve">
+    <value />
+  </data>
+  <data name="GroepsnaamDefault" xml:space="preserve">
+    <value>Nog geen Chirogroep geselecteerd</value>
+  </data>
+  <data name="StamNrDefault" xml:space="preserve">
+    <value>---/----</value>
+  </data>
+  <data name="WerkJaarInOvergang" xml:space="preserve">
+    <value>De &lt;a href='{2}'&gt;overgang&lt;/a&gt; naar werkjaar {0}-{1} moet nog gebeuren.</value>
+  </data>
+  <data name="BivakAangifteNogInTeVullen" xml:space="preserve">
+    <value>Je moet je bivakaangifte nog &lt;a href='{0}'&gt;invullen&lt;/a&gt;.</value>
+  </data>
+  <data name="BeideNogInvullenOpBivakAangifte" xml:space="preserve">
+    <value>Je moet de contactpersoon en het adres nog invullen van je bivak &lt;a href='{1}'&gt; {0} &lt;/a&gt;.</value>
+  </data>
+  <data name="PersoonNogInvullenOpBivakAangifte" xml:space="preserve">
+    <value>Je moet de contactpersoon nog invullen van je bivak &lt;a href='{1}'&gt; {0} &lt;/a&gt;.</value>
+  </data>
+  <data name="AdresNogInvullenOpBivakAangifte" xml:space="preserve">
+    <value>Je moet het adres nog invullen van je bivak &lt;a href='{1}'&gt; {0} &lt;/a&gt;.</value>
+  </data>
+  <data name="FunctiesVan" xml:space="preserve">
+    <value>Functies van {0}</value>
+  </data>
+  <data name="FoutToggleNaarKind" xml:space="preserve">
+    <value>Je kon van deze persoon geen lid maken.  Misschien is er geen geschikte afdeling? Controleer eventueel de geboortedatum en/of Chiroleeftijd.</value>
+  </data>
+  <data name="FoutToggleNaarLeiding" xml:space="preserve">
+    <value>Je kon van deze persoon geen leid(st)er maken.  Misschien is de persoon nog te jong? Controleer eventueel de geboortedatum en/of Chiroleeftijd.</value>
+  </data>
+  <data name="AfdelingsLijstTitel" xml:space="preserve">
+    <value>{0} {1}-{2}</value>
+    <comment>Bijv: rakwi's 2010-2011</comment>
+  </data>
+  <data name="LedenOverzicht" xml:space="preserve">
+    <value>Ingeschreven personen {0}-{1}</value>
+  </data>
+  <data name="ProbeerLeden" xml:space="preserve">
+    <value>Leden en leiding in probeerperiode</value>
+  </data>
+  <data name="LijstAlles" xml:space="preserve">
+    <value>Alle filters opheffen</value>
+  </data>
+  <data name="LijstLeidingZonderEmail" xml:space="preserve">
+    <value>Leiding zonder e-mailadres</value>
+  </data>
+  <data name="LijstOntbrekendAdres" xml:space="preserve">
+    <value>Ingeschreven zonder adres</value>
+  </data>
+  <data name="LijstOntbrekendTelefoonNummer" xml:space="preserve">
+    <value>Ingeschreven zonder telefoonnummer</value>
+  </data>
+  <data name="LijstProbeerLeden" xml:space="preserve">
+    <value>Leden en leiding in instapperiode</value>
+  </data>
+  <data name="LijstVerjaardagen" xml:space="preserve">
+    <value>Verjaardagslijst</value>
+  </data>
+  <data name="AfdelingBestondNiet" xml:space="preserve">
+    <value>De gevraagde afdeling bestond niet in het werkjaar {0}-{1}.</value>
+  </data>
+  <data name="LedenZonderAdres" xml:space="preserve">
+    <value>Je moet het adres nog aanvullen van &lt;a href='{1}'&gt;{0} ingeschreven personen&lt;/a&gt;.</value>
+  </data>
+  <data name="LedenZonderTelefoonNummer" xml:space="preserve">
+    <value>Je moet het telefoonnummer nog invoeren van &lt;a href='{1}'&gt;{0} ingeschreven personen&lt;/a&gt;.</value>
+  </data>
+  <data name="LeidingZonderEmail" xml:space="preserve">
+    <value>Je moet het e-mailadres van &lt;a href='{1}'&gt;{0} leid(st)ers&lt;/a&gt; nog invoeren.</value>
+  </data>
+  <data name="Belgie" xml:space="preserve">
+    <value>België</value>
+    <comment>Standaardland voor adressen</comment>
+  </data>
+  <data name="NieuweUitstap" xml:space="preserve">
+    <value>Nieuwe uitstap</value>
+  </data>
+  <data name="Uitstappen" xml:space="preserve">
+    <value>Uitstappen</value>
+  </data>
+  <data name="RangeError" xml:space="preserve">
+    <value>{0} is beperkt van {1} tot {2}.</value>
+  </data>
+  <data name="GeenUitstappenFout" xml:space="preserve">
+    <value>Je hebt nog geen uitstappen geregistreerd waarvoor je deelnemers kunt inschrijven.</value>
+  </data>
+  <data name="UitstapInschrijving" xml:space="preserve">
+    <value>Inschrijven voor uitstap/bivak</value>
+  </data>
+  <data name="AfdelingsLinkTitel" xml:space="preserve">
+    <value>Toon leden/leiding uit afdeling {0}</value>
+  </data>
+  <data name="DeelnemersToegevoegdFeedback" xml:space="preserve">
+    <value>De perso(o)n(en) werd(en) ingeschreven voor de uitstap '{0}'.</value>
+  </data>
+  <data name="DeelnemerBewerken" xml:space="preserve">
+    <value>Deelnemersinformatie {0} {1}</value>
+  </data>
+  <data name="DeelnemerUitgeschreven" xml:space="preserve">
+    <value>De geselecteerde deelnemer werd uitgeschreven</value>
+  </data>
+  <data name="GeenAdresVoorBivak" xml:space="preserve">
+    <value>Je hebt nog geen adres ingevuld voor je bivakplaats. </value>
+  </data>
+  <data name="GeenContactVoorBivak" xml:space="preserve">
+    <value>Je hebt nog geen contactpersoon aangeduid. </value>
+  </data>
+  <data name="GeenBivak" xml:space="preserve">
+    <value>Je hebt nog geen bivak geregistreerd voor dit werkjaar</value>
+  </data>
+  <data name="LedenUitgeschreven" xml:space="preserve">
+    <value>De geselecteerde leden werden uitgeschreven.</value>
+  </data>
+  <data name="GebruikersOverzicht" xml:space="preserve">
+    <value>Gebruikersrechten</value>
+  </data>
+  <data name="UitstapVerwijderd" xml:space="preserve">
+    <value>De uitstap is verwijderd</value>
+  </data>
+  <data name="VanTotUitstap" xml:space="preserve">
+    <value>Je uitstap eindigt voor hij begint, heb je de data omgedraaid?</value>
+  </data>
+  <data name="UitstapVerwijderenFout" xml:space="preserve">
+    <value>De uitstap kon niet verwijderd worden</value>
+  </data>
+  <data name="MinimumLeeftijd" xml:space="preserve">
+    <value>Je mag geen kleuters aansluiten bij de Chiro.</value>
+  </data>
+  <data name="ContactMoetNieuwsBriefKrijgen" xml:space="preserve">
+    <value>Om {0} contactpersoon te maken, moet je een van {1} e-mailadressen inschrijven voor de nieuwsbrief.</value>
+  </data>
+  <data name="EmailVoorContactOntbreekt" xml:space="preserve">
+    <value>{0} heeft geen e-mailadres. Om {1} contactpersoon te maken, moet je {1} een e-mailadres geven, en {1} met dat e-mailadres inschrijven voor de nieuwsbrief.</value>
+  </data>
+  <data name="PersonenInschrijven" xml:space="preserve">
+    <value>Personen inschrijven</value>
+  </data>
+  <data name="VoorstelNieuweLedenMislukt" xml:space="preserve">
+    <value>Er is iets foutgegaan bij het laden van de volledige ledenlijst. Het nieuwe werkjaar is aangemaakt, maar er zijn nog geen leden overgezet.
+Je kunt dit nog steeds doen door onder 'leden' te klikken op het vorige werkjaar. Daar selecteer je diegenen die opnieuw lid wilt maken, en kies je 'inschrijven' onder 'acties'.</value>
+  </data>
+  <data name="AfdelingKindVerplicht" xml:space="preserve">
+    <value>Afdeling is verplicht.</value>
+  </data>
+  <data name="AfdelingNietBeschikbaar" xml:space="preserve">
+    <value>Leeftijd valt buiten afdelingsverdeling.</value>
+  </data>
+  <data name="GeboorteDatumOntbreekt" xml:space="preserve">
+    <value>Geboortedatum ontbreekt.</value>
+  </data>
+  <data name="LidWasAlIngeschreven" xml:space="preserve">
+    <value>Was al ingeschreven.</value>
+  </data>
+  <data name="OnbekendGeslacht" xml:space="preserve">
+    <value>Onbekend geslacht.</value>
+  </data>
+  <data name="OnverwachteFout" xml:space="preserve">
+    <value>Onverwachte fout.</value>
+  </data>
+  <data name="PersoonOverleden" xml:space="preserve">
+    <value>Persoon is overleden.</value>
+  </data>
+  <data name="GroepInactief" xml:space="preserve">
+    <value>Je groep is inactief.</value>
+  </data>
+  <data name="LidAdresOntbreekt" xml:space="preserve">
+    <value>Adres is verplicht.</value>
+  </data>
+  <data name="TelefoonNummerOntbreekt" xml:space="preserve">
+    <value>Telefoonnummer ontbreekt.</value>
+  </data>
+  <data name="EmailVoorLeidingOntbreekt" xml:space="preserve">
+    <value>E-mailadres voor leiding verplicht.</value>
+  </data>
+  <data name="WaaromWeLidgegevensVragen" xml:space="preserve">
+    <value>Sommige personen kunnen niet ingeschreven worden omdat hun gegevens niet volledig zijn. We vragen dat ieder lid een geboortedatum, geslacht, adres en telefoonnummer heeft, en iedere leid(st)er ook een e-mailadres. Op die manier kunnen we makkelijk contact opnemen bij noodgevallen. Pas dat aan op hun persoonlijke fiche en probeer opnieuw.</value>
+  </data>
+  <data name="AdresLokalen" xml:space="preserve">
+    <value>Adres van de lokalen</value>
+  </data>
+  <data name="OngeldigEmailAdres" xml:space="preserve">
+    <value>Dit e-mailadres werd niet aanvaard.</value>
+  </data>
+  <data name="VerzekeringBestaatAl" xml:space="preserve">
+    <value>Dit lid is al verzekerd voor dit werkjaar.</value>
+  </data>
+  <data name="LedenMetVerdachteEmail" xml:space="preserve">
+    <value>Het ingevuld mailadres van &lt;a href='{1}'&gt;{0} leden&lt;/a&gt; is verdacht. (Je herkent hen op het tabblad Ingeschreven en op persoonlijke fiches aan het icoontje voor hun adres.)</value>
+  </data>
+  <data name="LijstLedenMetVerdachteEmail" xml:space="preserve">
+    <value>Leden met verdacht mailadres</value>
+  </data>
+</root>

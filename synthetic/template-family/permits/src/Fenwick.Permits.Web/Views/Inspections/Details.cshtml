@@ -1,0 +1,66 @@
+@model Fenwick.Permits.Web.Data.Inspection
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Inspection</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Permit.PermitNumber)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Permit.PermitNumber)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ScheduledFor)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ScheduledFor)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.InspectorUserName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.InspectorUserName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Outcome)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Outcome)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CompletedOn)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CompletedOn)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Notes)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Notes)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.InspectionId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

@@ -1,0 +1,719 @@
+﻿<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.2\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{5DCEAB4C-2E06-4A3A-BADD-EC2680DB6B54}</ProjectGuid>
+    <!-- <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids> -->
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Carrotware.CMS.UI.Components</RootNamespace>
+    <AssemblyName>Carrotware.CMS.UI.Components</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.4\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.4\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.3.0\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.3.0\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.4\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.2.3\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.4.2.3\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.4.2.3\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.4.2.3\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.4.2.3\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.1\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Web.Infrastructure">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="adminHelp.js" />
+    <EmbeddedResource Include="feed.png" />
+    <EmbeddedResource Include="TopMenu.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Global.asax" />
+    <Content Include="Views\web.config" />
+    <Content Include="Web.config" />
+    <None Include="packages.config" />
+    <EmbeddedResource Include="Views\Shared\_paged_comments.cshtml" />
+    <EmbeddedResource Include="Views\Shared\_paged_data.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AdminScriptInfo.cs" />
+    <Compile Include="AdvContentModel.cs" />
+    <Compile Include="BaseCmsComponent.cs" />
+    <Compile Include="BaseToolboxComponent.cs" />
+    <Compile Include="BaseTwoPartCmsComponent.cs" />
+    <Compile Include="BreadCrumbNavigation.cs" />
+    <Compile Include="CarrotCakeAreaReg.cs" />
+    <Compile Include="CarrotCakeHtml.cs" />
+    <Compile Include="ChildNavigation.cs" />
+    <Compile Include="CmsSkin.cs" />
+    <Compile Include="ContentPageComponents.cs" />
+    <Compile Include="ContentPlainText.cs" />
+    <Compile Include="ContentRichText.cs" />
+    <Compile Include="ContentSnippetText.cs" />
+    <Compile Include="Controllers\FormsController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="ControlUtilities.cs" />
+    <Compile Include="EmailEscapeInBody.cs" />
+    <Compile Include="ICmsComponent.cs" />
+    <Compile Include="IFrameWidgetWrapper.cs" />
+    <Compile Include="IPagedContent.cs" />
+    <Compile Include="ListInBody.cs" />
+    <Compile Include="LiteralMessage.cs" />
+    <Compile Include="Models\PagedCommentSettings.cs" />
+    <Compile Include="Models\PagedDataSettings.cs" />
+    <Compile Include="MostRecentUpdated.cs" />
+    <Compile Include="MultiLevelNavigation.cs" />
+    <Compile Include="OpenGraph.cs" />
+    <Compile Include="PagedComments.cs" />
+    <Compile Include="PagedDataSummary.cs" />
+    <Compile Include="PostCalendar.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SecondLevelNavigation.cs" />
+    <Compile Include="SimpleList.cs" />
+    <Compile Include="SpecialFormModels.cs" />
+    <Compile Include="SpecialForms.cs" />
+    <Compile Include="SpecialFormsBase.cs" />
+    <Compile Include="StringVirtualFile.cs" />
+    <Compile Include="TopLevelNavigation.cs" />
+    <Compile Include="TwoLevelNavigation.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Views\Shared\_form_contact.cshtml" />
+    <EmbeddedResource Include="Views\Shared\_form_loginout.cshtml" />
+    <EmbeddedResource Include="Views\Shared\_TextZone.cshtml" />
+    <EmbeddedResource Include="Views\Shared\_WidgetWrapper.cshtml" />
+    <EmbeddedResource Include="Views\Shared\_WidgetZone.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="compilerconfig.json" />
+    <None Include="compilerconfig.json.defaults">
+      <DependentUpon>compilerconfig.json</DependentUpon>
+    </None>
+    <None Include="editor\advedit.amethystorchid.less" />
+    <None Include="editor\advedit.blueizis.less" />
+    <None Include="editor\advedit.classic.less" />
+    <None Include="editor\advedit.frenchblue.less" />
+    <None Include="editor\advedit.mosaicblue.less" />
+    <None Include="editor\advedit.plum.less" />
+    <None Include="editor\advedit.quetzalgreen.less" />
+    <None Include="editor\advedit.rust.less" />
+    <None Include="editor\_colors.less" />
+    <None Include="editor\_edit-notifier.less" />
+    <None Include="skins\filebrowse.amethystorchid.less" />
+    <None Include="skins\filebrowse.blueizis.less" />
+    <None Include="skins\filebrowse.classic.less" />
+    <None Include="skins\filebrowse.frenchblue.less" />
+    <None Include="skins\filebrowse.mauve.less" />
+    <None Include="skins\filebrowse.mosaicblue.less" />
+    <None Include="skins\filebrowse.plum.less" />
+    <None Include="skins\filebrowse.quetzalgreen.less" />
+    <None Include="skins\filebrowse.rust.less" />
+    <None Include="skins\filebrowse.sandstone.less" />
+    <None Include="skins\filebrowse.sugaralmond.less" />
+    <None Include="skins\logon.amethystorchid.less" />
+    <None Include="skins\logon.blueizis.less" />
+    <None Include="skins\logon.classic.less" />
+    <None Include="skins\logon.frenchblue.less" />
+    <None Include="skins\logon.mauve.less" />
+    <None Include="skins\logon.mosaicblue.less" />
+    <None Include="skins\logon.plum.less" />
+    <None Include="skins\logon.quetzalgreen.less" />
+    <None Include="skins\logon.rust.less" />
+    <None Include="skins\logon.sandstone.less" />
+    <None Include="skins\logon.sugaralmond.less" />
+    <None Include="skins\main.amethystorchid.less" />
+    <None Include="skins\main.blueizis.less" />
+    <None Include="skins\main.classic.less" />
+    <None Include="skins\main.frenchblue.less" />
+    <None Include="skins\main.mauve.less" />
+    <None Include="skins\main.mosaicblue.less" />
+    <None Include="skins\main.plum.less" />
+    <None Include="skins\main.quetzalgreen.less" />
+    <None Include="skins\main.rust.less" />
+    <None Include="editor\notify.amethystorchid.less" />
+    <None Include="editor\notify.blueizis.less" />
+    <None Include="editor\notify.classic.less" />
+    <None Include="editor\notify.frenchblue.less" />
+    <None Include="editor\notify.mosaicblue.less" />
+    <None Include="editor\notify.plum.less" />
+    <None Include="editor\notify.quetzalgreen.less" />
+    <None Include="editor\notify.rust.less" />
+    <None Include="skins\main.sandstone.less" />
+    <None Include="skins\main.sugaralmond.less" />
+    <None Include="skins\popup.amethystorchid.less" />
+    <None Include="skins\popup.blueizis.less" />
+    <None Include="skins\popup.classic.less" />
+    <None Include="skins\popup.frenchblue.less" />
+    <None Include="skins\popup.mauve.less" />
+    <None Include="skins\popup.mosaicblue.less" />
+    <None Include="skins\popup.plum.less" />
+    <None Include="skins\popup.quetzalgreen.less" />
+    <None Include="skins\popup.rust.less" />
+    <None Include="skins\popup.sandstone.less" />
+    <None Include="skins\popup.sugaralmond.less" />
+    <None Include="skins\_colors.less" />
+    <None Include="skins\_common.less" />
+    <None Include="skins\_fauxstrap.less" />
+    <None Include="skins\_filebrowser.less" />
+    <None Include="skins\_logon-window.less" />
+    <None Include="skins\_logon.less" />
+    <None Include="skins\_main-popup.less" />
+    <None Include="skins\_main-window.less" />
+    <None Include="skins\_main.less" />
+    <None Include="skins\_popup.less" />
+    <None Include="skins\_TableStyles.less" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="editor\images\ui-bg_hexagon_90_eeeeee_12x10.png" />
+    <Content Include="editor\images\ui-icons_222222_256x240.png" />
+    <Content Include="editor\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="editor\images\ui-icons_333333_256x240.png" />
+    <Content Include="editor\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="editor\images\ui-icons_efefef_256x240.png" />
+    <Content Include="editor\advedit.amethystorchid.css">
+      <DependentUpon>advedit.amethystorchid.less</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.amethystorchid.min.css">
+      <DependentUpon>advedit.amethystorchid.css</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.blueizis.css">
+      <DependentUpon>advedit.blueizis.less</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.blueizis.min.css">
+      <DependentUpon>advedit.blueizis.css</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.classic.css">
+      <DependentUpon>advedit.classic.less</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.classic.min.css">
+      <DependentUpon>advedit.classic.css</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.frenchblue.css">
+      <DependentUpon>advedit.frenchblue.less</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.frenchblue.min.css">
+      <DependentUpon>advedit.frenchblue.css</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.mauve.css">
+      <DependentUpon>advedit.mauve.less</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.mauve.min.css">
+      <DependentUpon>advedit.mauve.css</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.mosaicblue.css">
+      <DependentUpon>advedit.mosaicblue.less</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.mosaicblue.min.css">
+      <DependentUpon>advedit.mosaicblue.css</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.plum.css">
+      <DependentUpon>advedit.plum.less</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.plum.min.css">
+      <DependentUpon>advedit.plum.css</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.quetzalgreen.css">
+      <DependentUpon>advedit.quetzalgreen.less</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.quetzalgreen.min.css">
+      <DependentUpon>advedit.quetzalgreen.css</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.rust.css">
+      <DependentUpon>advedit.rust.less</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.rust.min.css">
+      <DependentUpon>advedit.rust.css</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.amethystorchid.css">
+      <DependentUpon>filebrowse.amethystorchid.less</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.amethystorchid.min.css">
+      <DependentUpon>filebrowse.amethystorchid.css</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.blueizis.css">
+      <DependentUpon>filebrowse.blueizis.less</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.blueizis.min.css">
+      <DependentUpon>filebrowse.blueizis.css</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.classic.css">
+      <DependentUpon>filebrowse.classic.less</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.classic.min.css">
+      <DependentUpon>filebrowse.classic.css</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.frenchblue.css">
+      <DependentUpon>filebrowse.frenchblue.less</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.frenchblue.min.css">
+      <DependentUpon>filebrowse.frenchblue.css</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.mauve.css">
+      <DependentUpon>filebrowse.mauve.less</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.mauve.min.css">
+      <DependentUpon>filebrowse.mauve.css</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.mosaicblue.css">
+      <DependentUpon>filebrowse.mosaicblue.less</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.mosaicblue.min.css">
+      <DependentUpon>filebrowse.mosaicblue.css</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.plum.css">
+      <DependentUpon>filebrowse.plum.less</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.plum.min.css">
+      <DependentUpon>filebrowse.plum.css</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.quetzalgreen.css">
+      <DependentUpon>filebrowse.quetzalgreen.less</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.quetzalgreen.min.css">
+      <DependentUpon>filebrowse.quetzalgreen.css</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.rust.css">
+      <DependentUpon>filebrowse.rust.less</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.rust.min.css">
+      <DependentUpon>filebrowse.rust.css</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.sandstone.css">
+      <DependentUpon>filebrowse.sandstone.less</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.sandstone.min.css">
+      <DependentUpon>filebrowse.sandstone.css</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.sugaralmond.css">
+      <DependentUpon>filebrowse.sugaralmond.less</DependentUpon>
+    </Content>
+    <Content Include="skins\filebrowse.sugaralmond.min.css">
+      <DependentUpon>filebrowse.sugaralmond.css</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.mauve.css">
+      <DependentUpon>logon.mauve.less</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.mauve.min.css">
+      <DependentUpon>logon.mauve.css</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.sandstone.css">
+      <DependentUpon>logon.sandstone.less</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.sandstone.min.css">
+      <DependentUpon>logon.sandstone.css</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.sugaralmond.css">
+      <DependentUpon>logon.sugaralmond.less</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.sugaralmond.min.css">
+      <DependentUpon>logon.sugaralmond.css</DependentUpon>
+    </Content>
+    <Content Include="skins\main.mauve.css">
+      <DependentUpon>main.mauve.less</DependentUpon>
+    </Content>
+    <Content Include="skins\main.mauve.min.css">
+      <DependentUpon>main.mauve.css</DependentUpon>
+    </Content>
+    <Content Include="skins\main.sandstone.css">
+      <DependentUpon>main.sandstone.less</DependentUpon>
+    </Content>
+    <Content Include="skins\main.sandstone.min.css">
+      <DependentUpon>main.sandstone.css</DependentUpon>
+    </Content>
+    <Content Include="skins\main.sugaralmond.css">
+      <DependentUpon>main.sugaralmond.less</DependentUpon>
+    </Content>
+    <Content Include="skins\main.sugaralmond.min.css">
+      <DependentUpon>main.sugaralmond.css</DependentUpon>
+    </Content>
+    <Content Include="skins\originals\filebrowser.css" />
+    <Content Include="skins\popup.mauve.css">
+      <DependentUpon>popup.mauve.less</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.mauve.min.css">
+      <DependentUpon>popup.mauve.css</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.sandstone.css">
+      <DependentUpon>popup.sandstone.less</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.sandstone.min.css">
+      <DependentUpon>popup.sandstone.css</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.sugaralmond.css">
+      <DependentUpon>popup.sugaralmond.less</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.sugaralmond.min.css">
+      <DependentUpon>popup.sugaralmond.css</DependentUpon>
+    </Content>
+    <None Include="editor\advedit.mauve.less" />
+    <None Include="editor\advedit.sandstone.less" />
+    <None Include="editor\advedit.sugaralmond.less" />
+    <None Include="editor\notify.mauve.less" />
+    <None Include="editor\notify.sandstone.less" />
+    <None Include="editor\notify.sugaralmond.less" />
+    <None Include="editor\_advancededitor.less" />
+    <Content Include="editor\advedit.sandstone.css">
+      <DependentUpon>advedit.sandstone.less</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.sandstone.min.css">
+      <DependentUpon>advedit.sandstone.css</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.sugaralmond.css">
+      <DependentUpon>advedit.sugaralmond.less</DependentUpon>
+    </Content>
+    <Content Include="editor\advedit.sugaralmond.min.css">
+      <DependentUpon>advedit.sugaralmond.css</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.mauve.css">
+      <DependentUpon>notify.mauve.less</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.mauve.min.css">
+      <DependentUpon>notify.mauve.css</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.sandstone.css">
+      <DependentUpon>notify.sandstone.less</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.sandstone.min.css">
+      <DependentUpon>notify.sandstone.css</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.sugaralmond.css">
+      <DependentUpon>notify.sugaralmond.less</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.sugaralmond.min.css">
+      <DependentUpon>notify.sugaralmond.css</DependentUpon>
+    </Content>
+    <Content Include="editor\_jquery-ui.less" />
+    <Content Include="skins\logon.amethystorchid.css">
+      <DependentUpon>logon.amethystorchid.less</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.amethystorchid.min.css">
+      <DependentUpon>logon.amethystorchid.css</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.blueizis.css">
+      <DependentUpon>logon.blueizis.less</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.blueizis.min.css">
+      <DependentUpon>logon.blueizis.css</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.classic.css">
+      <DependentUpon>logon.classic.less</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.classic.min.css">
+      <DependentUpon>logon.classic.css</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.frenchblue.css">
+      <DependentUpon>logon.frenchblue.less</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.frenchblue.min.css">
+      <DependentUpon>logon.frenchblue.css</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.mosaicblue.css">
+      <DependentUpon>logon.mosaicblue.less</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.mosaicblue.min.css">
+      <DependentUpon>logon.mosaicblue.css</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.plum.css">
+      <DependentUpon>logon.plum.less</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.plum.min.css">
+      <DependentUpon>logon.plum.css</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.quetzalgreen.css">
+      <DependentUpon>logon.quetzalgreen.less</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.quetzalgreen.min.css">
+      <DependentUpon>logon.quetzalgreen.css</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.rust.css">
+      <DependentUpon>logon.rust.less</DependentUpon>
+    </Content>
+    <Content Include="skins\logon.rust.min.css">
+      <DependentUpon>logon.rust.css</DependentUpon>
+    </Content>
+    <Content Include="skins\main.amethystorchid.css">
+      <DependentUpon>main.amethystorchid.less</DependentUpon>
+    </Content>
+    <Content Include="skins\main.amethystorchid.min.css">
+      <DependentUpon>main.amethystorchid.css</DependentUpon>
+    </Content>
+    <Content Include="skins\main.blueizis.css">
+      <DependentUpon>main.blueizis.less</DependentUpon>
+    </Content>
+    <Content Include="skins\main.blueizis.min.css">
+      <DependentUpon>main.blueizis.css</DependentUpon>
+    </Content>
+    <Content Include="skins\main.classic.css">
+      <DependentUpon>main.classic.less</DependentUpon>
+    </Content>
+    <Content Include="skins\main.classic.min.css">
+      <DependentUpon>main.classic.css</DependentUpon>
+    </Content>
+    <Content Include="skins\main.frenchblue.css">
+      <DependentUpon>main.frenchblue.less</DependentUpon>
+    </Content>
+    <Content Include="skins\main.frenchblue.min.css">
+      <DependentUpon>main.frenchblue.css</DependentUpon>
+    </Content>
+    <Content Include="skins\main.mosaicblue.css">
+      <DependentUpon>main.mosaicblue.less</DependentUpon>
+    </Content>
+    <Content Include="skins\main.mosaicblue.min.css">
+      <DependentUpon>main.mosaicblue.css</DependentUpon>
+    </Content>
+    <Content Include="skins\main.plum.css">
+      <DependentUpon>main.plum.less</DependentUpon>
+    </Content>
+    <Content Include="skins\main.plum.min.css">
+      <DependentUpon>main.plum.css</DependentUpon>
+    </Content>
+    <Content Include="skins\main.quetzalgreen.css">
+      <DependentUpon>main.quetzalgreen.less</DependentUpon>
+    </Content>
+    <Content Include="skins\main.quetzalgreen.min.css">
+      <DependentUpon>main.quetzalgreen.css</DependentUpon>
+    </Content>
+    <Content Include="skins\main.rust.css">
+      <DependentUpon>main.rust.less</DependentUpon>
+    </Content>
+    <Content Include="skins\main.rust.min.css">
+      <DependentUpon>main.rust.css</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.amethystorchid.css">
+      <DependentUpon>notify.amethystorchid.less</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.amethystorchid.min.css">
+      <DependentUpon>notify.amethystorchid.css</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.blueizis.css">
+      <DependentUpon>notify.blueizis.less</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.blueizis.min.css">
+      <DependentUpon>notify.blueizis.css</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.classic.css">
+      <DependentUpon>notify.classic.less</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.classic.min.css">
+      <DependentUpon>notify.classic.css</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.frenchblue.css">
+      <DependentUpon>notify.frenchblue.less</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.frenchblue.min.css">
+      <DependentUpon>notify.frenchblue.css</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.mosaicblue.css">
+      <DependentUpon>notify.mosaicblue.less</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.mosaicblue.min.css">
+      <DependentUpon>notify.mosaicblue.css</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.plum.css">
+      <DependentUpon>notify.plum.less</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.plum.min.css">
+      <DependentUpon>notify.plum.css</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.quetzalgreen.css">
+      <DependentUpon>notify.quetzalgreen.less</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.quetzalgreen.min.css">
+      <DependentUpon>notify.quetzalgreen.css</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.rust.css">
+      <DependentUpon>notify.rust.less</DependentUpon>
+    </Content>
+    <Content Include="editor\notify.rust.min.css">
+      <DependentUpon>notify.rust.css</DependentUpon>
+    </Content>
+    <Content Include="skins\originals\advanced-editor.css" />
+    <Content Include="skins\originals\common.css" />
+    <Content Include="skins\originals\edit-notifier.css" />
+    <Content Include="skins\originals\fauxstrap.css" />
+    <Content Include="skins\originals\logon.css" />
+    <Content Include="skins\originals\main.css" />
+    <Content Include="skins\originals\mainpopup.css" />
+    <Content Include="skins\originals\TableStyles.css" />
+    <Content Include="skins\popup.amethystorchid.css">
+      <DependentUpon>popup.amethystorchid.less</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.amethystorchid.min.css">
+      <DependentUpon>popup.amethystorchid.css</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.blueizis.css">
+      <DependentUpon>popup.blueizis.less</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.blueizis.min.css">
+      <DependentUpon>popup.blueizis.css</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.classic.css">
+      <DependentUpon>popup.classic.less</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.classic.min.css">
+      <DependentUpon>popup.classic.css</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.frenchblue.css">
+      <DependentUpon>popup.frenchblue.less</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.frenchblue.min.css">
+      <DependentUpon>popup.frenchblue.css</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.mosaicblue.css">
+      <DependentUpon>popup.mosaicblue.less</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.mosaicblue.min.css">
+      <DependentUpon>popup.mosaicblue.css</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.plum.css">
+      <DependentUpon>popup.plum.less</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.plum.min.css">
+      <DependentUpon>popup.plum.css</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.quetzalgreen.css">
+      <DependentUpon>popup.quetzalgreen.less</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.quetzalgreen.min.css">
+      <DependentUpon>popup.quetzalgreen.css</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.rust.css">
+      <DependentUpon>popup.rust.less</DependentUpon>
+    </Content>
+    <Content Include="skins\popup.rust.min.css">
+      <DependentUpon>popup.rust.css</DependentUpon>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CMSCore\CMSCore.csproj">
+      <Project>{83b39b26-ec55-4d23-aae7-0eb3b76bb965}</Project>
+      <Name>CMSCore</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CMSInterfaces\CMSInterfaces.csproj">
+      <Project>{33d1ea6c-65ea-4234-9861-c1c88317b78a}</Project>
+      <Name>CMSInterfaces</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\WebComponents\WebComponents.csproj">
+      <Project>{5ad0fff2-6700-41ac-85bd-4f7452fdb7b7}</Project>
+      <Name>WebComponents</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions />
+  <PropertyGroup>
+    <PostBuildEvent>
+xcopy "$(ProjectDir)\skins\*.min.css" "$(SolutionDir)\CMSAdmin\Assets\Admin\skins\" /F /R /Y /I
+xcopy "$(ProjectDir)\editor\*.min.css" "$(SolutionDir)\CMSAdmin\Assets\Admin\editor\" /F /R /Y /I
+</PostBuildEvent>
+  </PropertyGroup>
+</Project>

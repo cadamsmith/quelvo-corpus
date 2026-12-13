@@ -1,0 +1,15 @@
+﻿/// <reference path="jquery-ui-1-14.1.js jquery-ui-1.14.1.js" />
+/// <autosync enabled="true" />
+/// <reference path="bootstrap.min.js" />
+/// <reference path="chosen.jquery.min.js" />
+/// <reference path="common.js" />
+/// <reference path="jquery.ui.timepicker.js" />
+/// <reference path="jquery.unobtrusive-ajax.min.js" />
+/// <reference path="jquery.validate.min.js" />
+/// <reference path="jquery.validate.unobtrusive.min.js" />
+/// <reference path="jquery-3.7.1.js" />
+/// <reference path="jquery-3.7.1.min.js" />
+/// <reference path="jquery-3.7.1.slim.min.js" />
+/// <reference path="jquery-ui-1.13.2.min.js" />
+/// <reference path="respond.matchmedia.addlistener.min.js" />
+/// <reference path="respond.min.js" />

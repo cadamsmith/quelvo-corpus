@@ -1,0 +1,55 @@
+@{
+    ViewBag.Title = "Members";
+    var types = (string[])ViewBag.MembershipTypes;
+}
+<h1>Members</h1>
+
+<div id="members" data-can-edit="@(ViewBag.CanEdit ? "true" : "false")" data-can-deactivate="@(ViewBag.CanDeactivate ? "true" : "false")">
+    @Html.AntiForgeryToken()
+    <input type="search" placeholder="Filter by name or email" data-bind="textInput: filter" />
+    <label><input type="checkbox" data-bind="checked: showInactive" /> Show inactive</label>
+
+    <table class="grid">
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Membership</th><th>Joined</th><th>Upcoming</th><th></th></tr></thead>
+        <tbody data-bind="foreach: visible">
+            <tr data-bind="css: { muted: !IsActive() }">
+                <td data-bind="text: FullName"></td>
+                <td data-bind="text: Email"></td>
+                <td data-bind="text: Phone() || ''"></td>
+                <td data-bind="text: MembershipType"></td>
+                <td data-bind="text: joinedText"></td>
+                <td data-bind="text: UpcomingBookings"></td>
+                <td>
+                    <!-- ko if: $root.canEdit -->
+                    <a href="#" data-bind="click: $root.edit">Edit</a>
+                    <!-- /ko -->
+                    <!-- ko if: $root.canDeactivate -->
+                    <a href="#" data-bind="click: $root.toggle, text: IsActive() ? 'Deactivate' : 'Reactivate'"></a>
+                    <!-- /ko -->
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- ko if: canEdit -->
+    <form class="inline-form" data-bind="submit: save, with: editing">
+        <input type="text" placeholder="Full name" data-bind="value: FullName" />
+        <input type="text" placeholder="Email" data-bind="value: Email" />
+        <input type="text" placeholder="Phone" data-bind="value: Phone" />
+        <select data-bind="value: MembershipType">
+            @foreach (var type in types)
+            {
+                <option>@type</option>
+            }
+        </select>
+        <button type="submit" data-bind="text: MemberId() ? 'Save member' : 'Add member'"></button>
+    </form>
+    <!-- /ko -->
+</div>
+
+@section scripts {
+    <script>
+        // Written by JavaScriptSerializer: PascalCase property names and /Date(...)/ values.
+        pinecrest.pages.members.init(@Html.Raw(ViewBag.MembersJson));
+    </script>
+}

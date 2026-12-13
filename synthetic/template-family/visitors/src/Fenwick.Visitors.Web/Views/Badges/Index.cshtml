@@ -1,0 +1,51 @@
+@model IEnumerable<Fenwick.Visitors.Web.Data.Badge>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Site.Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.BadgeNumber)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.BadgeType)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IsIssued)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Site.Name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.BadgeNumber)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.BadgeType)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IsIssued)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.BadgeId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.BadgeId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.BadgeId })
+        </td>
+    </tr>
+}
+
+</table>

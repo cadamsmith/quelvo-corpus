@@ -1,0 +1,11 @@
+/* Loaded third: the calendar page only. */
+.day-nav { text-decoration: none; padding: 0 8px; }
+.calendar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.calendar-room { background: #fff; border: 1px solid #e3e6e1; border-radius: 6px; padding: 12px; }
+.calendar-room h2 { margin-top: 0; }
+.booking { padding: 8px 0; border-top: 1px solid #eef0ec; }
+.booking .time { display: block; font-weight: 600; }
+.booking .cost { float: right; }
+.booking .actions a { margin-right: 8px; font-size: 13px; }
+.booking-tentative { background: #fdf6e3; }
+.booking-cancelled { color: #9aa3a8; text-decoration: line-through; }

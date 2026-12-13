@@ -1,0 +1,28 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.1500
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pinecrest.Bookings.Web", "src\Pinecrest.Bookings.Web\Pinecrest.Bookings.Web.csproj", "{2F7D9B14-6A3E-4D58-B1C7-90E4A5D3F8A2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pinecrest.Bookings.Tests", "src\Pinecrest.Bookings.Tests\Pinecrest.Bookings.Tests.csproj", "{7B1E3C9D-5F24-4A86-9D0B-3C6E8F1A2B45}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2F7D9B14-6A3E-4D58-B1C7-90E4A5D3F8A2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2F7D9B14-6A3E-4D58-B1C7-90E4A5D3F8A2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2F7D9B14-6A3E-4D58-B1C7-90E4A5D3F8A2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2F7D9B14-6A3E-4D58-B1C7-90E4A5D3F8A2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7B1E3C9D-5F24-4A86-9D0B-3C6E8F1A2B45}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7B1E3C9D-5F24-4A86-9D0B-3C6E8F1A2B45}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7B1E3C9D-5F24-4A86-9D0B-3C6E8F1A2B45}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7B1E3C9D-5F24-4A86-9D0B-3C6E8F1A2B45}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

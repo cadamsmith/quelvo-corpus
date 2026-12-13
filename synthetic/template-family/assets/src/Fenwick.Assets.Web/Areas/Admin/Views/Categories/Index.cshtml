@@ -1,0 +1,45 @@
+@model IEnumerable<Fenwick.Assets.Data.AssetCategory>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UsefulLifeYears)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DepreciationMethod)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.UsefulLifeYears)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DepreciationMethod)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.AssetCategoryId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.AssetCategoryId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.AssetCategoryId })
+        </td>
+    </tr>
+}
+
+</table>

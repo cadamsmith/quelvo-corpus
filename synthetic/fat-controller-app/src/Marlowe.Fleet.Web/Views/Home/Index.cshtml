@@ -1,0 +1,63 @@
+@{
+    ViewBag.Title = "Dashboard";
+}
+<h2>Good day, @ViewBag.DisplayName</h2>
+
+<div class="row" id="dashboard-counts">
+    <div class="col-sm-2"><div class="panel panel-default"><div class="panel-body"><div class="fleet-count" data-count="OpenWorkOrders">-</div>Open work orders</div></div></div>
+    <div class="col-sm-2"><div class="panel panel-danger"><div class="panel-body"><div class="fleet-count" data-count="OverdueWorkOrders">-</div>Overdue</div></div></div>
+    <div class="col-sm-2"><div class="panel panel-warning"><div class="panel-body"><div class="fleet-count" data-count="VehiclesOffRoad">-</div>Vehicles off road</div></div></div>
+    <div class="col-sm-2"><div class="panel panel-default"><div class="panel-body"><div class="fleet-count" data-count="InspectionsDueSoon">-</div>Inspections due in 30 days</div></div></div>
+    <div class="col-sm-2"><div class="panel panel-default"><div class="panel-body"><div class="fleet-count" data-count="PartsBelowReorder">-</div>Parts below reorder level</div></div></div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <h3>My work orders</h3>
+        <table class="table table-condensed" id="my-work-orders">
+            <thead><tr><th>Reference</th><th>Vehicle</th><th>Title</th><th>Priority</th><th>Status</th><th>Due</th></tr></thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <div class="col-md-6">
+        <h3>Recent activity</h3>
+        <ul class="list-unstyled" id="recent-activity"></ul>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(function () {
+            $.getJSON(fleet.url('Home/DashboardCounts'), function (result) {
+                if (!result.success) { return; }
+                $('#dashboard-counts .fleet-count').each(function () {
+                    $(this).text(result.data[$(this).data('count')]);
+                });
+            });
+
+            $.getJSON(fleet.url('Home/MyWorkOrders'), function (result) {
+                var body = $('#my-work-orders tbody').empty();
+                $.each(result.data, function (i, row) {
+                    $('<tr>').toggleClass('danger', row.IsOverdue)
+                        .append($('<td>').text(row.Reference))
+                        .append($('<td>').text(row.Vehicle))
+                        .append($('<td>').text(row.Title))
+                        .append($('<td>').text(row.Priority))
+                        .append($('<td>').text(row.Status))
+                        .append($('<td>').text(row.DueOn))
+                        .appendTo(body);
+                });
+                if (!result.data.length) {
+                    body.append('<tr><td colspan="6" class="text-muted">Nothing assigned to you.</td></tr>');
+                }
+            });
+
+            $.getJSON(fleet.url('Home/RecentActivity'), { take: 12 }, function (result) {
+                var list = $('#recent-activity').empty();
+                $.each(result.data, function (i, row) {
+                    $('<li>').text(row.OccurredOn + '  ' + row.UserName + '  ' + row.EntityName + ' ' + row.Action + (row.Detail ? ': ' + row.Detail : '')).appendTo(list);
+                });
+            });
+        });
+    </script>
+}

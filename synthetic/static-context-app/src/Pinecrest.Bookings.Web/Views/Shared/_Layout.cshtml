@@ -1,0 +1,51 @@
+@{
+    string flashKind = null;
+    var flash = CurrentUser.IsSignedIn ? Flash.Take(out flashKind) : null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - @SiteSettings.CentreName</title>
+    @Styles.Render("~/Content/css")
+</head>
+<body data-root="@Url.Content("~/")" data-role="@CurrentUser.Role">
+    <header class="site-header">
+        <a class="site-name" href="@Url.Action("Index", "Home")">@SiteSettings.CentreName</a>
+        @if (CurrentUser.IsSignedIn)
+        {
+            <nav>
+                @Html.ActionLink("Calendar", "Index", "Bookings")
+                @Html.ActionLink("Rooms", "Index", "Rooms")
+                @Html.ActionLink("Members", "Index", "Members")
+                @if (CurrentUser.IsAdmin)
+                {
+                    @Html.ActionLink("Admin", "Index", "Admin")
+                }
+            </nav>
+            using (Html.BeginForm("Logout", "Account", FormMethod.Post, new { @class = "sign-out", id = "sign-out-form" }))
+            {
+                @Html.AntiForgeryToken()
+                <span>@CurrentUser.DisplayName (@CurrentUser.Role)</span>
+                <button type="submit">Sign out</button>
+            }
+        }
+    </header>
+    <main>
+        @if (!string.IsNullOrEmpty(flash))
+        {
+            <div class="flash flash-@flashKind">@flash</div>
+        }
+        <div id="page-message" class="flash" style="display:none"></div>
+        @RenderBody()
+    </main>
+    <footer class="site-footer">
+        @SiteSettings.CentreName &middot; build @SiteSettings.BuildLabel &middot; @Html.ActionLink("About", "About", "Home")
+    </footer>
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/knockout")
+    @Scripts.Render("~/bundles/app")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

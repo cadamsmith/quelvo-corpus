@@ -1,0 +1,84 @@
+@model BookingForm
+@{
+    ViewBag.Title = Model.BookingId == 0 ? "New booking" : "Change booking";
+}
+<h1>@ViewBag.Title</h1>
+
+@using (Html.BeginForm("Save", "Bookings", FormMethod.Post, new { id = "booking-form", @class = "wide-form" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.BookingId)
+    @Html.ValidationSummary(true)
+
+    <div class="field-row">
+        <div class="field">
+            @Html.LabelFor(m => m.RoomId)
+            @Html.DropDownListFor(m => m.RoomId, Model.Rooms, "Choose a room")
+            @Html.ValidationMessageFor(m => m.RoomId)
+        </div>
+        <div class="field">
+            @Html.LabelFor(m => m.MemberId)
+            @Html.DropDownListFor(m => m.MemberId, Model.Members, "Choose a member")
+            @Html.ValidationMessageFor(m => m.MemberId)
+        </div>
+    </div>
+    <div class="field">
+        @Html.LabelFor(m => m.Title)
+        @Html.TextBoxFor(m => m.Title, new { maxlength = 100 })
+        @Html.ValidationMessageFor(m => m.Title)
+    </div>
+    <div class="field-row">
+        <div class="field">
+            @Html.LabelFor(m => m.Date)
+            @Html.TextBoxFor(m => m.Date)
+            @Html.ValidationMessageFor(m => m.Date)
+        </div>
+        <div class="field">
+            @Html.LabelFor(m => m.From)
+            @Html.TextBoxFor(m => m.From)
+            @Html.ValidationMessageFor(m => m.From)
+        </div>
+        <div class="field">
+            @Html.LabelFor(m => m.To)
+            @Html.TextBoxFor(m => m.To)
+            @Html.ValidationMessageFor(m => m.To)
+        </div>
+        <div class="field">
+            @Html.LabelFor(m => m.Attendees)
+            @Html.TextBoxFor(m => m.Attendees)
+            @Html.ValidationMessageFor(m => m.Attendees)
+        </div>
+    </div>
+    <p class="muted" id="free-times"></p>
+
+    <fieldset>
+        <legend>Equipment (charged per day)</legend>
+        @for (var i = 0; i < Model.EquipmentChoices.Count; i++)
+        {
+            var choice = Model.EquipmentChoices[i];
+            <div class="field inline">
+                <input type="hidden" name="Equipment[@i].Key" value="@choice.EquipmentItemId" />
+                <input type="text" name="Equipment[@i].Value" value="@choice.Quantity" size="2" />
+                <span>@choice.Name, @choice.DailyRate.ToString("N2") each, @choice.QuantityOwned owned</span>
+            </div>
+        }
+    </fieldset>
+
+    <div class="field">
+        <label>@Html.CheckBoxFor(m => m.Tentative) @Html.DisplayNameFor(m => m.Tentative)</label>
+    </div>
+    <div class="field">
+        @Html.LabelFor(m => m.Notes)
+        @Html.TextAreaFor(m => m.Notes, new { rows = 3 })
+    </div>
+
+    <p>Cost: <strong id="quote">-</strong> <span class="muted" id="quote-problem"></span></p>
+    <button type="submit">Save booking</button>
+    @Html.ActionLink("Back to the calendar", "Index")
+}
+
+@section scripts {
+    <script>
+        pinecrest.pages.bookingForm.init();
+    </script>
+}

@@ -1,0 +1,98 @@
+@model Fenwick.Permits.Web.Data.Permit
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Permit</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.PermitNumber)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PermitNumber)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.PermitType.Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PermitType.Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Applicant.FullName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Applicant.FullName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Parcel.Reference)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Parcel.Reference)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Status)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Status)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SubmittedOn)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SubmittedOn)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DecidedOn)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DecidedOn)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DecidedBy)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DecidedBy)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ValidUntil)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ValidUntil)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.PermitId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

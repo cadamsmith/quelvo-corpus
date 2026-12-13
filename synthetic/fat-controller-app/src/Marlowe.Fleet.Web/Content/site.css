@@ -1,0 +1,12 @@
+/* Marlowe Fleet. Bootstrap 3 comes from the CDN; this file holds only what the app adds. */
+.body-content { padding-bottom: 40px; }
+.fleet-filters { margin: 10px 0 15px; }
+.fleet-filters .form-control { margin-right: 6px; }
+.fleet-count { font-size: 34px; font-weight: 600; line-height: 1.1; }
+.fleet-nav-summary a { margin-right: 10px; }
+.fleet-user { margin: 0 10px; font-weight: 600; }
+.fleet-notes { white-space: pre-wrap; background: #fafafa; border: 1px solid #eee; }
+table.dataTable tbody tr { cursor: pointer; }
+tr.fleet-overdue td { color: #a94442; }
+.tw-header, .tw-footer { background: #1d3557; color: #fff; padding: 6px 15px; font-size: 12px; }
+.tw-signout { margin-left: 10px; }

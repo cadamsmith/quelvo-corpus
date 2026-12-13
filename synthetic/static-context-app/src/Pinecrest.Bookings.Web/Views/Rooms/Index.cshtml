@@ -1,0 +1,41 @@
+@{
+    ViewBag.Title = "Rooms";
+}
+<h1>Rooms</h1>
+
+<div id="rooms" data-can-manage="@(ViewBag.CanManage ? "true" : "false")">
+    <label><input type="checkbox" data-bind="checked: includeInactive" /> Show closed rooms</label>
+    <table class="grid">
+        <thead><tr><th>Room</th><th>Seats</th><th>Hourly rate</th><th>Projector</th><th></th></tr></thead>
+        <tbody data-bind="foreach: rooms">
+            <tr data-bind="css: { muted: !isActive }">
+                <td data-bind="text: name"></td>
+                <td data-bind="text: capacity"></td>
+                <td data-bind="text: hourlyRate.toFixed(2)"></td>
+                <td data-bind="text: hasProjector ? 'Yes' : 'No'"></td>
+                <td>
+                    <!-- ko if: $root.canManage -->
+                    <a href="#" data-bind="click: $root.edit">Edit</a>
+                    <a href="#" data-bind="click: $root.toggle, text: isActive ? 'Close' : 'Reopen'"></a>
+                    <!-- /ko -->
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- ko if: canManage -->
+    <form class="inline-form" data-bind="submit: save, with: editing">
+        <input type="text" placeholder="Name" data-bind="value: name" />
+        <input type="text" placeholder="Seats" size="4" data-bind="value: capacity" />
+        <input type="text" placeholder="Hourly rate" size="6" data-bind="value: hourlyRate" />
+        <label><input type="checkbox" data-bind="checked: hasProjector" /> Projector</label>
+        <button type="submit" data-bind="text: roomId ? 'Save room' : 'Add room'"></button>
+    </form>
+    <!-- /ko -->
+</div>
+
+@section scripts {
+    <script>
+        pinecrest.pages.rooms.init();
+    </script>
+}

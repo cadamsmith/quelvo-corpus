@@ -1,0 +1,74 @@
+@using Marlowe.Fleet.Web.Data
+@{
+    ViewBag.Title = "Technicians";
+    var depots = (List<Depot>)ViewBag.Depots;
+}
+<h2>Technicians <button type="button" class="btn btn-primary pull-right" id="new-technician">Add technician</button></h2>
+
+<table class="table table-striped" id="technicians">
+    <thead><tr><th>Name</th><th>User name</th><th>Email</th><th>Depot</th><th class="text-right">Rate</th><th>Open WOs</th><th></th></tr></thead>
+    <tbody></tbody>
+</table>
+
+<form class="form-inline well" id="technician-form" style="display:none">
+    <input type="hidden" name="technicianId" value="0" />
+    <input class="form-control" name="fullName" placeholder="Full name" />
+    <input class="form-control" name="userName" placeholder="User name" />
+    <input class="form-control" name="email" placeholder="Email" />
+    <select class="form-control" name="depotId">
+        @foreach (var depot in depots)
+        {
+            <option value="@depot.DepotId">@depot.Name</option>
+        }
+    </select>
+    <input class="form-control" name="hourlyRate" placeholder="Hourly rate" size="6" />
+    <button type="button" class="btn btn-primary" id="save-technician">Save</button>
+</form>
+
+@section scripts {
+    <script>
+        $(function () {
+            function load() {
+                $.getJSON(fleet.url('Technicians/List'), function (result) {
+                    var body = $('#technicians tbody').empty();
+                    $.each(result.data || [], function (i, t) {
+                        var toggle = $('<button type="button" class="btn btn-xs btn-default">').text(t.IsActive ? 'Deactivate' : 'Restore').on('click', function () {
+                            fleet.post('Technicians/SetActive', { id: t.TechnicianId, active: !t.IsActive }, load);
+                        });
+                        var edit = $('<button type="button" class="btn btn-xs btn-default">').text('Edit').on('click', function () {
+                            var form = $('#technician-form').show();
+                            form.find('[name=technicianId]').val(t.TechnicianId);
+                            form.find('[name=fullName]').val(t.FullName);
+                            form.find('[name=userName]').val(t.UserName);
+                            form.find('[name=email]').val(t.Email);
+                            form.find('[name=depotId]').val(t.DepotId);
+                            form.find('[name=hourlyRate]').val(t.HourlyRate);
+                        });
+                        $('<tr>').toggleClass('text-muted', !t.IsActive)
+                            .append($('<td>').text(t.FullName))
+                            .append($('<td>').text(t.UserName))
+                            .append($('<td>').text(t.Email))
+                            .append($('<td>').text(t.Depot))
+                            .append($('<td class="text-right">').text(t.HourlyRate.toFixed(2)))
+                            .append($('<td>').text(t.OpenWorkOrders))
+                            .append($('<td>').append(edit, ' ', toggle))
+                            .appendTo(body);
+                    });
+                });
+            }
+
+            $('#new-technician').on('click', function () {
+                var form = $('#technician-form').show();
+                form[0].reset();
+                form.find('[name=technicianId]').val(0);
+            });
+            $('#save-technician').on('click', function () {
+                fleet.post('Technicians/Save', $('#technician-form').serialize(), function () {
+                    $('#technician-form').hide();
+                    load();
+                });
+            });
+            load();
+        });
+    </script>
+}

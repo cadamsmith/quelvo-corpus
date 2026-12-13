@@ -1,0 +1,18 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="Chiro.Gap.Workers.Test.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="TestGav1" Type="System.String" Scope="User">
+      <Value Profile="(Default)">yvonne</Value>
+    </Setting>
+    <Setting Name="TestAdNummer" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="GroepID" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">317</Value>
+    </Setting>
+    <Setting Name="CategorieNaam" Type="System.String" Scope="User">
+      <Value Profile="(Default)">TestKookies</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

@@ -1,0 +1,112 @@
+name: Wide tier
+
+# The wide-tier check (quelvo ADR 0025, issue #49): `quelvo scan`, then every Quelvo codemod alone and chained, on
+# legacy apps, without building or running them. Fails when a codemod throws or changes its own output. Linux only: no
+# Windows, IIS or database. The results JSON for every app is uploaded as one `wide-tier` artifact.
+#
+# Runs on pull requests only, plus workflow_dispatch: a merge to main re-ran what its pull request had just run
+# (quelvo ADR 0145). All apps run in one job, one after another: as separate matrix jobs each took well under a minute
+# and was still billed a full one, plus its own checkout and .NET setup. The check works in memory and never changes
+# the app folder, so apps cannot affect each other.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "NuGetGallery/**"
+      - "Bonobo-Git-Server/**"
+      - "BlogEngine.NET/**"
+      - "YAFNET/**"
+      - "SmartStoreNET/**"
+      - "Chiro-Gap/**"
+      - "GeCo/**"
+      - "Umbraco8/**"
+      - "Orchard/**"
+      - "eShopModernizing/eShopLegacy*/**"
+      - "synthetic/**"
+      - "!**/*.md"
+      - ".github/workflows/wide-tier.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Scan and codemod idempotency
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: corpus
+      # quelvo is public, so no token is needed.
+      # Pinned to a commit, like the corpus manifests in quelvo, so a change there cannot break this run unseen.
+      - name: Check out quelvo
+        uses: actions/checkout@v4
+        with:
+          repository: cadamsmith/quelvo
+          ref: 762d335200e475722e35ec34591eb7839585c609
+          path: quelvo
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: quelvo/global.json
+      - name: Build the wide-tier check
+        run: dotnet build quelvo/evals/Quelvo.Evals.WideTier --configuration Release
+      - name: Run the wide-tier check on every app
+        # The imported wide-tier apps: NuGet Gallery, then Bonobo Git Server, BlogEngine.NET and YAF v2 (quelvo ADR 0150),
+        # SmartStoreNET (quelvo ADR 0151), Chiro GAP and GeCo (quelvo ADR 0152),
+        # Umbraco 8 and Orchard 1.10 (quelvo ADR 0205; they replaced the UC Davis apps of ADRs 0153 and 0154).
+        # Plus the legacy (unmigrated) eShop solutions and synthetic apps, which are also built and run by
+        # build-legacy.yml. synthetic/recorder is left out: it is a probe with no project. The hand migrations are
+        # left out too: the check is for legacy input. The template family (quelvo ADR 0039, ADR 0041): one starter,
+        # four apps that drifted apart. Every app runs even after one fails; the step fails at the end if any did.
+        run: |
+          apps=(
+            "NuGetGallery=NuGetGallery"
+            "Bonobo-Git-Server=Bonobo-Git-Server"
+            "BlogEngine.NET=BlogEngine.NET"
+            "YAFNET=YAFNET"
+            "SmartStoreNET=SmartStoreNET/src"
+            "Chiro-Gap=Chiro-Gap/Solution"
+            "GeCo=GeCo/Sources"
+            "Umbraco8=Umbraco8/src"
+            "Orchard=Orchard/src"
+            "eShop-MVC=eShopModernizing/eShopLegacyMVCSolution"
+            "eShop-WebForms=eShopModernizing/eShopLegacyWebFormsSolution"
+            "fat-controller-app=synthetic/fat-controller-app"
+            "platform-module=synthetic/platform-module"
+            "read-only-api=synthetic/read-only-api"
+            "static-context-app=synthetic/static-context-app"
+            "webforms-app=synthetic/webforms-app"
+            "family-visitors=synthetic/template-family/visitors"
+            "family-training=synthetic/template-family/training"
+            "family-permits=synthetic/template-family/permits"
+            "family-assets=synthetic/template-family/assets"
+          )
+          mkdir -p "$RUNNER_TEMP/wide-tier"
+          failed=()
+          for app in "${apps[@]}"; do
+            name="${app%%=*}"
+            path="${app#*=}"
+            echo "::group::$name ($path)"
+            if ! dotnet run --project quelvo/evals/Quelvo.Evals.WideTier --configuration Release --no-build -- \
+                "corpus/$path" --json "$RUNNER_TEMP/wide-tier/wide-tier-$name.json"; then
+              failed+=("$name")
+            fi
+            echo "::endgroup::"
+          done
+          if [ ${#failed[@]} -gt 0 ]; then
+            for name in "${failed[@]}"; do echo "::error::Wide-tier check failed for $name"; done
+            exit 1
+          fi
+          echo "All ${#apps[@]} apps passed."
+      - name: Upload the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wide-tier
+          path: ${{ runner.temp }}/wide-tier/*.json
+          if-no-files-found: ignore

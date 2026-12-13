@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7032C5D8-131D-4E84-ADF4-263399F9626A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>JoinRpg.Services.Interfaces</RootNamespace>
+    <AssemblyName>JoinRpg.Services.Interfaces</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="JetBrains.Annotations, Version=10.4.0.0, Culture=neutral, PublicKeyToken=1010a0d8d6380325, processorArchitecture=MSIL">
+      <HintPath>..\packages\JetBrains.Annotations.10.4.0\lib\net\JetBrains.Annotations.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.2\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=10.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.10.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AccessRequestBase.cs" />
+    <Compile Include="AddCharacterRequest.cs" />
+    <Compile Include="ChangeAccessRequest.cs" />
+    <Compile Include="Email\EmailSendFailedException.cs" />
+    <Compile Include="Email\IEmailSendingService.cs" />
+    <Compile Include="Email\RecepientData.cs" />
+    <Compile Include="Plot\IPlotElementModel.cs" />
+    <Compile Include="Notification\AccountEmails.cs" />
+    <Compile Include="Notification\EmailModelBase.cs" />
+    <Compile Include="Notification\InviteEmailModel.cs" />
+    <Compile Include="Notification\PlotEmail.cs" />
+    <Compile Include="Notification\RoomEmailInterfaces.cs" />
+    <Compile Include="Notification\ForumEmail.cs" />
+    <Compile Include="GrantAccessRequest.cs" />
+    <Compile Include="IAccommodationInviteService.cs" />
+    <Compile Include="IAccommodationService.cs" />
+    <Compile Include="EditProjectRequest.cs" />
+    <Compile Include="IClaimOperationRequest.cs" />
+    <Compile Include="IClaimService.cs" />
+    <Compile Include="Notification\ClaimEmail.cs" />
+    <Compile Include="Notification\IEmailWithUpdatedFieldsInfo.cs" />
+    <Compile Include="Notification\IEmailService.cs" />
+    <Compile Include="IExportDataService.cs" />
+    <Compile Include="IFieldSetupService.cs" />
+    <Compile Include="IForumService.cs" />
+    <Compile Include="IMailGunConfig.cs" />
+    <Compile Include="IFinanceService.cs" />
+    <Compile Include="IPlotService.cs" />
+    <Compile Include="IProjectService.cs" />
+    <Compile Include="IUriService.cs" />
+    <Compile Include="IUserService.cs" />
+    <Compile Include="Notification\MassEmailModel.cs" />
+    <Compile Include="Plot\IPublishPlotElementModel.cs" />
+    <Compile Include="Search\ISearchService.cs" />
+    <Compile Include="Search\ISearchResult.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SubscribeForGroupRequest.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\JoinRpg.DataModel\JoinRpg.DataModel.csproj">
+      <Project>{BD1358F0-8C7B-4205-84BC-B1C954364DF0}</Project>
+      <Name>JoinRpg.DataModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JoinRpg.Domain\JoinRpg.Domain.csproj">
+      <Project>{FEE778A6-B9E7-4305-B985-3C4FA5F1B1D8}</Project>
+      <Name>JoinRpg.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JoinRpg.Helpers\JoinRpg.Helpers.csproj">
+      <Project>{011FE918-5653-4A6D-BF65-BB0E01DD74AC}</Project>
+      <Name>JoinRpg.Helpers</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

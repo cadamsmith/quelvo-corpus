@@ -1,0 +1,83 @@
+@model Marlowe.Fleet.Web.Data.Vehicle
+@{
+    ViewBag.Title = Model.FleetNumber;
+    var inspectionTypes = (string[])ViewBag.InspectionTypes;
+    var openOrders = Model.WorkOrders.Count(w => w.Status != "Closed" && w.Status != "Cancelled");
+}
+<h2>
+    @Model.FleetNumber <small>@Model.Registration</small>
+    <span class="label @(Model.Status == "InService" ? "label-success" : Model.Status == "OffRoad" ? "label-warning" : "label-default")" id="vehicle-status">@Model.Status</span>
+    <a class="btn btn-default pull-right" href="@Url.Action("VehiclePdf", "Reports", new { id = Model.VehicleId })">Print record (PDF)</a>
+</h2>
+
+<div class="row" id="vehicle-details" data-id="@Model.VehicleId">
+    <div class="col-md-4">
+        <dl class="dl-horizontal">
+            <dt>Make and model</dt><dd>@Model.Make @Model.Model</dd>
+            <dt>Type</dt><dd>@Model.VehicleType</dd>
+            <dt>Depot</dt><dd>@Model.Depot.Name</dd>
+            <dt>Year built</dt><dd>@Model.YearBuilt</dd>
+            <dt>Odometer</dt><dd><span id="vehicle-odometer">@Model.OdometerKm.ToString("N0")</span> km</dd>
+            <dt>Acquired</dt><dd>@Formats.Short(Model.AcquiredOn)</dd>
+            @if (Model.RetiredOn.HasValue)
+            {
+                <dt>Retired</dt><dd>@Formats.Short(Model.RetiredOn)</dd>
+            }
+            <dt>Open work orders</dt><dd>@openOrders</dd>
+        </dl>
+        @if (!string.IsNullOrEmpty(Model.Notes))
+        {
+            <pre class="fleet-notes">@Model.Notes</pre>
+        }
+        @if (ViewBag.CanEdit && Model.Status != "Retired")
+        {
+            <div class="form-inline">
+                <input class="form-control" id="new-odometer" placeholder="New reading" size="8" />
+                <button type="button" class="btn btn-default" id="update-odometer">Update odometer</button>
+            </div>
+            <p>
+                <button type="button" class="btn btn-default" id="toggle-off-road" data-off-road="@(Model.Status == "OffRoad" ? "true" : "false")">
+                    @(Model.Status == "OffRoad" ? "Return to service" : "Take off road")
+                </button>
+                @if (ViewBag.CanManage)
+                {
+                    <button type="button" class="btn btn-danger" id="retire-vehicle">Retire</button>
+                }
+            </p>
+        }
+    </div>
+    <div class="col-md-8">
+        <h4>Inspections</h4>
+        <table class="table table-condensed" id="inspections">
+            <thead><tr><th>Type</th><th>Due</th><th>Completed</th><th>Result</th><th>Inspector</th><th></th></tr></thead>
+            <tbody></tbody>
+        </table>
+        @if (ViewBag.CanEdit && Model.Status != "Retired")
+        {
+            <div class="form-inline">
+                <select class="form-control" id="inspection-type">
+                    @foreach (var type in inspectionTypes)
+                    {
+                        <option>@type</option>
+                    }
+                </select>
+                <input class="form-control" id="inspection-due" placeholder="Due dd/mm/yyyy" />
+                <button type="button" class="btn btn-default" id="add-inspection">Schedule</button>
+            </div>
+        }
+
+        <h4>Work orders</h4>
+        <table class="table table-condensed" id="vehicle-work-orders">
+            <thead><tr><th>Reference</th><th>Title</th><th>Status</th><th>Opened</th><th>Closed</th><th class="text-right">Cost</th></tr></thead>
+            <tbody></tbody>
+        </table>
+        <p>Lifetime maintenance cost: <strong id="vehicle-cost">-</strong></p>
+    </div>
+</div>
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/app/vehicles.js")"></script>
+    <script>
+        $(function () { fleet.vehicles.initDetails(@Model.VehicleId, @(ViewBag.CanManage ? "true" : "false")); });
+    </script>
+}

@@ -1,0 +1,10 @@
+{
+  // How `quelvo replay --sign-in` signs in to this app (quelvo ADR 0038). The account is the invented seed account
+  // from db/03-seed.sql; its password comes from PINECREST_PASSWORD and the recorder's hash key from QUELVO_HASH_KEY.
+  "loginPath": "/Account/Login",
+  "userNameField": "UserName",
+  "passwordField": "Password",
+  "extraFields": { "RememberMe": "false" },
+  "hashKeyVariable": "QUELVO_HASH_KEY",
+  "users": [ { "userName": "frontdesk", "passwordVariable": "PINECREST_PASSWORD" } ]
+}

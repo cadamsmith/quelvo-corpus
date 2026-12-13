@@ -1,0 +1,357 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AdNummerNietWijzigen" xml:space="preserve">
+    <value>Enkel het nationaal secretariaat mag AD-nummers wijzigen.</value>
+  </data>
+  <data name="CommunicatieVormValidatieFeedback" xml:space="preserve">
+    <value>'{0}' is geen geldige waarde voor {1}</value>
+    <comment>Parameter 0 = input, 1 = property</comment>
+  </data>
+  <data name="CategorieBestaatAl" xml:space="preserve">
+    <value>Er bestaat al een categorie met code '{0}'.</value>
+  </data>
+  <data name="CategorieNietLeeg" xml:space="preserve">
+    <value>Er zijn nog personen gekoppeld aan deze categorie.</value>
+  </data>
+  <data name="FoutiefGroepsWerkJaar" xml:space="preserve">
+    <value>Deze persoon is niet gekoppeld aan de groep waarvan je hem/haar lid wil maken.</value>
+  </data>
+  <data name="FoutieveGroepCategorie" xml:space="preserve">
+    <value>Je probeert een persoon te koppelen aan een categorie uit een andere groep.</value>
+  </data>
+  <data name="GeenGeschikteAfdeling" xml:space="preserve">
+    <value>Er is geen geschikte afdeling gevonden voor deze persoon.</value>
+  </data>
+  <data name="FoutieveGroepFunctie" xml:space="preserve">
+    <value>Je probeert een lid te koppelen aan een categorie uit een andere groep.</value>
+  </data>
+  <data name="GeboorteDatumOntbreekt" xml:space="preserve">
+    <value>De geboortedatum moet gekend zijn.</value>
+  </data>
+  <data name="PersoonIsOverleden" xml:space="preserve">
+    <value>De persoon die je lid wilt maken is reeds overleden.</value>
+  </data>
+  <data name="FunctieVol" xml:space="preserve">
+    <value>Slechts {0} leden mogen de functie '{1}' hebben.</value>
+  </data>
+  <data name="FunctieLeeg" xml:space="preserve">
+    <value>Minstens {0} leden moeten de functie '{1}' hebben.</value>
+  </data>
+  <data name="FoutiefGroepsWerkJaarFunctie" xml:space="preserve">
+    <value>Je probeert een lid te koppelen aan een functie die niet geldig is voor het gegeven werkjaar.</value>
+  </data>
+  <data name="FoutiefLidTypeFunctie" xml:space="preserve">
+    <value>Deze functie is niet toegelaten voor dit type lid (kind/leiding).</value>
+  </data>
+  <data name="AfdelingNietBeschikbaar" xml:space="preserve">
+    <value>Minstens 1 gevraagde afdeling is niet beschikbaar in dit werkjaar.</value>
+  </data>
+  <data name="GemeenteNietGevonden" xml:space="preserve">
+    <value>Ongeldige WoonPlaatsID.</value>
+  </data>
+  <data name="StraatNietGevonden" xml:space="preserve">
+    <value>Straat {0} met postnummer {1} niet gevonden.</value>
+  </data>
+  <data name="FoutieveGroepAfdeling" xml:space="preserve">
+    <value>Je kan geen lid van de ene groep koppelen aan een afdeling van een andere.</value>
+  </data>
+  <data name="GroepsWerkJaarVoorbij" xml:space="preserve">
+    <value>Je kan geen aanpassingen meer doen aan vorige werkjaren.</value>
+  </data>
+  <data name="GeenGav" xml:space="preserve">
+    <value>Geen toegang.</value>
+    <comment>Zo weinig mogelijk details voor potentiële krakers.</comment>
+  </data>
+  <data name="WonenDaarAl" xml:space="preserve">
+    <value>Een of meerdere personen wonen al op het aangeduide adres.</value>
+  </data>
+  <data name="OngeldigPostNummer" xml:space="preserve">
+    <value>Ongeldig postnummer.</value>
+  </data>
+  <data name="VanTotUitstap" xml:space="preserve">
+    <value>Je uitstap kan niet eindigen voor hij begint.</value>
+  </data>
+  <data name="StraatOntbreekt" xml:space="preserve">
+    <value>Je gaf geen straatnaam mee.</value>
+  </data>
+  <data name="WoonPlaatsOntbreekt" xml:space="preserve">
+    <value>Je gaf geen woonplaats mee.</value>
+  </data>
+  <data name="FunctieNietLeeg" xml:space="preserve">
+    <value>Er zijn nog leden of leid(st)ers die die functie hebben.</value>
+  </data>
+  <data name="GroepsWerkJaarNietVanGroep" xml:space="preserve">
+    <value>Verkeerde groep.</value>
+  </data>
+  <data name="OngeldigLidType" xml:space="preserve">
+    <value>Ongeldig lidtype.</value>
+  </data>
+  <data name="PersonenKomenNietOvereen" xml:space="preserve">
+    <value>Personen komen niet overeen.</value>
+  </data>
+  <data name="OngeldigeGeboorteJarenVoorAfdeling" xml:space="preserve">
+    <value>Ongeldige geboortejaren voor het afdelingsjaar</value>
+  </data>
+  <data name="AfdelingsJaarBevatLeden" xml:space="preserve">
+    <value>AfdelingsJaar kan niet verwijderd worden omdat er nog leden of leiding in deze afdeling zitten.</value>
+  </data>
+  <data name="FouteDatumVolgorde" xml:space="preserve">
+    <value>Begindatum mag niet later zijn dan einddatum</value>
+    <comment>.</comment>
+  </data>
+  <data name="OngeldigeEindDatumVerzekering" xml:space="preserve">
+    <value>De einddatum is niet geldig voor dit type verzekering.</value>
+  </data>
+  <data name="OverlappendeVerzekering" xml:space="preserve">
+    <value>Deze persoon heeft al een dergelijke verzekering gedurende een overlappende periode.</value>
+  </data>
+  <data name="VerzekeringInVerleden" xml:space="preserve">
+    <value>De begindatum van een verzekering kan niet in het verleden liggen.</value>
+  </data>
+  <data name="DubbelGroepswerkjaar" xml:space="preserve">
+    <value>Er bestaat al een groepswerkjaar in dat werkjaar</value>
+  </data>
+  <data name="GeenAfdelingVoorLeeftijd" xml:space="preserve">
+    <value>Er is geen afdeling in jullie groep voor die leeftijd. Je maakt er best eerst een aan (of controleer de leeftijd van wie je wilt inschrijven).</value>
+  </data>
+  <data name="InschrijvenZonderAfdelingen" xml:space="preserve">
+    <value>Je kan geen kinderen inschrijven als je groep geen afdelingen heeft in het huidige werkjaar!</value>
+  </data>
+  <data name="TeJongVoorLeiding" xml:space="preserve">
+    <value>Deze persoon is nog te jong om leiding te worden.  Check eventueel geboortedatum en/of Chiroleeftijd.</value>
+  </data>
+  <data name="GeslachtVerplicht" xml:space="preserve">
+    <value>Je probeerde iemand in te schrijven van wie het geslacht niet bekend is.</value>
+  </data>
+  <data name="AfdelingNietVanGroep" xml:space="preserve">
+    <value>Je probeert een afdeling te activeren in een groepswerkjaar van een andere groep.  Prutser!</value>
+  </data>
+  <data name="Belgie" xml:space="preserve">
+    <value>België</value>
+  </data>
+  <data name="LandNietGevonden" xml:space="preserve">
+    <value>Het land {0} werd niet gevonden.</value>
+  </data>
+  <data name="UitstapAlGekoppeld" xml:space="preserve">
+    <value>De uitstap is al gekoppeld aan een ander werkjaar.</value>
+  </data>
+  <data name="DeelnemerNietVanUitstap" xml:space="preserve">
+    <value>Dit is een deelnemer van een andere uitstap.</value>
+  </data>
+  <data name="PublicatieInactief" xml:space="preserve">
+    <value>De publicatie '{0}' bestaat niet meer; je kunt geen abonnement meer nemen.</value>
+  </data>
+  <data name="AdNummerVerplicht" xml:space="preserve">
+    <value>Enkel personen met een AD-nummer komen in aanmerking voor een login.</value>
+  </data>
+  <data name="EMailVerplicht" xml:space="preserve">
+    <value>Een e-mailadres is verplicht</value>
+  </data>
+  <data name="LoginFormaat" xml:space="preserve">
+    <value>CHIROPUBLIC\{0}</value>
+    <comment>(want ik denk dat de loginservice het domein niet mee oplevert)</comment>
+  </data>
+  <data name="GebruikersRechtNietVerlengbaar" xml:space="preserve">
+    <value>Dit gebruikersrecht kan niet verlengd worden.</value>
+  </data>
+  <data name="GebruikersRechtWasAlVervallen" xml:space="preserve">
+    <value>Dit gebruikersrecht was al vervallen.</value>
+  </data>
+  <data name="TijdelijkeRechtenMailBody" xml:space="preserve">
+    <value>Beste {0},
+
+De gebruiker {1} heeft tijdelijk toegang gekregen tot jouw GroepsAdministratieProgramma.  Naar alle waarschijnlijkheid was dat omdat iemand van het nationaal secretariaat mee heeft gekeken naar jouw gegevens.
+
+Gebruiker: {1}
+Vervaldatum: {2}
+Extra info:
+{3}
+
+Als je niet weet waarover dit gaat, neem je best contact op met het secretariaat (03-231 07 95).
+
+Een overzichtje van wie er allemaal toegang heeft tot jouw GroepsAdministratieProgramma, vind je op
+https://gap.chiro.be/live/{4}/GebruikersRecht
+
+Groeten,
+de helpdesk</value>
+  </data>
+  <data name="TijdelijkeRechtenMailOnderwerp" xml:space="preserve">
+    <value>Tijdelijke gebruiker voor GAP</value>
+  </data>
+  <data name="TeJongVoorLeidingEnGeenGepasteAfdeling" xml:space="preserve">
+    <value>De persoon is te jong om leiding te worden en je groep heeft nog geen afdeling voor die leeftijd.</value>
+  </data>
+  <data name="JaarovergangTeVroeg" xml:space="preserve">
+    <value>De jaarovergang is enkel toegelaten vanaf een vooropgestelde datum.</value>
+  </data>
+  <data name="OngeldigeAfdelingBinnenGroep" xml:space="preserve">
+    <value>Een van de gevraagde afdelingen is geen afdeling van de gegeven groep.</value>
+  </data>
+  <data name="OngeldigeAfdelingNationaal" xml:space="preserve">
+    <value />
+  </data>
+  <data name="MinimumLeeftijd" xml:space="preserve">
+    <value>Het is niet toegelaten om kleuters in te schrijven.</value>
+  </data>
+  <data name="FoutieveGroepUitstap" xml:space="preserve">
+    <value>De groep van de uitstap verschilt van de groep van de deelnemer.</value>
+  </data>
+  <data name="NationaleFunctieVerwijderen" xml:space="preserve">
+    <value>Je kunt geen nationale functies verwijderen.</value>
+  </data>
+  <data name="GelijkaardigePersoon" xml:space="preserve">
+    <value>Er bestaat al een gelijkaardige persoon.</value>
+  </data>
+  <data name="AfdelingKindVerplicht" xml:space="preserve">
+    <value>Een kind moet exact 1 afdeling krijgen bij het inschrijven.</value>
+  </data>
+  <data name="AfdelingsJaarOngeldig" xml:space="preserve">
+    <value>Ongeldige koppeling afdeling-werkjaar</value>
+  </data>
+  <data name="GroepInactief" xml:space="preserve">
+    <value>Je groep is geregistreerd als gestopte groep.</value>
+  </data>
+  <data name="KindLidInKader" xml:space="preserve">
+    <value>Poging tot inschrijven kindleden in een kaderploeg.</value>
+  </data>
+  <data name="ContactMoetNieuwsBriefKrijgen" xml:space="preserve">
+    <value>Van een contactpersoon verwachten we dat hij/zij zich inschrijft voor de nieuwsbrief.</value>
+  </data>
+  <data name="LidWasAlIngeschreven" xml:space="preserve">
+    <value>Je probeerde een persoon in te schrijven die al lid is.</value>
+  </data>
+  <data name="AdresVerplicht" xml:space="preserve">
+    <value>Een adres is verplicht.</value>
+  </data>
+  <data name="LidProbleem" xml:space="preserve">
+    <value>Algemeen probleem bij inschrijving.</value>
+  </data>
+  <data name="KanWerkjaarNietTerugDraaien" xml:space="preserve">
+    <value>Het werkjaar kan niet worden teruggedraaid; er zijn al aangesloten leden.</value>
+  </data>
+  <data name="GebruikersServiceOnbeschikbaar" xml:space="preserve">
+    <value>(onbeschikbaar)</value>
+    <comment>User name als de loginservice niet beschikbaar is (bijv. in dev)</comment>
+  </data>
+  <data name="GebruikersServiceNietGeconfigureerd" xml:space="preserve">
+    <value>(not configured)</value>
+    <comment>Gebruikersnaam als loginservice niet geconfigureerd is, bijv. in staging.</comment>
+  </data>
+</root>

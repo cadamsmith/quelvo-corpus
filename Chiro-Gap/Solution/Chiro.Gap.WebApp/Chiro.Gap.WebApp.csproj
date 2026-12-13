@@ -1,0 +1,670 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{F9C3C5C0-D1B6-4AED-90B7-D327FC25EBDD}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Chiro.Gap.WebApp</RootNamespace>
+    <AssemblyName>Chiro.Gap.WebApp</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <TargetFrameworkProfile />
+    <UseIISExpress>false</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication>disabled</IISExpressAnonymousAuthentication>
+    <IISExpressWindowsAuthentication>enabled</IISExpressWindowsAuthentication>
+    <IISExpressUseClassicPipelineMode />
+    <MvcProjectUpgradeChecked>true</MvcProjectUpgradeChecked>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+    <UseGlobalApplicationHostFile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <UseVSHostingProcess>true</UseVSHostingProcess>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Web.WebPages">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.2\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="EPPlus, Version=4.0.5.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1">
+      <HintPath>..\packages\EPPlus.4.0.5\lib\net20\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Helpers">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.2\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.2\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.2\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.2\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.2\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=1.2.10.0, Culture=neutral, PublicKeyToken=1b44e1d426115821">
+      <HintPath>..\packages\log4net.1.2.10\lib\2.0\log4net.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controllers\AdressenController.cs" />
+    <Compile Include="Controllers\AfdelingenController.cs" />
+    <Compile Include="Controllers\CategorieenController.cs" />
+    <Compile Include="Controllers\FunctiesController.cs" />
+    <Compile Include="Controllers\GebruikersRechtController.cs" />
+    <Compile Include="Controllers\GroepController.cs" />
+    <Compile Include="Controllers\PersonenEnLedenController.cs" />
+    <Compile Include="Controllers\UitstappenController.cs" />
+    <Compile Include="ExcelResult.cs" />
+    <Compile Include="GapSortering.cs" />
+    <Compile Include="Controllers\VerzekeringController.cs" />
+    <Compile Include="HtmlHelpers\AfdelingsLinksHelper.cs" />
+    <Compile Include="HtmlHelpers\CheckBoxListHelper.cs" />
+    <Compile Include="Controllers\BaseController.cs" />
+    <Compile Include="Controllers\GavController.cs" />
+    <Compile Include="Controllers\LedenController.cs" />
+    <Compile Include="Controllers\PersonenController.cs" />
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="HtmlHelpers\CommunicatieHelper.cs" />
+    <Compile Include="HtmlHelpers\InfoLinkHelper.cs" />
+    <Compile Include="HtmlHelpers\PermissieHelper.cs" />
+    <Compile Include="HtmlHelpers\RadioButtonListHelper.cs" />
+    <Compile Include="HtmlHelpers\PersoonsLinkHelper.cs" />
+    <Compile Include="HtmlHelpers\PrintLijstHelper.cs" />
+    <Compile Include="HtmlHelpers\PagingHelper.cs" />
+    <Compile Include="ModelStateWrapper.cs" />
+    <Compile Include="Models\AdresVerwijderenModel.cs" />
+    <Compile Include="Models\AfdelingenBewerkenModel.cs" />
+    <Compile Include="Models\AfdelingInfoModel.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Models\AfdelingsOverzichtModel.cs" />
+    <Compile Include="Models\CategorieModel.cs" />
+    <Compile Include="Models\CommVormModel.cs" />
+    <Compile Include="Models\AfdelingsJaarModel.cs" />
+    <Compile Include="Models\DeelnemerBewerkenModel.cs" />
+    <Compile Include="Models\IMasterViewModel.cs" />
+    <Compile Include="Models\VoorkeursMailModel.cs" />
+    <Compile Include="Models\DubbelpuntModel.cs" />
+    <Compile Include="Models\FunctieModel.cs" />
+    <Compile Include="Models\GavOverzichtModel.cs" />
+    <Compile Include="Models\GebruikersDetailModel.cs" />
+    <Compile Include="Models\GroepInfoModel.cs" />
+    <Compile Include="Models\IAdresBewerkenModel.cs" />
+    <Compile Include="Models\InschrijvingsModel.cs" />
+    <Compile Include="Models\IntStringModel.cs" />
+    <Compile Include="Models\LidAfdelingenModel.cs" />
+    <Compile Include="Models\Mededeling.cs" />
+    <Compile Include="Models\NieuwePersoonModel.cs" />
+    <Compile Include="Models\PersoonEnLidModel.cs" />
+    <Compile Include="Models\GroepsInstellingenModel.cs" />
+    <Compile Include="Models\NieuweCommVormModel.cs" />
+    <Compile Include="Models\GavModel.cs" />
+    <Compile Include="Models\LidInfoModel.cs" />
+    <Compile Include="Models\LidFunctiesModel.cs" />
+    <Compile Include="Models\MasterViewModel.cs" />
+    <Compile Include="Models\PersonenLinksModel.cs" />
+    <Compile Include="Models\PersoonInfoModel.cs" />
+    <Compile Include="Models\AdresModel.cs" />
+    <Compile Include="ActionFilters\ParameterAccepterenAttribute.cs" />
+    <Compile Include="Models\GeselecteerdePersonenEnLedenModel.cs" />
+    <Compile Include="Models\PersoonsWijzigingModel.cs" />
+    <Compile Include="Models\UitstapDeelnemersModel.cs" />
+    <Compile Include="Models\UitstapInschrijfModel.cs" />
+    <Compile Include="Models\UitstapModel.cs" />
+    <Compile Include="Models\UitstapOverzichtModel.cs" />
+    <Compile Include="Models\GroepsAdresModel.cs" />
+    <Compile Include="Models\UitstapPlaatsBewerkenModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="ClientState.cs" />
+    <Compile Include="Settings.cs" />
+    <Compile Include="UnityControllerFactory.cs" />
+    <Compile Include="Views\Handleiding\Mailcontrole.aspx.cs">
+      <DependentUpon>Mailcontrole.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Views\Handleiding\Mailcontrole.aspx.designer.cs">
+      <DependentUpon>Mailcontrole.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <CodeAnalysisDictionary Include="..\CustomDictionary.xml">
+      <Link>Views\CustomDictionary.xml</Link>
+    </CodeAnalysisDictionary>
+    <Content Include="Content\images\animated-overlay.gif" />
+    <Content Include="Content\images\back_disabled.png" />
+    <Content Include="Content\images\back_enabled.png" />
+    <Content Include="Content\images\back_enabled_hover.png" />
+    <Content Include="Content\images\clear.png" />
+    <Content Include="Content\images\Exclamation.png" />
+    <Content Include="Content\images\forward_disabled.png" />
+    <Content Include="Content\images\forward_enabled.png" />
+    <Content Include="Content\images\forward_enabled_hover.png" />
+    <Content Include="Content\images\linedpaper.png" />
+    <Content Include="Content\images\loading.gif" />
+    <Content Include="Content\images\sort_asc.png" />
+    <Content Include="Content\images\sort_asc_disabled.png" />
+    <Content Include="Content\images\sort_both.png" />
+    <Content Include="Content\images\sort_desc.png" />
+    <Content Include="Content\images\sort_desc_disabled.png" />
+    <Content Include="Content\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="Content\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="Content\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="Content\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Content\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="Content\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="Content\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="Content\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="Content\images\ui-icons_222222_256x240.png" />
+    <Content Include="Content\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="Content\images\ui-icons_454545_256x240.png" />
+    <Content Include="Content\images\ui-icons_888888_256x240.png" />
+    <Content Include="Content\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Content\indicator.gif" />
+    <Content Include="Content\jquery-ui-1.10.2.custom.css" />
+    <Content Include="Content\jqueryui-editable.css" />
+    <Content Include="Content\oLanguage.txt" />
+    <Content Include="Content\print.css" />
+    <Content Include="Content\Screenshots\AdresWijzigen_pen.png" />
+    <Content Include="Content\Screenshots\AdresWijzigen_Venster.png" />
+    <Content Include="Content\Screenshots\Afdeling_van_leiding_wijzigen.png" />
+    <Content Include="Content\Screenshots\CategorieWijzigen_MeerderePersonen.png" />
+    <Content Include="Content\Screenshots\CategorieWijzigen_Persoonsfiche.png" />
+    <Content Include="Content\Screenshots\CategorieWijzigen_Popup.png" />
+    <Content Include="Content\Screenshots\Chiroleeftijd_aanpassen.png" />
+    <Content Include="Content\Screenshots\Deelnemersinfo_bewerken.png" />
+    <Content Include="Content\Screenshots\Deelnemers_inschrijven.png" />
+    <Content Include="Content\Screenshots\Fiche_bivakdetails_met_leden.png" />
+    <Content Include="Content\Screenshots\Fiche_bivakdetails_zonder_leden.png" />
+    <Content Include="Content\Screenshots\Filteren_Iedereen.png" />
+    <Content Include="Content\Screenshots\Filteren_Ingeschreven.png" />
+    <Content Include="Content\Screenshots\Formulier_bivakdetails.png" />
+    <Content Include="Content\Screenshots\Gebruikersrecht_toekennen.png" />
+    <Content Include="Content\Screenshots\GegevensAanpassen_Persoonsfiche.png" />
+    <Content Include="Content\Screenshots\IC-schadeoverzicht-stap1.png" />
+    <Content Include="Content\Screenshots\IC-schadeaangifte-stap1.png" />
+    <Content Include="Content\Screenshots\IC-schadeaangifte-stap2.png" />
+    <Content Include="Content\Screenshots\IC-schadeaangifte-stap3.png" />
+    <Content Include="Content\Screenshots\IC-schadeoverzicht-stap2.jpg" />
+    <Content Include="Content\Screenshots\IC-startpagina.png" />
+    <Content Include="Content\Screenshots\Inschrijving_uitstap_bevestigen.png" />
+    <Content Include="Content\Screenshots\Jaarovergang03_leden_inschrijven.png" />
+    <Content Include="Content\Screenshots\LijstDownloaden_AantalPersonen.png" />
+    <Content Include="Content\Screenshots\LijstDownloaden_Link.png" />
+    <Content Include="Content\Screenshots\Links_rechts_bovenaan.png" />
+    <Content Include="Content\Screenshots\Link_Groepscategorieen.png" />
+    <Content Include="Content\Screenshots\Mensen_van_afdeling_veranderen.png" />
+    <Content Include="Content\Screenshots\NieuwAdres.png" />
+    <Content Include="Content\Screenshots\NieuwAdres_PopUp.png" />
+    <Content Include="Content\Screenshots\Nieuwe_uitstap.png" />
+    <Content Include="Content\Screenshots\NieuwLid_Iedereen.png" />
+    <Content Include="Content\Screenshots\NieuwLid_MeerdereLedenInschrijven.png" />
+    <Content Include="Content\Screenshots\NieuwLid_PersoonsFiche.png" />
+    <Content Include="Content\Screenshots\Overzicht_gebruikersrechten.png" />
+    <Content Include="Content\Screenshots\Tabblad_bivak.png" />
+    <Content Include="Content\Screenshots\Tabblad_NieuwePersoon.png" />
+    <Content Include="Content\Screenshots\Tabblad_NieuwePersoon_PersoonsFiche.png" />
+    <Content Include="Content\Screenshots\Toegekend_gebruikersrecht.png" />
+    <Content Include="Content\Screenshots\Uitschrijven.png" />
+    <Content Include="Content\Screenshots\Verzekeren_loonverlies.png" />
+    <Content Include="Content\Screenshots\Verzekeren_loonverlies_bevestiging.png" />
+    <Content Include="Content\Screenshots\Werkbalk_Iedereen.png" />
+    <Content Include="Content\Screenshots\Werkbalk_Ingeschreven.png" />
+    <Content Include="Content\Screenshots\Werkbalk_PersoonToevoegen.png" />
+    <Content Include="Content\Screenshots\Zoeken_Paginering.png" />
+    <Content Include="Content\Screenshots\Zoeken_Paginering2.png" />
+    <Content Include="Content\Screenshots\Zoeken_Paginering3.png" />
+    <Content Include="Content\Screenshots\Zoeken_Zoekbalk.png" />
+    <Content Include="Content\Screenshots\ZusBroer.png" />
+    <Content Include="Content\TableTools.css" />
+    <Content Include="Default.aspx" />
+    <Content Include="Global.asax" />
+    <Compile Include="Models\InschrijfbaarLid.cs" />
+    <None Include="Scripts\jquery-1.10.2.intellisense.js" />
+    <Content Include="Scripts\jquery-1.10.2.js" />
+    <Content Include="Scripts\jquery-1.10.2.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\Modules\AdresModule.js" />
+    <Content Include="Scripts\Utility\algemeneFuncties.js" />
+    <Content Include="Scripts\Utility\datestringsort.js" />
+    <Content Include="Content\media\gap-handleiding.pdf" />
+    <Content Include="Scripts\jquery-1.10.2.min.map" />
+    <None Include="Scripts\jquery\jquery-2.1.3.intellisense.js" />
+    <Content Include="Scripts\jquery\jquery-2.1.3.js" />
+    <Content Include="Scripts\jquery\jquery-2.1.3.min.js" />
+    <Content Include="Scripts\Modules\GroepModule.js" />
+    <Content Include="Scripts\Modules\PersoonModule.js" />
+    <Content Include="Scripts\jquery-overzicht-leden.js" />
+    <Content Include="Scripts\jquery-persoons-fiche.js" />
+    <Content Include="Content\jquery.dataTables_themeroller.css" />
+    <Content Include="Scripts\jquery\jquery-ui-1.10.2.custom.min.js" />
+    <Content Include="Scripts\jquery-uitstap.js" />
+    <Content Include="Scripts\jquery\jquery.dataTables.min.js" />
+    <Content Include="Scripts\jquery\jquery-2.1.3.min.map" />
+    <None Include="Scripts\jquery\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery\jquery.validate.js" />
+    <Content Include="Scripts\jquery\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\jquery\jqueryui-editable.js" />
+    <Content Include="Scripts\jquery-overzicht-iedereen.js" />
+    <Content Include="Scripts\moment.js" />
+    <Content Include="Scripts\ZeroClipboard.js" />
+    <Content Include="Views\Afdelingen\AfdelingsJaar.aspx" />
+    <Content Include="Views\Functies\Bewerken.aspx" />
+    <Content Include="Views\Gav\Index.aspx" />
+    <Content Include="Views\GebruikersRecht\Index.aspx" />
+    <Content Include="Views\Groep\AdresBewerken.aspx" />
+    <Content Include="Views\Groep\Categorieen.aspx" />
+    <Content Include="Views\Groep\Afdelingen.aspx" />
+    <Content Include="Views\Groep\NaamWijzigen.aspx" />
+    <Content Include="Views\Groep\Functies.aspx" />
+    <Content Include="Views\Handleiding\Mailcontrole.aspx" />
+    <Content Include="Views\Handleiding\Verzekering.aspx" />
+    <Content Include="Views\Handleiding\Zoeken.aspx" />
+    <Content Include="Views\Handleiding\Deadlines.aspx" />
+    <Content Include="Views\Handleiding\Deelnemersadministratie.aspx" />
+    <Content Include="Views\Handleiding\DeelnemersInschrijven.aspx" />
+    <Content Include="Views\Handleiding\GavsBeheren.aspx" />
+    <Content Include="Views\Handleiding\LeidingVanAfdelingVeranderen.aspx" />
+    <Content Include="Views\Handleiding\MedewerkersInschrijven.aspx" />
+    <Content Include="Views\Handleiding\UitstapBewerken.aspx" />
+    <Content Include="Views\Handleiding\Uitstappen.aspx" />
+    <Content Include="Views\Handleiding\UitstapToevoegen.aspx" />
+    <Content Include="Views\Handleiding\WaaromBivakaangifte.aspx" />
+    <Content Include="Views\Handleiding\WaaromContactgegevens.aspx" />
+    <Content Include="Views\JaarOvergang\Afdeling.aspx" />
+    <Content Include="Views\JaarOvergang\TerugDraaien.aspx" />
+    <Content Include="Views\Leden\AfdelingenBewerken.aspx" />
+    <Content Include="Views\Leden\Index.aspx" />
+    <Content Include="Views\Personen\Bewerken.aspx" />
+    <Content Include="Views\Personen\NieuwsBrief.aspx" />
+    <Content Include="Views\Personen\Dubbelpunt.aspx" />
+    <Content Include="Views\Personen\OverledenPersoon.aspx" />
+    <Content Include="Views\Shared\NavigatieBeperktControl.ascx" />
+    <Content Include="Views\Personen\Inschrijven.aspx" />
+    <Content Include="Views\Personen\AdresVerwijderen.aspx" />
+    <Content Include="Views\Personen\CommVormBewerken.aspx" />
+    <Content Include="Views\Personen\CategorieToevoegenAanLijst.aspx" />
+    <Content Include="Views\Afdelingen\Nieuw.aspx" />
+    <Content Include="Views\Personen\InschrijvenVoorUitstap.aspx" />
+    <Content Include="Views\Personen\NieuweCommVorm.aspx" />
+    <Content Include="Views\Personen\Nieuw.aspx" />
+    <Content Include="Views\Personen\Index.aspx" />
+    <Content Include="Views\Personen\AdresBewerken.aspx" />
+    <Content Include="Views\Shared\AdresBewerkenControl.ascx" />
+    <Content Include="Views\Shared\LedenLijstControl.ascx" />
+    <Content Include="Views\Shared\PersonenLijstControl.ascx" />
+    <Content Include="Views\Shared\TerugNaarLijstLinkControl.ascx" />
+    <Content Include="Views\Uitstappen\Bekijken.aspx" />
+    <Content Include="Views\Uitstappen\DeelnemerBewerken.aspx" />
+    <Content Include="Views\Uitstappen\Index.aspx" />
+    <Content Include="Views\Uitstappen\Bewerken.aspx" />
+    <Content Include="Views\Uitstappen\PlaatsBewerken.aspx" />
+    <Content Include="Views\Verzekering\EmailOntbreekt.aspx" />
+    <Content Include="Views\Verzekering\GavKoppelingOntbreekt.aspx" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Content\Site.css" />
+    <Content Include="Views\Shared\Site.Master" />
+    <Content Include="Views\Web.config" />
+    <Content Include="Scripts\jquery\jquery-ui.js" />
+    <Content Include="Scripts\jquery\jquery-ui.min.js" />
+    <Content Include="Scripts\MicrosoftAjax.js" />
+    <Content Include="Scripts\MicrosoftAjax.debug.js" />
+    <Content Include="Scripts\MicrosoftMvcAjax.js" />
+    <Content Include="Scripts\MicrosoftMvcAjax.debug.js" />
+    <Content Include="Scripts\MicrosoftMvcValidation.js" />
+    <Content Include="Scripts\MicrosoftMvcValidation.debug.js" />
+    <Content Include="Scripts\jquery\jquery.unobtrusive-ajax.js" />
+    <Content Include="Scripts\jquery\jquery.unobtrusive-ajax.min.js" />
+    <Content Include="Content\themes\base\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="Content\themes\base\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="Content\themes\base\images\ui-icons_222222_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_454545_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_888888_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Content\themes\base\jquery-ui.css" />
+    <Content Include="Views\Handleiding\AfdelingLeidingWijzigen.aspx" />
+    <Content Include="Content\Screenshots\LijstDownloaden_knoppen.PNG" />
+    <Content Include="Content\Screenshots\Tabblad_NieuwePersoon_Inschrijven.PNG" />
+    <Content Include="Content\Screenshots\Zoeken_Sortering.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Content\images\Sorting icons.psd" />
+    <Content Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Views\Shared\Handleiding.Master" />
+    <Content Include="Views\Shared\Fout.Master" />
+    <Content Include="Views\Shared\Globaal.Master" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\tools\DotNetCasClient\DotNetCasClient\DotNetCasClient.csproj">
+      <Project>{883A296E-C898-4D1F-9ED9-DE7569DEFB3D}</Project>
+      <Name>DotNetCasClient</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Chiro.Cdf.AdnrWcfExtension\Chiro.Cdf.AdnrWcfExtension.csproj">
+      <Project>{07954288-81A1-45B5-8D4A-349356FA8472}</Project>
+      <Name>Chiro.Cdf.AdnrWcfExtension</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Chiro.Cdf.Authentication.Cas\Chiro.Cdf.Authentication.Cas.csproj">
+      <Project>{22FC3247-9A1A-4B57-89AB-CB53B90146FE}</Project>
+      <Name>Chiro.Cdf.Authentication.Cas</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Chiro.Cdf.Authentication.DevDummy\Chiro.Cdf.Authentication.Dev.csproj">
+      <Project>{80B76267-F691-4549-9811-E94E057104CD}</Project>
+      <Name>Chiro.Cdf.Authentication.Dev</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Chiro.Cdf.Authentication\Chiro.Cdf.Authentication.csproj">
+      <Project>{FB9A2752-D976-4D92-9974-0E9339D1FDD2}</Project>
+      <Name>Chiro.Cdf.Authentication</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Chiro.Cdf.Ioc.Factory\Chiro.Cdf.Ioc.Factory.csproj">
+      <Project>{66147F76-9D76-46A6-8FCE-1BBE317A6093}</Project>
+      <Name>Chiro.Cdf.Ioc.Factory</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Chiro.Cdf.ServiceHelper\Chiro.Cdf.ServiceHelper.csproj">
+      <Project>{BAAC24EC-57C1-4108-94BA-40FC0977762A}</Project>
+      <Name>Chiro.Cdf.ServiceHelper</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Chiro.Cdf.Ioc\Chiro.Cdf.Ioc.csproj">
+      <Project>{C100E957-CEE2-4707-BF13-C64553C28C7B}</Project>
+      <Name>Chiro.Cdf.Ioc</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Chiro.Cdf.Validation\Chiro.Cdf.Validation.csproj">
+      <Project>{B55EDF1F-DE3F-4E00-A359-0D56BE67E197}</Project>
+      <Name>Chiro.Cdf.Validation</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Chiro.Gap.Domain\Chiro.Gap.Domain.csproj">
+      <Project>{65D1DB34-9F12-48C6-88F8-3943E5A4609B}</Project>
+      <Name>Chiro.Gap.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Chiro.Gap.ExcelManip\Chiro.Gap.ExcelManip.csproj">
+      <Project>{B69C5D68-264F-483F-AB05-726B3C3FB1B1}</Project>
+      <Name>Chiro.Gap.ExcelManip</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Chiro.Gap.ServiceContracts\Chiro.Gap.ServiceContracts.csproj">
+      <Project>{8FAF739D-1058-4240-9466-BCA5DB8525D4}</Project>
+      <Name>Chiro.Gap.ServiceContracts</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Chiro.Gap.Validatie\Chiro.Gap.Validatie.csproj">
+      <Project>{853B7FDF-27B6-48BC-A220-F68CCE610B6B}</Project>
+      <Name>Chiro.Gap.Validatie</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Chiro.Gap.WebApp.Mappers\Chiro.Gap.WebApp.Mappers.csproj">
+      <Project>{8F364B79-3F24-46D7-B721-1181D8768848}</Project>
+      <Name>Chiro.Gap.WebApp.Mappers</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\Chirologo.png" />
+    <Content Include="Content\favicon.ico" />
+    <Compile Include="ActionFilters\ParametersMatchAttribute.cs" />
+    <Compile Include="Controllers\ErrorController.cs" />
+    <Compile Include="Controllers\GavTakenController.cs" />
+    <Compile Include="Controllers\HandleidingController.cs" />
+    <Compile Include="Controllers\JaarOvergangController.cs" />
+    <Compile Include="HtmlHelpers\AdresHelper.cs" />
+    <Compile Include="HtmlHelpers\TelefoonHelper.cs" />
+    <Compile Include="HtmlHelpers\GeslachtHelper.cs" />
+    <Compile Include="IVeelGebruikt.cs" />
+    <Compile Include="Models\BevestigingsModel.cs" />
+    <Compile Include="Models\GavTakenModel.cs" />
+    <Compile Include="Models\HandleidingModel.cs" />
+    <Compile Include="Models\JaarOvergangAfdelingsJaarModel.cs" />
+    <Compile Include="Models\JaarOvergangAfdelingsModel.cs" />
+    <Compile Include="Models\LedenLijstModel.cs" />
+    <Compile Include="Models\LedenLinksModel.cs" />
+    <Compile Include="Models\ProbeerLedenModel.cs" />
+    <Compile Include="VeelGebruikt.cs" />
+    <Content Include="Content\Screenshots\Afdeling_activeren.png" />
+    <Content Include="Content\Screenshots\assistent_database_01.png" />
+    <Content Include="Content\Screenshots\assistent_database_02.png" />
+    <Content Include="Content\Screenshots\assistent_database_03.png" />
+    <Content Include="Content\Screenshots\assistent_database_04_Opslaan.png" />
+    <Content Include="Content\Screenshots\Categorielijst_voor_categoriseren.png" />
+    <Content Include="Content\Screenshots\vjd_celeigenschappen_oproepen.png" />
+    <Content Include="Content\Screenshots\vjd_dagformule.png" />
+    <Content Include="Content\Screenshots\EditRest_communicatievormenlink.png" />
+    <Content Include="Content\Screenshots\excel2003_Opslaan_als.png" />
+    <Content Include="Content\Screenshots\vjd_maandformule.png" />
+    <Content Include="Content\Screenshots\vjd_sorteren.png" />
+    <Content Include="Content\Screenshots\vjd_sorteren2003.png" />
+    <Content Include="Content\Screenshots\vjd_standaardcelopmaak.png" />
+    <Content Include="Content\Screenshots\word2003_etiketten06.png" />
+    <Content Include="Content\Screenshots\word2003_etiketten07.png" />
+    <Content Include="Content\Screenshots\word2003_etiketten08.png" />
+    <Content Include="Content\Screenshots\word2003_etiketten10.png" />
+    <Content Include="Content\Screenshots\wordribbon_stap01.png" />
+    <Content Include="Content\Screenshots\wordribbon_stap02.png" />
+    <Content Include="Content\Screenshots\wordribbon_stap03.png" />
+    <Content Include="Content\Screenshots\wordribbon_stap04.png" />
+    <Content Include="Content\Screenshots\wordribbon_stap05.png" />
+    <Content Include="Content\Screenshots\wordribbon_stap06.png" />
+    <Content Include="Content\Screenshots\wordribbon_stap07.png" />
+    <Content Include="Content\Screenshots\wordribbon_stap08.png" />
+    <Content Include="Content\Screenshots\wordribbon_stap09.png" />
+    <Content Include="Content\Screenshots\wordribbon_stap10.png" />
+    <Content Include="Content\Screenshots\writer_Bestand_Nieuw.png" />
+    <Content Include="Content\Screenshots\writer_Etikettenblad_met_codes.png" />
+    <Content Include="Content\Screenshots\writer_Etikettenwizard.png" />
+    <Content Include="Content\Screenshots\Formulier_Nieuwe_communicatievorm.png" />
+    <Content Include="Content\Screenshots\Functie_toevoegen.png" />
+    <Content Include="Content\Screenshots\Groepsinstellingen_categorieen.png" />
+    <Content Include="Content\Screenshots\Groepsinstellingen_overzicht.png" />
+    <Content Include="Content\Screenshots\Iemand_bij_afdeling_zetten.png" />
+    <Content Include="Content\Screenshots\Inschrijven_MeerdereMensen.png" />
+    <Content Include="Content\Screenshots\Inschrijvingsgegevens.png" />
+    <Content Include="Content\Screenshots\Jaarovergang01_afdelingen_aanmaken.png" />
+    <Content Include="Content\Screenshots\Lidgegevens_basis.png" />
+    <Content Include="Content\Screenshots\Link_Afdelingen_aanpassen.png" />
+    <Content Include="Content\Screenshots\Link_Afdelingsverdeling_aanpassen.png" />
+    <Content Include="Content\Screenshots\Link_Functies_aanpassen.png" />
+    <Content Include="Content\Screenshots\Nieuwe_afdeling.png" />
+    <Content Include="Content\Screenshots\Jaarovergang02_afdelingen_verdelen.png" />
+    <Content Include="Content\Screenshots\Overzicht_afdelingen.png" />
+    <Content Include="Content\Screenshots\Tabblad_Iedereen.png" />
+    <Content Include="Content\Screenshots\Tabblad_Ingeschreven.png" />
+    <Content Include="Content\Screenshots\word2003_etiketten01.png" />
+    <Content Include="Content\Screenshots\word2003_etiketten02.png" />
+    <Content Include="Content\Screenshots\word2003_etiketten03.png" />
+    <Content Include="Content\Screenshots\word2003_etiketten04.png" />
+    <Content Include="Content\Screenshots\word2003_etiketten05.png" />
+    <Content Include="Content\Screenshots\word2003_etiketten09.png" />
+    <Content Include="Content\Screenshots\word2003_etiketten12.png" />
+    <Content Include="Content\Screenshots\word2003_etiketten13.png" />
+    <Content Include="Content\Screenshots\writer_Samenvoegen.png" />
+    <Content Include="Views\Categorieen\Index.aspx" />
+    <Content Include="Views\Handleiding\AfdelingActiveren.aspx" />
+    <Content Include="Views\Handleiding\AfdelingsverdelingAanpassen.aspx" />
+    <Content Include="Views\Handleiding\Categoriseren.aspx" />
+    <Content Include="Views\Handleiding\ChiroleeftijdAanpassen.aspx" />
+    <Content Include="Views\Handleiding\Colofon.aspx" />
+    <Content Include="Views\Handleiding\Dubbelpuntabonnement.aspx" />
+    <Content Include="Views\Handleiding\EtikettenInWord2003.aspx" />
+    <Content Include="Views\Handleiding\EtikettenInWordMetRibbon.aspx" />
+    <Content Include="Views\Handleiding\EtikettenInWriter.aspx" />
+    <Content Include="Views\Handleiding\EtikettenMaken.aspx" />
+    <Content Include="Views\Handleiding\ExcelVerjaardagslijst.aspx" />
+    <Content Include="Views\Handleiding\Feedback.aspx" />
+    <Content Include="Views\Handleiding\Filteren.aspx" />
+    <Content Include="Views\Handleiding\Fusioneren.aspx" />
+    <Content Include="Views\Handleiding\Groep.aspx" />
+    <Content Include="Views\Handleiding\Iedereen.aspx" />
+    <Content Include="Views\Handleiding\IemandsFunctiesAanpassen.aspx" />
+    <Content Include="Views\Handleiding\Ingeschreven.aspx" />
+    <Content Include="Views\Handleiding\Inschrijven.aspx" />
+    <Content Include="Views\Handleiding\Jaarovergang.aspx" />
+    <Content Include="Views\Handleiding\JaarovergangUitvoeren.aspx" />
+    <Content Include="Views\Handleiding\KostenAansluiting.aspx" />
+    <Content Include="Views\Handleiding\LijstDownloaden.aspx" />
+    <Content Include="Views\Handleiding\NieuwAdres.aspx" />
+    <Content Include="Views\Handleiding\NieuweAfdeling.aspx" />
+    <Content Include="Views\Handleiding\NieuweCategorie.aspx" />
+    <Content Include="Views\Handleiding\NieuweCommunicatievorm.aspx" />
+    <Content Include="Views\Handleiding\NieuweFunctie.aspx" />
+    <Content Include="Views\Handleiding\NieuwePersoon.aspx" />
+    <Content Include="Views\Handleiding\NieuweStraatnaam.aspx" />
+    <Content Include="Views\Handleiding\NieuwLid.aspx" />
+    <Content Include="Views\Handleiding\PersoonlijkeGegevensFiche.aspx" />
+    <Content Include="Views\Handleiding\Persoonsfiche.aspx" />
+    <Content Include="Views\Handleiding\Privacy.aspx" />
+    <Content Include="Views\Handleiding\SpecialeAfdelingen.aspx" />
+    <Content Include="Views\Handleiding\Trefwoorden.aspx" />
+    <Content Include="Views\Handleiding\Uitschrijven.aspx" />
+    <Content Include="Views\Handleiding\VeelgesteldeVragen.aspx" />
+    <Content Include="Views\Handleiding\VeranderenVanAfdeling.aspx" />
+    <Content Include="Views\Handleiding\AdresWijzigen.aspx" />
+    <Content Include="Views\Handleiding\VerzekeringLoonverlies.aspx" />
+    <Content Include="Views\Handleiding\ZusBroer.aspx" />
+    <Content Include="Views\Shared\LedenLinksControl.ascx" />
+    <Content Include="Views\Shared\GeenToegangControl.ascx" />
+    <Content Include="Views\Shared\GeenVerbindingControl.ascx" />
+    <Content Include="Views\Functies\Verwijderen.aspx" />
+    <Content Include="Views\Functies\Index.aspx" />
+    <Content Include="Views\Categorieen\CategorieVerwijderen.aspx" />
+    <Content Include="Views\GavTaken\Index.aspx" />
+    <Content Include="Views\Groep\Index.aspx" />
+    <Content Include="Views\Handleiding\Index.aspx" />
+    <Content Include="Views\JaarOvergang\Stap1AfdelingenSelecteren.aspx" />
+    <Content Include="Views\JaarOvergang\Stap2AfdelingsJarenVerdelen.aspx" />
+    <Content Include="Views\JaarOvergang\NieuweAfdelingMaken.aspx" />
+    <Content Include="Views\Leden\FunctiesToekennen.aspx" />
+    <Content Include="Views\Leden\LoonVerliesVerzekeren.aspx" />
+    <Content Include="Views\Shared\AlleHelpLinksControl.ascx" />
+    <Content Include="Views\Shared\Error.aspx" />
+    <Content Include="Views\Shared\GroepsGegevensControl.ascx" />
+    <Content Include="Views\Shared\LiveTestControl.ascx" />
+    <Content Include="Views\Shared\MededelingenControl.ascx" />
+    <Content Include="Views\Shared\NavigatieVolledigControl.ascx" />
+    <Content Include="Views\Shared\DisplayTemplates\Date.ascx" />
+    <Content Include="Views\Shared\PersonenLinksControl.ascx" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>Resources1.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v14.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target> -->
+  <Target Name="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(ProjectDir)\..\$(ProjectName)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>False</AutoAssignPort>
+          <DevelopmentServerPort>2767</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost/cgtest</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+    <MonoDevelop>
+      <Properties>
+        <XspParameters Port="8081" Address="127.0.0.1" SslMode="None" SslProtocol="Default" KeyType="None" CertFile="" KeyFile="" PasswordOptions="None" Password="" Verbose="True" />
+      </Properties>
+    </MonoDevelop>
+  </ProjectExtensions>
+</Project>

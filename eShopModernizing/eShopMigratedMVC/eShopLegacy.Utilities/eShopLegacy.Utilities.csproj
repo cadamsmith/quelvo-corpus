@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- BinaryFormatter is obsolete (SYSLIB0011) and gone from the .NET 9+ runtime. The compat package below
+         brings it back for /api/files only: see MIGRATION-LOG.md and quelvo ADR 0014. -->
+    <NoWarn>$(NoWarn);SYSLIB0011</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Runtime.Serialization.Formatters" Version="10.0.15" />
+  </ItemGroup>
+</Project>

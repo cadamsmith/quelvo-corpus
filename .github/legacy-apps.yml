@@ -1,0 +1,110 @@
+# The legacy apps "Build legacy apps" builds, one matrix entry each. The workflow's select job reads this file, keeps
+# the entries whose group a pull request touches and hands them to the build job as its matrix (quelvo ADR 0196).
+# Which paths belong to which group, and which groups bring in others, is in select-legacy-jobs.py.
+- name: eShop legacy MVC
+  group: eshop-mvc
+  solution: eShopModernizing/eShopLegacyMVCSolution/eShopLegacyMVC.sln
+  # eShopLegacy.Utilities targets 4.6.1, whose targeting pack the hosted image no longer has.
+  targeting-pack: net461
+  targeting-pack-version: v4.6.1
+  web: eShopModernizing/eShopLegacyMVCSolution/src/eShopLegacyMVC/eShopLegacyMVC.csproj
+  smoke-app: eshop-mvc
+  smoke-folder: eShopModernizing/smoke/mvc
+  # Fixed by the app: its connection string and its sequence scripts both name this database.
+  smoke-database: Microsoft.eShopOnContainers.Services.CatalogDb
+  # Saved after the smoke test and compared with the migrated app's by the replay job's Compare step.
+  capture: api/files,bundles/jquery,bundles/jqueryval,bundles/modernizr,bundles/bootstrap,Content/css
+  # Records the smoke session with Quelvo's recorder and checks the recording (quelvo #2, "Record a real
+  # session"). The allow-list is the catalog form's fields and the list's paging parameters.
+  record: session
+  record-fields: Id,Name,Description,Price,PictureFileName,CatalogTypeId,CatalogBrandId,AvailableStock,RestockThreshold,MaxStockThreshold,OnReorder,pageSize,pageIndex
+  record-check: eShopModernizing/smoke/mvc/check-recording.cs
+  # The published site, before run-smoke.ps1 changes its Web.config, for the replay job.
+  keep-site: site-eshop-mvc
+- name: eShop legacy Web Forms
+  group: eshop-webforms
+  solution: eShopModernizing/eShopLegacyWebFormsSolution/eShopLegacyWebForms.sln
+  web: eShopModernizing/eShopLegacyWebFormsSolution/src/eShopLegacyWebForms/eShopLegacyWebForms.csproj
+  smoke-app: eshop-webforms
+  smoke-folder: eShopModernizing/smoke/webforms
+  # The same database as the MVC app (its connection string and sequence scripts name it). Web.config
+  # ships with UseMockData=true; false makes the app create and seed it through its EF6 initializer.
+  smoke-database: Microsoft.eShopOnContainers.Services.CatalogDb
+  smoke-settings: UseMockData=false
+  # Compared with the migrated Web Forms app's by replay-webforms' Compare step. Pages are not: legacy's carry ViewState.
+  capture: Pics/1.png,images/brand.png,favicon.ico,bundles/modernizr,Content/css
+  # Records the smoke session for the replay-webforms job (quelvo ADR 0193). The allow-list is the forms'
+  # control ids, which the recorder matches on the last segment of a control-tree name.
+  record: session
+  record-fields: Name,Description,Brand,Type,BrandDropDownList,TypeDropDownList,Price,PictureFileName,Stock,Restock,Maxstock
+  record-check: eShopModernizing/smoke/webforms/check-recording.cs
+  # The published site, before run-smoke.ps1 changes its Web.config, for the replay-webforms job.
+  keep-site: site-eshop-webforms
+- name: Synthetic platform module package
+  group: platform
+  solution: synthetic/platform-module/Tidewater.Platform.sln
+  no-restore: true
+- name: Synthetic read-only API
+  group: read-only-api
+  solution: synthetic/read-only-api/Harborline.Rates.sln
+  web: synthetic/read-only-api/src/Harborline.Rates.Api/Harborline.Rates.Api.csproj
+  smoke-app: read-only-api
+  smoke-database: HarborlineRates
+  # Runs Quelvo's recorder inside the app, plus a probe handler, and checks what it wrote (quelvo #40).
+  # The allow-list is the probe's fields. "password" is listed on purpose: it must not be kept (quelvo ADR 0023).
+  record: probe
+  record-fields: mode,case,probe,n,pad,Quantity,contact,password
+  record-check: synthetic/recorder/check-recordings.cs
+  record-check-args: synthetic/recorder/QuelvoProbe.txt
+- name: Synthetic fat-controller app
+  group: fat-controller
+  solution: synthetic/fat-controller-app/Marlowe.Fleet.sln
+  web: synthetic/fat-controller-app/src/Marlowe.Fleet.Web/Marlowe.Fleet.Web.csproj
+  needs-platform: true
+  smoke-app: fat-controller-app
+  smoke-database: MarloweFleet
+  smoke-settings: Platform:Enabled=false
+  # The published site, before run-smoke.ps1 changes its Web.config, for the replay-stubs job.
+  keep-site: site-fat-controller-app
+- name: Synthetic static-context app
+  group: static-context
+  solution: synthetic/static-context-app/Pinecrest.Bookings.sln
+  web: synthetic/static-context-app/src/Pinecrest.Bookings.Web/Pinecrest.Bookings.Web.csproj
+  tests: synthetic/static-context-app/src/Pinecrest.Bookings.Tests/bin/Release/Pinecrest.Bookings.Tests.dll
+  smoke-app: static-context-app
+  smoke-database: PinecrestBookings
+  # Records the smoke session, which signs in with the seed account, for the replay-sign-in job (quelvo
+  # ADR 0038). UserName is left off the allow-list on purpose: replay must fill in a redacted one.
+  record: session
+  record-fields: date,ReturnUrl,RememberMe
+  record-check: synthetic/static-context-app/check-recording.cs
+  keep-site: site-static-context-app
+- name: Synthetic Web Forms app
+  group: webforms-app
+  solution: synthetic/webforms-app/Larkspur.Helpdesk.sln
+  web: synthetic/webforms-app/src/Larkspur.Helpdesk.Web/Larkspur.Helpdesk.Web.csproj
+  no-restore: true
+  smoke-app: webforms-app
+  smoke-database: LarkspurHelpdesk
+# The template family (quelvo ADR 0039, ADR 0041): compiled, published and every view compiled. No smoke
+# test yet: the db/ scripts have no seed data.
+- name: Template family, visitors (2015, MVC 5.2.3)
+  group: template-visitors
+  solution: synthetic/template-family/visitors/Fenwick.Visitors.sln
+  web: synthetic/template-family/visitors/src/Fenwick.Visitors.Web/Fenwick.Visitors.Web.csproj
+  targeting-pack: net461
+  targeting-pack-version: v4.6.1
+- name: Template family, training (2017, MVC 5.2.4)
+  group: template-training
+  solution: synthetic/template-family/training/Fenwick.Training.sln
+  web: synthetic/template-family/training/src/Fenwick.Training.Web/Fenwick.Training.Web.csproj
+- name: Template family, permits (2019, MVC 5.2.7)
+  group: template-permits
+  solution: synthetic/template-family/permits/Fenwick.Permits.sln
+  web: synthetic/template-family/permits/src/Fenwick.Permits.Web/Fenwick.Permits.Web.csproj
+  needs-platform: true
+- name: Template family, assets (2021, MVC 5.2.9)
+  group: template-assets
+  solution: synthetic/template-family/assets/Fenwick.Assets.sln
+  web: synthetic/template-family/assets/src/Fenwick.Assets.Web/Fenwick.Assets.Web.csproj
+  needs-platform: true

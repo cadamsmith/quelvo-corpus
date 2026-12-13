@@ -1,0 +1,84 @@
+@using Marlowe.Fleet.Web.Data
+@{
+    ViewBag.Title = "Reports";
+    var depots = (List<Depot>)ViewBag.Depots;
+    var years = (List<int>)ViewBag.Years;
+}
+<h2>Reports</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="panel panel-default">
+            <div class="panel-heading">Work orders (spreadsheet)</div>
+            <div class="panel-body">
+                @using (Html.BeginForm("WorkOrdersExcel", "Reports", FormMethod.Get, new { @class = "form-inline" }))
+                {
+                    <input class="form-control" name="from" placeholder="From dd/mm/yyyy" />
+                    <input class="form-control" name="to" placeholder="To dd/mm/yyyy" />
+                    <select class="form-control" name="depotId">
+                        <option value="">All depots</option>
+                        @foreach (var depot in depots)
+                        {
+                            <option value="@depot.DepotId">@depot.Name</option>
+                        }
+                    </select>
+                    <button type="submit" class="btn btn-default">Download</button>
+                }
+            </div>
+        </div>
+        <div class="panel panel-default">
+            <div class="panel-heading">Part usage (spreadsheet)</div>
+            <div class="panel-body">
+                @using (Html.BeginForm("PartUsageExcel", "Reports", FormMethod.Get, new { @class = "form-inline" }))
+                {
+                    @Html.DropDownList("year", new SelectList(years), new { @class = "form-control" })
+                    <button type="submit" class="btn btn-default">Download</button>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="panel panel-default">
+            <div class="panel-heading">Overdue inspections (PDF)</div>
+            <div class="panel-body">
+                @Html.ActionLink("All depots", "OverdueInspectionsPdf", null, new { @class = "btn btn-default" })
+                @foreach (var depot in depots)
+                {
+                    @Html.ActionLink(depot.Name, "OverdueInspectionsPdf", new { depotId = depot.DepotId }, new { @class = "btn btn-default" })
+                }
+            </div>
+        </div>
+        @if (ViewBag.CanManage)
+        {
+            <div class="panel panel-default">
+                <div class="panel-heading">Supervisor tasks</div>
+                <div class="panel-body">
+                    <p><button type="button" class="btn btn-warning" id="send-digest">Email overdue work orders to technicians</button></p>
+                    <div class="form-inline">
+                        <input class="form-control" id="export-year" value="@DateTime.Today.Year" size="5" />
+                        <input class="form-control" id="export-month" value="@DateTime.Today.Month" size="3" />
+                        <button type="button" class="btn btn-default" id="run-export">Write monthly export file</button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(function () {
+            $('#send-digest').on('click', function () {
+                if (!confirm('Send the overdue digest now?')) { return; }
+                fleet.post('Reports/EmailOverdueDigest', {}, function (result) {
+                    fleet.message(result.sent + ' emails sent, ' + result.failed + ' failed (' + result.overdue + ' overdue work orders).', result.success);
+                });
+            });
+            $('#run-export').on('click', function () {
+                fleet.post('Reports/SaveMonthlyExport', { year: $('#export-year').val(), month: $('#export-month').val() }, function (result) {
+                    fleet.message('Wrote ' + result.file + ' with ' + result.rows + ' rows.', true);
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,25 @@
+# Build output and local state. Imported upstream trees are kept byte-for-byte, so
+# nothing here may match a file that upstream tracks.
+.vs/
+*.user
+.DS_Store
+.env
+*.har
+recordings/
+synthetic/**/bin/
+synthetic/**/obj/
+synthetic/**/packages/
+synthetic/**/__pycache__/
+synthetic/.feed/*
+!synthetic/.feed/.gitkeep
+# Built by CI (build-legacy.yml keeps it as the tidewater-platform-package artifact), committed so a machine without
+# msbuild can restore the apps that use it: quelvo's eval runs them on .NET 10 (quelvo ADR 0084).
+!synthetic/.feed/Tidewater.Platform.2.3.0.nupkg
+eShopModernizing/eShopMigratedMVC/**/bin/
+eShopModernizing/eShopMigratedMVC/**/obj/
+eShopModernizing/eShopMigratedMVC/**/logFiles/
+eShopModernizing/eShopMigratedWebForms/**/bin/
+eShopModernizing/eShopMigratedWebForms/**/obj/
+eShopModernizing/eShopMigratedWebForms/**/logFiles/
+# The quelvo checkout that synthetic/recorder/check-recordings.cs builds against.
+/quelvo/

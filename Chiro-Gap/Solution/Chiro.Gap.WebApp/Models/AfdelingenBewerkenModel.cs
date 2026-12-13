@@ -1,0 +1,48 @@
+/*
+ * Copyright 2008-2013 the GAP developers. See the NOTICE file at the 
+ * top-level directory of this distribution, and at
+ * https://gapwiki.chiro.be/copyright
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ * 
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+using System.Collections.Generic;
+using Chiro.Gap.ServiceContracts.DataContracts;
+
+namespace Chiro.Gap.WebApp.Models
+{
+    /// <summary>
+    /// Model voor het bewerken van afdelingen van meer dan 1 persoon.
+    /// </summary>
+    public class AfdelingenBewerkenModel : MasterViewModel
+    {
+        public IEnumerable<ActieveAfdelingInfo> BeschikbareAfdelingen { get; set; }
+
+        /// <summary>
+        /// Details van de personen (om te laten zien)
+        /// </summary>
+        public IList<PersoonDetail> Personen { get; set; }
+
+        /// <summary>
+        /// ID's van de leden, voor postback
+        /// </summary>
+        public List<int> LidIDs { get; set; }
+
+        // AfdelingsJaarID of AfdelingsJaarIDs wordt gebruikt, alnaargelang de gebruiker
+        // 1 of meerdere afdelingen in kon geven.  (Dit laaste is het geval als er enkel
+        // leiding geselecteerd was.)
+
+        public int AfdelingsJaarID { get; set; }
+        public List<int> AfdelingsJaarIDs { get; set; }
+    }
+}

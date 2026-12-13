@@ -1,0 +1,101 @@
+@using Marlowe.Fleet.Web.Data
+@{
+    ViewBag.Title = "Vehicles";
+    var depots = (List<Depot>)ViewBag.Depots;
+    var types = (string[])ViewBag.VehicleTypes;
+}
+<h2>
+    Vehicles
+    @if (ViewBag.CanManage)
+    {
+        <button type="button" class="btn btn-primary pull-right" id="new-vehicle">Add vehicle</button>
+    }
+</h2>
+
+<form class="form-inline fleet-filters" id="vehicle-filters">
+    <select class="form-control" name="depotId">
+        <option value="">All depots</option>
+        @foreach (var depot in depots)
+        {
+            <option value="@depot.DepotId">@depot.Name</option>
+        }
+    </select>
+    <select class="form-control" name="vehicleType">
+        <option value="">Any type</option>
+        @foreach (var type in types)
+        {
+            <option>@type</option>
+        }
+    </select>
+    <select class="form-control" name="status">
+        <option value="">Any status</option>
+        <option>InService</option>
+        <option>OffRoad</option>
+    </select>
+    <input type="text" class="form-control" name="search" placeholder="Fleet number, registration, make" />
+    <label class="checkbox-inline"><input type="checkbox" name="includeRetired" value="true" /> Include retired</label>
+</form>
+
+<table class="table table-striped table-hover" id="vehicles">
+    <thead>
+        <tr><th>Fleet no.</th><th>Registration</th><th>Vehicle</th><th>Type</th><th>Depot</th><th class="text-right">Odometer</th><th>Status</th><th>Open WOs</th><th>Next inspection</th></tr>
+    </thead>
+</table>
+
+<div class="modal" id="vehicle-dialog" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header"><button type="button" class="close" data-dismiss="modal">&times;</button><h4 class="modal-title">Add vehicle</h4></div>
+            <div class="modal-body">
+                <form id="vehicle-form">
+                    <input type="hidden" name="VehicleId" value="0" />
+                    <div class="row">
+                        <div class="col-sm-6 form-group"><label>Fleet number</label><input class="form-control" name="FleetNumber" maxlength="12" /></div>
+                        <div class="col-sm-6 form-group"><label>Registration</label><input class="form-control" name="Registration" maxlength="12" /></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 form-group"><label>Make</label><input class="form-control" name="Make" maxlength="40" /></div>
+                        <div class="col-sm-6 form-group"><label>Model</label><input class="form-control" name="Model" maxlength="40" /></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-4 form-group">
+                            <label>Type</label>
+                            <select class="form-control" name="VehicleType">
+                                @foreach (var type in types)
+                                {
+                                    <option>@type</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-sm-4 form-group">
+                            <label>Depot</label>
+                            <select class="form-control" name="DepotId">
+                                @foreach (var depot in depots)
+                                {
+                                    <option value="@depot.DepotId">@depot.Name</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-sm-4 form-group"><label>Year built</label><input class="form-control" name="YearBuilt" value="@DateTime.Today.Year" /></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 form-group"><label>Odometer (km)</label><input class="form-control" name="OdometerKm" value="0" /></div>
+                        <div class="col-sm-6 form-group"><label>Acquired (dd/mm/yyyy)</label><input class="form-control" name="AcquiredOn" value="@DateTime.Today.ToString(Formats.DateFormat)" /></div>
+                    </div>
+                    <div class="form-group"><label>Notes</label><textarea class="form-control" name="Notes" rows="2"></textarea></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="vehicle-save">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/app/vehicles.js")"></script>
+    <script>
+        $(function () { fleet.vehicles.initList(); });
+    </script>
+}

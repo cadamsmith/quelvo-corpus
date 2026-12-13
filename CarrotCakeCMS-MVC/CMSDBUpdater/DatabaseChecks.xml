@@ -1,0 +1,204 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<tbl>
+	<querynugget>
+		<priority>5</priority>
+		<mode>LT</mode>
+		<rowcount>25</rowcount>
+		<alwayscheck>False</alwayscheck>
+		<testcontext>|AreCMSTablesIncomplete|AlterStep01|</testcontext>
+		<sql>
+			select distinct table_name, column_name
+			from [INFORMATION_SCHEMA].[COLUMNS]
+			where table_name like 'vw_carrot_Comment'
+		</sql>
+	</querynugget>
+
+	<querynugget>
+		<priority>3</priority>
+		<mode>LT</mode>
+		<rowcount>6</rowcount>
+		<alwayscheck>False</alwayscheck>
+		<testcontext>|AreCMSTablesIncomplete|AlterStep00|</testcontext>
+		<sql>
+			select distinct table_name
+			from [INFORMATION_SCHEMA].[COLUMNS]
+			where table_name like 'carrot%'
+		</sql>
+	</querynugget>
+
+	<querynugget>
+		<priority>1</priority>
+		<mode>EQ</mode>
+		<rowcount>0</rowcount>
+		<alwayscheck>False</alwayscheck>
+		<testcontext>|IsBlankDb|</testcontext>
+		<sql>
+			select distinct table_name
+			from [INFORMATION_SCHEMA].[COLUMNS]
+		</sql>
+	</querynugget>
+
+	<querynugget>
+		<priority>1</priority>
+		<mode>GTE</mode>
+		<rowcount>4</rowcount>
+		<alwayscheck>False</alwayscheck>
+		<testcontext>|DoCMSTablesExist|HasCarrotPrefix|AlterStep00|</testcontext>
+		<sql>
+			select distinct table_name
+			from [INFORMATION_SCHEMA].[COLUMNS]
+			where table_name in ('carrot_Sites', 'carrot_RootContent', 'carrot_Content', 'carrot_Widget')
+		</sql>
+	</querynugget>
+
+	<querynugget>
+		<priority>1</priority>
+		<mode>GTE</mode>
+		<rowcount>4</rowcount>
+		<alwayscheck>False</alwayscheck>
+		<testcontext>|DoCMSTablesExist|</testcontext>
+		<sql>
+			select distinct table_name
+			from [INFORMATION_SCHEMA].[COLUMNS]
+			where table_name in ('carrot_UserData', 'tblSites', 'tblRootContent', 'carrot_Sites', 'carrot_RootContent',
+			'membership_Role', 'membership_User', 'aspnet_Roles', 'aspnet_Users')
+		</sql>
+	</querynugget>
+
+	<querynugget>
+		<priority>20</priority>
+		<mode>EQ</mode>
+		<rowcount>5</rowcount>
+		<alwayscheck>False</alwayscheck>
+		<testcontext>|HasMembership|</testcontext>
+		<sql>
+			select distinct table_name from [INFORMATION_SCHEMA].[COLUMNS]
+			where table_name in('membership_Role', 'membership_User', 'membership_UserClaim', 'membership_UserLogin', 'membership_UserRole')
+		</sql>
+	</querynugget>
+
+	<querynugget>
+		<priority>2</priority>
+		<mode>GTE</mode>
+		<rowcount>2</rowcount>
+		<alwayscheck>False</alwayscheck>
+		<testcontext>|DoCMSTablesExist|DoAuthTablesExist|</testcontext>
+		<sql>
+			select distinct table_name
+			from [INFORMATION_SCHEMA].[COLUMNS]
+			where table_name in ('membership_Role', 'membership_User')
+		</sql>
+	</querynugget>
+
+	<querynugget>
+		<priority>5</priority>
+		<mode>GTE</mode>
+		<rowcount>1</rowcount>
+		<alwayscheck>False</alwayscheck>
+		<testcontext>|DoUsersExist|</testcontext>
+		<sql>
+			if exists( select * from [INFORMATION_SCHEMA].[COLUMNS] where table_name = 'membership_User' ) begin
+			select top 1 [UserName] as m_user from [dbo].[membership_User]
+			end else begin
+			if exists( select * from [INFORMATION_SCHEMA].[COLUMNS] where table_name = 'aspnet_Users' ) begin
+			select top 1 [UserName] as a_user from [dbo].[aspnet_Users]
+			end else begin
+			select top 0 'username' as no_user
+			end
+			end
+		</sql>
+	</querynugget>
+
+	<querynugget>
+		<priority>8</priority>
+		<mode>LT</mode>
+		<rowcount>3</rowcount>
+		<alwayscheck>False</alwayscheck>
+		<testcontext>|AreCMSTablesIncomplete|</testcontext>
+		<sql>
+			select * from [INFORMATION_SCHEMA].[COLUMNS]
+			where table_name = 'carrot_DataInfo'
+		</sql>
+	</querynugget>
+
+	<querynugget>
+		<priority>-1</priority>
+		<mode>LT</mode>
+		<rowcount>1</rowcount>
+		<alwayscheck>False</alwayscheck>
+		<testcontext>|SchemaVersionCheck|</testcontext>
+		<sql>
+			if not exists(select [table_name] from [INFORMATION_SCHEMA].[COLUMNS] where [table_name] in ('carrot_DataInfo') ) begin
+			select @DataKey as [DataKey], '' [DataValue]
+			end else begin
+			select [DataKey], [DataValue] from dbo.[carrot_DataInfo] where [DataKey] = @DataKey
+			end
+		</sql>
+	</querynugget>
+
+	<querynugget>
+		<priority>-1</priority>
+		<mode>LT</mode>
+		<rowcount>1</rowcount>
+		<alwayscheck>False</alwayscheck>
+		<testcontext>|SchemaVersionUpdate|</testcontext>
+		<sql>
+			if exists(select [table_name] from [INFORMATION_SCHEMA].[COLUMNS] where [table_name] in ('carrot_DataInfo') ) begin
+
+			if not exists(select * from dbo.[carrot_DataInfo] where [DataKey] = @DataKey) begin
+
+			insert into dbo.[carrot_DataInfo]([DataInfoID], [DataKey], [DataValue])
+			values (NewID(), @DataKey, @DataValue)
+
+			end else begin
+
+			update dbo.[carrot_DataInfo]
+			set [DataValue] = @DataValue
+			where [DataKey] = @DataKey
+
+			end
+
+			end
+		</sql>
+	</querynugget>
+
+	<querynugget>
+		<priority>12</priority>
+		<mode>LT</mode>
+		<rowcount>1</rowcount>
+		<alwayscheck>False</alwayscheck>
+		<testcontext>|AlterStep02|</testcontext>
+		<sql>
+			select o.name, o.type_desc
+			from sys.objects o
+			where o.name = 'carrot_UpdateGoLiveLocal'
+			AND o.object_id in (select m.object_id
+			from sys.sql_modules as m
+			where m.definition like '%replace(b.PostPrefix + ''/'' + rc.PageSlug, ''//'',  ''/'')%' )
+		</sql>
+	</querynugget>
+	<querynugget>
+		<priority>100</priority>
+		<mode>LT</mode>
+		<rowcount>2</rowcount>
+		<alwayscheck>False</alwayscheck>
+		<testcontext>|StepXX|</testcontext>
+		<sql>XXXXXXXXXXXXXXXX</sql>
+	</querynugget>
+	<querynugget>
+		<priority>100</priority>
+		<mode>LT</mode>
+		<rowcount>2</rowcount>
+		<alwayscheck>False</alwayscheck>
+		<testcontext>|StepXX|</testcontext>
+		<sql>XXXXXXXXXXXXXXXX</sql>
+	</querynugget>
+	<querynugget>
+		<priority>100</priority>
+		<mode>LT</mode>
+		<rowcount>2</rowcount>
+		<alwayscheck>False</alwayscheck>
+		<testcontext>|StepXX|</testcontext>
+		<sql>XXXXXXXXXXXXXXXX</sql>
+	</querynugget>
+</tbl>

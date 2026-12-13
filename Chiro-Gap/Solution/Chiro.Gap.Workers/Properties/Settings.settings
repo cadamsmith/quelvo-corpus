@@ -1,0 +1,45 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="Chiro.Gap.Workers.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="WerkjaarStartNationaal" Type="System.DateTime" Scope="Application">
+      <Value Profile="(Default)">1990-09-01</Value>
+    </Setting>
+    <Setting Name="WerkjaarVerplichteOvergang" Type="System.DateTime" Scope="Application">
+      <Value Profile="(Default)">1990-10-15</Value>
+    </Setting>
+    <Setting Name="LengteProbeerPeriode" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">21</Value>
+    </Setting>
+    <Setting Name="MaxLidLeefTijd" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">30</Value>
+    </Setting>
+    <Setting Name="BeginOvergangsPeriode" Type="System.DateTime" Scope="Application">
+      <Value Profile="(Default)">2000-07-01</Value>
+    </Setting>
+    <Setting Name="MinLeidingLeefTijd" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">15</Value>
+    </Setting>
+    <Setting Name="UniqueViolation" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">2627</Value>
+    </Setting>
+    <Setting Name="BivakAangifteStart" Type="System.DateTime" Scope="Application">
+      <Value Profile="(Default)">1990-05-01</Value>
+    </Setting>
+    <Setting Name="MinWerkJaarLidOverzetten" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">2011</Value>
+    </Setting>
+    <Setting Name="EindeGebruikersRecht" Type="System.DateTime" Scope="Application">
+      <Value Profile="(Default)">1990-11-01</Value>
+    </Setting>
+    <Setting Name="LiveConnSubstring" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">gaplive</Value>
+    </Setting>
+    <Setting Name="Chiro_Gap_Workers_MailcontroleService_Mailcontrole" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://extranet.chiro.be/datacontrole/mailcontrole.asmx</Value>
+    </Setting>
+    <Setting Name="Ketileeftijd" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">15</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

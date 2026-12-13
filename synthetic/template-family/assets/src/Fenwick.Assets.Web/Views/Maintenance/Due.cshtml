@@ -1,0 +1,22 @@
+@model IEnumerable<Fenwick.Assets.Data.Asset>
+
+@{
+    ViewBag.Title = "Due for maintenance";
+}
+
+<h2>Due for maintenance in the next @ViewBag.Days days</h2>
+<table class="table">
+    <tr>
+        <th>Tag</th>
+        <th>Description</th>
+        <th>Due</th>
+    </tr>
+    @foreach (var asset in Model)
+    {
+        <tr>
+            <td>@Html.ActionLink(asset.AssetTag, "Details", "Assets", new { id = asset.AssetId }, null)</td>
+            <td>@asset.Description</td>
+            <td>@(asset.NextMaintenanceOn.HasValue ? asset.NextMaintenanceOn.Value.ToString("dd MMM yyyy") : "")</td>
+        </tr>
+    }
+</table>

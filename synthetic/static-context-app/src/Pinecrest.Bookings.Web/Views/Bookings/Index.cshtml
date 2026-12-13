@@ -1,0 +1,50 @@
+@using Newtonsoft.Json
+@model CalendarPage
+@{
+    ViewBag.Title = "Calendar";
+}
+<h1>
+    <a class="day-nav" href="@Url.RouteUrl("Calendar", new { date = Model.Day.AddDays(-1).ToString("yyyy-MM-dd") })">&larr;</a>
+    @Model.Day.ToString("dddd d MMMM yyyy")
+    <a class="day-nav" href="@Url.RouteUrl("Calendar", new { date = Model.Day.AddDays(1).ToString("yyyy-MM-dd") })">&rarr;</a>
+    @if (Model.CanBook)
+    {
+        <a class="button" href="@Url.Action("Create", new { date = Model.Day.ToString("yyyy-MM-dd") })">New booking</a>
+    }
+</h1>
+
+<div id="calendar">
+    <p class="muted" data-bind="visible: bookings().length === 0">Nothing is booked on this day.</p>
+    <div class="calendar-grid" data-bind="foreach: rooms">
+        <section class="calendar-room">
+            <h2><span data-bind="text: name"></span> <small data-bind="text: 'seats ' + capacity"></small></h2>
+            <ul data-bind="foreach: $root.bookingsFor(roomId)">
+                <li data-bind="css: statusClass">
+                    <span class="time" data-bind="text: timeRange"></span>
+                    <strong data-bind="text: title"></strong>
+                    <span data-bind="text: memberName"></span>
+                    <span class="cost" data-bind="text: costText"></span>
+                    <span class="actions">
+                        <!-- ko if: $root.canBook && status() !== 'Cancelled' -->
+                        <a data-bind="attr: { href: editUrl }">Edit</a>
+                        <!-- /ko -->
+                        <!-- ko if: $root.canBook && status() === 'Tentative' -->
+                        <a href="#" data-bind="click: $root.confirm">Confirm</a>
+                        <!-- /ko -->
+                        <!-- ko if: canCancel -->
+                        <a href="#" data-bind="click: $root.cancel">Cancel</a>
+                        <!-- /ko -->
+                    </span>
+                </li>
+            </ul>
+            <p class="muted" data-bind="visible: $root.bookingsFor(roomId).length === 0">Free all day</p>
+        </section>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        // Written by Json.NET: camelCase property names and ISO dates.
+        pinecrest.pages.calendar.init(@Html.Raw(JsonConvert.SerializeObject(Model, JsonNetResult.Settings)));
+    </script>
+}

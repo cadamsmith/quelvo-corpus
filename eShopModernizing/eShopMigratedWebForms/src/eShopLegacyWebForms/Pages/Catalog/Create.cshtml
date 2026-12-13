@@ -1,0 +1,112 @@
+@page
+@model eShopLegacyWebForms.Catalog.Create
+@{
+    ViewData["Title"] = "Create";
+    const string priceMessage = "The Price must be a positive number with maximum two decimals between 0 and 1 million.";
+}
+
+<h2 class="esh-body-title">Create</h2>
+
+<form method="post">
+    <div class="form-horizontal">
+        <div class="form-group">
+            <label class="control-label col-md-2">Name</label>
+            <div class="col-md-3">
+                <input name="Name" type="text" id="Name" class="form-control"
+                       data-val="true" data-val-required="The Name field is required." />
+                <span class="field-validation-valid text-danger" data-valmsg-for="Name" data-valmsg-replace="true"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Description</label>
+            <div class="col-md-3">
+                <input name="Description" type="text" id="Description" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Brand</label>
+            <div class="col-md-3">
+                <select name="Brand" id="Brand" class="form-control">
+                    @foreach (var brand in Model.Brands)
+                    {
+                        <option value="@brand.Id">@brand.Brand</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Type</label>
+            <div class="col-md-3">
+                <select name="Type" id="Type" class="form-control">
+                    @foreach (var type in Model.Types)
+                    {
+                        <option value="@type.Id">@type.Type</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Price</label>
+            <div class="col-md-3">
+                <input name="Price" type="text" value="0.00" id="Price" class="form-control"
+                       data-val="true" data-val-number="@priceMessage"
+                       data-val-regex="@priceMessage" data-val-regex-pattern="^\s*[-+]?[\d,]*(\.\d{1,2})?\s*$"
+                       data-val-range="@priceMessage" data-val-range-min="0" data-val-range-max="1000000" />
+                <span class="text-danger" data-valmsg-for="Price" data-valmsg-replace="true"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Picture name</label>
+            <div class="col-md-4 esh-form-information">
+                Uploading images not allowed for this version.
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Stock</label>
+            <div class="col-md-3">
+                <input name="Stock" type="text" value="0" id="Stock" class="form-control"
+                       data-val="true" data-val-regex="The field Stock must be between 0 and 10 million." data-val-regex-pattern="^\s*[-+]?\d+\s*$"
+                       data-val-range="The field Stock must be between 0 and 10 million." data-val-range-min="0" data-val-range-max="10000000" />
+                <span class="text-danger" data-valmsg-for="Stock" data-valmsg-replace="true"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Restock</label>
+            <div class="col-md-3">
+                <input name="Restock" type="text" value="0" id="Restock" class="form-control"
+                       data-val="true" data-val-regex="The field Restock must be between 0 and 10 million." data-val-regex-pattern="^\s*[-+]?\d+\s*$"
+                       data-val-range="The field Restock must be between 0 and 10 million." data-val-range-min="0" data-val-range-max="10000000" />
+                <span class="text-danger" data-valmsg-for="Restock" data-valmsg-replace="true"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Max stock</label>
+            <div class="col-md-3">
+                <input name="Maxstock" type="text" value="0" id="Maxstock" class="form-control"
+                       data-val="true" data-val-regex="The field Max stock must be between 0 and 10 million." data-val-regex-pattern="^\s*[-+]?\d+\s*$"
+                       data-val-range="The field Max stock must be between 0 and 10 million." data-val-range-min="0" data-val-range-max="10000000" />
+                <span class="text-danger" data-valmsg-for="Maxstock" data-valmsg-replace="true"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-3 text-right esh-button-actions">
+                <a href="~/" class="btn esh-button esh-button-secondary">[ Cancel ]
+                </a>
+                <input type="submit" value="[ Create ]" class="btn esh-button esh-button-primary" />
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_Validation" />
+}

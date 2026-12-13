@@ -1,0 +1,717 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="FleetModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Depot">
+          <Key>
+            <PropertyRef Name="DepotId" />
+          </Key>
+          <Property Name="DepotId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="8" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Vehicle">
+          <Key>
+            <PropertyRef Name="VehicleId" />
+          </Key>
+          <Property Name="VehicleId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DepotId" Type="int" Nullable="false" />
+          <Property Name="FleetNumber" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="Registration" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="Make" Type="nvarchar" MaxLength="40" Nullable="false" />
+          <Property Name="Model" Type="nvarchar" MaxLength="40" Nullable="false" />
+          <Property Name="VehicleType" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="YearBuilt" Type="int" Nullable="false" />
+          <Property Name="OdometerKm" Type="int" Nullable="false" />
+          <Property Name="Status" Type="varchar" MaxLength="16" Nullable="false" />
+          <Property Name="AcquiredOn" Type="date" Nullable="false" />
+          <Property Name="RetiredOn" Type="date" />
+          <Property Name="Notes" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="Technician">
+          <Key>
+            <PropertyRef Name="TechnicianId" />
+          </Key>
+          <Property Name="TechnicianId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DepotId" Type="int" Nullable="false" />
+          <Property Name="UserName" Type="varchar" MaxLength="40" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="Email" Type="varchar" MaxLength="120" Nullable="false" />
+          <Property Name="HourlyRate" Type="decimal" Precision="8" Scale="2" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="WorkOrder">
+          <Key>
+            <PropertyRef Name="WorkOrderId" />
+          </Key>
+          <Property Name="WorkOrderId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="VehicleId" Type="int" Nullable="false" />
+          <Property Name="TechnicianId" Type="int" />
+          <Property Name="Reference" Type="varchar" MaxLength="16" Nullable="false" />
+          <Property Name="Title" Type="nvarchar" MaxLength="120" Nullable="false" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="Priority" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Status" Type="varchar" MaxLength="16" Nullable="false" />
+          <Property Name="OpenedOn" Type="datetime" Nullable="false" />
+          <Property Name="OpenedBy" Type="varchar" MaxLength="40" Nullable="false" />
+          <Property Name="DueOn" Type="date" />
+          <Property Name="ClosedOn" Type="datetime" />
+          <Property Name="ClosedBy" Type="varchar" MaxLength="40" />
+          <Property Name="OdometerKm" Type="int" />
+          <Property Name="LabourHours" Type="decimal" Precision="6" Scale="2" Nullable="false" />
+          <Property Name="TotalCost" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Part">
+          <Key>
+            <PropertyRef Name="PartId" />
+          </Key>
+          <Property Name="PartId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PartNumber" Type="varchar" MaxLength="24" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="120" Nullable="false" />
+          <Property Name="UnitCost" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="QuantityOnHand" Type="int" Nullable="false" />
+          <Property Name="ReorderLevel" Type="int" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="WorkOrderLine">
+          <Key>
+            <PropertyRef Name="WorkOrderLineId" />
+          </Key>
+          <Property Name="WorkOrderLineId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="WorkOrderId" Type="int" Nullable="false" />
+          <Property Name="PartId" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
+          <Property Name="UnitCost" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="AddedOn" Type="datetime" Nullable="false" />
+          <Property Name="AddedBy" Type="varchar" MaxLength="40" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Inspection">
+          <Key>
+            <PropertyRef Name="InspectionId" />
+          </Key>
+          <Property Name="InspectionId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="VehicleId" Type="int" Nullable="false" />
+          <Property Name="InspectionType" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="DueOn" Type="date" Nullable="false" />
+          <Property Name="CompletedOn" Type="date" />
+          <Property Name="Result" Type="varchar" MaxLength="12" />
+          <Property Name="InspectorName" Type="nvarchar" MaxLength="80" />
+          <Property Name="Notes" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="AuditEntry">
+          <Key>
+            <PropertyRef Name="AuditEntryId" />
+          </Key>
+          <Property Name="AuditEntryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EntityName" Type="varchar" MaxLength="40" Nullable="false" />
+          <Property Name="EntityId" Type="int" Nullable="false" />
+          <Property Name="Action" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UserName" Type="varchar" MaxLength="40" Nullable="false" />
+          <Property Name="OccurredOn" Type="datetime" Nullable="false" />
+          <Property Name="Detail" Type="nvarchar(max)" />
+        </EntityType>
+        <Association Name="FK_Vehicle_Depot">
+          <End Role="Depot" Type="Self.Depot" Multiplicity="1" />
+          <End Role="Vehicle" Type="Self.Vehicle" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Depot">
+              <PropertyRef Name="DepotId" />
+            </Principal>
+            <Dependent Role="Vehicle">
+              <PropertyRef Name="DepotId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Technician_Depot">
+          <End Role="Depot" Type="Self.Depot" Multiplicity="1" />
+          <End Role="Technician" Type="Self.Technician" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Depot">
+              <PropertyRef Name="DepotId" />
+            </Principal>
+            <Dependent Role="Technician">
+              <PropertyRef Name="DepotId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WorkOrder_Vehicle">
+          <End Role="Vehicle" Type="Self.Vehicle" Multiplicity="1" />
+          <End Role="WorkOrder" Type="Self.WorkOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vehicle">
+              <PropertyRef Name="VehicleId" />
+            </Principal>
+            <Dependent Role="WorkOrder">
+              <PropertyRef Name="VehicleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WorkOrder_Technician">
+          <End Role="Technician" Type="Self.Technician" Multiplicity="0..1" />
+          <End Role="WorkOrder" Type="Self.WorkOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Technician">
+              <PropertyRef Name="TechnicianId" />
+            </Principal>
+            <Dependent Role="WorkOrder">
+              <PropertyRef Name="TechnicianId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WorkOrderLine_WorkOrder">
+          <End Role="WorkOrder" Type="Self.WorkOrder" Multiplicity="1" />
+          <End Role="WorkOrderLine" Type="Self.WorkOrderLine" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="WorkOrder">
+              <PropertyRef Name="WorkOrderId" />
+            </Principal>
+            <Dependent Role="WorkOrderLine">
+              <PropertyRef Name="WorkOrderId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WorkOrderLine_Part">
+          <End Role="Part" Type="Self.Part" Multiplicity="1" />
+          <End Role="WorkOrderLine" Type="Self.WorkOrderLine" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Part">
+              <PropertyRef Name="PartId" />
+            </Principal>
+            <Dependent Role="WorkOrderLine">
+              <PropertyRef Name="PartId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inspection_Vehicle">
+          <End Role="Vehicle" Type="Self.Vehicle" Multiplicity="1" />
+          <End Role="Inspection" Type="Self.Inspection" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vehicle">
+              <PropertyRef Name="VehicleId" />
+            </Principal>
+            <Dependent Role="Inspection">
+              <PropertyRef Name="VehicleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="usp_FleetDashboardCounts" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="usp_OverdueInspections" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="DepotId" Type="int" Mode="In" />
+          <Parameter Name="AsOf" Type="date" Mode="In" />
+        </Function>
+        <Function Name="usp_PartUsageByMonth" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Year" Type="int" Mode="In" />
+        </Function>
+        <Function Name="usp_RecalculateWorkOrderCost" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="WorkOrderId" Type="int" Mode="In" />
+        </Function>
+        <EntityContainer Name="FleetModelStoreContainer">
+          <EntitySet Name="Depot" EntityType="Self.Depot" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Vehicle" EntityType="Self.Vehicle" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Technician" EntityType="Self.Technician" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="WorkOrder" EntityType="Self.WorkOrder" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Part" EntityType="Self.Part" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="WorkOrderLine" EntityType="Self.WorkOrderLine" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Inspection" EntityType="Self.Inspection" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AuditEntry" EntityType="Self.AuditEntry" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Vehicle_Depot" Association="Self.FK_Vehicle_Depot">
+            <End Role="Depot" EntitySet="Depot" />
+            <End Role="Vehicle" EntitySet="Vehicle" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Technician_Depot" Association="Self.FK_Technician_Depot">
+            <End Role="Depot" EntitySet="Depot" />
+            <End Role="Technician" EntitySet="Technician" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WorkOrder_Vehicle" Association="Self.FK_WorkOrder_Vehicle">
+            <End Role="Vehicle" EntitySet="Vehicle" />
+            <End Role="WorkOrder" EntitySet="WorkOrder" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WorkOrder_Technician" Association="Self.FK_WorkOrder_Technician">
+            <End Role="Technician" EntitySet="Technician" />
+            <End Role="WorkOrder" EntitySet="WorkOrder" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WorkOrderLine_WorkOrder" Association="Self.FK_WorkOrderLine_WorkOrder">
+            <End Role="WorkOrder" EntitySet="WorkOrder" />
+            <End Role="WorkOrderLine" EntitySet="WorkOrderLine" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WorkOrderLine_Part" Association="Self.FK_WorkOrderLine_Part">
+            <End Role="Part" EntitySet="Part" />
+            <End Role="WorkOrderLine" EntitySet="WorkOrderLine" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inspection_Vehicle" Association="Self.FK_Inspection_Vehicle">
+            <End Role="Vehicle" EntitySet="Vehicle" />
+            <End Role="Inspection" EntitySet="Inspection" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="FleetModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Depot">
+          <Key>
+            <PropertyRef Name="DepotId" />
+          </Key>
+          <Property Name="DepotId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Vehicles" Relationship="Self.FK_Vehicle_Depot" FromRole="Depot" ToRole="Vehicle" />
+          <NavigationProperty Name="Technicians" Relationship="Self.FK_Technician_Depot" FromRole="Depot" ToRole="Technician" />
+        </EntityType>
+        <EntityType Name="Vehicle">
+          <Key>
+            <PropertyRef Name="VehicleId" />
+          </Key>
+          <Property Name="VehicleId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DepotId" Type="Int32" Nullable="false" />
+          <Property Name="FleetNumber" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="Registration" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="Make" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="true" />
+          <Property Name="Model" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="true" />
+          <Property Name="VehicleType" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="YearBuilt" Type="Int32" Nullable="false" />
+          <Property Name="OdometerKm" Type="Int32" Nullable="false" />
+          <Property Name="Status" Type="String" Nullable="false" MaxLength="16" FixedLength="false" Unicode="false" />
+          <Property Name="AcquiredOn" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="RetiredOn" Type="DateTime" Precision="0" />
+          <Property Name="Notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Depot" Relationship="Self.FK_Vehicle_Depot" FromRole="Vehicle" ToRole="Depot" />
+          <NavigationProperty Name="WorkOrders" Relationship="Self.FK_WorkOrder_Vehicle" FromRole="Vehicle" ToRole="WorkOrder" />
+          <NavigationProperty Name="Inspections" Relationship="Self.FK_Inspection_Vehicle" FromRole="Vehicle" ToRole="Inspection" />
+        </EntityType>
+        <EntityType Name="Technician">
+          <Key>
+            <PropertyRef Name="TechnicianId" />
+          </Key>
+          <Property Name="TechnicianId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DepotId" Type="Int32" Nullable="false" />
+          <Property Name="UserName" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="FullName" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
+          <Property Name="HourlyRate" Type="Decimal" Nullable="false" Precision="8" Scale="2" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Depot" Relationship="Self.FK_Technician_Depot" FromRole="Technician" ToRole="Depot" />
+          <NavigationProperty Name="WorkOrders" Relationship="Self.FK_WorkOrder_Technician" FromRole="Technician" ToRole="WorkOrder" />
+        </EntityType>
+        <EntityType Name="WorkOrder">
+          <Key>
+            <PropertyRef Name="WorkOrderId" />
+          </Key>
+          <Property Name="WorkOrderId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="VehicleId" Type="Int32" Nullable="false" />
+          <Property Name="TechnicianId" Type="Int32" />
+          <Property Name="Reference" Type="String" Nullable="false" MaxLength="16" FixedLength="false" Unicode="false" />
+          <Property Name="Title" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Priority" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="String" Nullable="false" MaxLength="16" FixedLength="false" Unicode="false" />
+          <Property Name="OpenedOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="OpenedBy" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="DueOn" Type="DateTime" Precision="0" />
+          <Property Name="ClosedOn" Type="DateTime" Precision="3" />
+          <Property Name="ClosedBy" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="OdometerKm" Type="Int32" />
+          <Property Name="LabourHours" Type="Decimal" Nullable="false" Precision="6" Scale="2" />
+          <Property Name="TotalCost" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <NavigationProperty Name="Vehicle" Relationship="Self.FK_WorkOrder_Vehicle" FromRole="WorkOrder" ToRole="Vehicle" />
+          <NavigationProperty Name="Technician" Relationship="Self.FK_WorkOrder_Technician" FromRole="WorkOrder" ToRole="Technician" />
+          <NavigationProperty Name="Lines" Relationship="Self.FK_WorkOrderLine_WorkOrder" FromRole="WorkOrder" ToRole="WorkOrderLine" />
+        </EntityType>
+        <EntityType Name="Part">
+          <Key>
+            <PropertyRef Name="PartId" />
+          </Key>
+          <Property Name="PartId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PartNumber" Type="String" Nullable="false" MaxLength="24" FixedLength="false" Unicode="false" />
+          <Property Name="Description" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="true" />
+          <Property Name="UnitCost" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="QuantityOnHand" Type="Int32" Nullable="false" />
+          <Property Name="ReorderLevel" Type="Int32" Nullable="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="WorkOrderLines" Relationship="Self.FK_WorkOrderLine_Part" FromRole="Part" ToRole="WorkOrderLine" />
+        </EntityType>
+        <EntityType Name="WorkOrderLine">
+          <Key>
+            <PropertyRef Name="WorkOrderLineId" />
+          </Key>
+          <Property Name="WorkOrderLineId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="WorkOrderId" Type="Int32" Nullable="false" />
+          <Property Name="PartId" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+          <Property Name="UnitCost" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="AddedOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="AddedBy" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="WorkOrder" Relationship="Self.FK_WorkOrderLine_WorkOrder" FromRole="WorkOrderLine" ToRole="WorkOrder" />
+          <NavigationProperty Name="Part" Relationship="Self.FK_WorkOrderLine_Part" FromRole="WorkOrderLine" ToRole="Part" />
+        </EntityType>
+        <EntityType Name="Inspection">
+          <Key>
+            <PropertyRef Name="InspectionId" />
+          </Key>
+          <Property Name="InspectionId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="VehicleId" Type="Int32" Nullable="false" />
+          <Property Name="InspectionType" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DueOn" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="CompletedOn" Type="DateTime" Precision="0" />
+          <Property Name="Result" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="InspectorName" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="Notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Vehicle" Relationship="Self.FK_Inspection_Vehicle" FromRole="Inspection" ToRole="Vehicle" />
+        </EntityType>
+        <EntityType Name="AuditEntry">
+          <Key>
+            <PropertyRef Name="AuditEntryId" />
+          </Key>
+          <Property Name="AuditEntryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EntityName" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="EntityId" Type="Int32" Nullable="false" />
+          <Property Name="Action" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UserName" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="OccurredOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Detail" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_Vehicle_Depot">
+          <End Role="Depot" Type="Self.Depot" Multiplicity="1" />
+          <End Role="Vehicle" Type="Self.Vehicle" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Depot">
+              <PropertyRef Name="DepotId" />
+            </Principal>
+            <Dependent Role="Vehicle">
+              <PropertyRef Name="DepotId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Technician_Depot">
+          <End Role="Depot" Type="Self.Depot" Multiplicity="1" />
+          <End Role="Technician" Type="Self.Technician" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Depot">
+              <PropertyRef Name="DepotId" />
+            </Principal>
+            <Dependent Role="Technician">
+              <PropertyRef Name="DepotId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WorkOrder_Vehicle">
+          <End Role="Vehicle" Type="Self.Vehicle" Multiplicity="1" />
+          <End Role="WorkOrder" Type="Self.WorkOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vehicle">
+              <PropertyRef Name="VehicleId" />
+            </Principal>
+            <Dependent Role="WorkOrder">
+              <PropertyRef Name="VehicleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WorkOrder_Technician">
+          <End Role="Technician" Type="Self.Technician" Multiplicity="0..1" />
+          <End Role="WorkOrder" Type="Self.WorkOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Technician">
+              <PropertyRef Name="TechnicianId" />
+            </Principal>
+            <Dependent Role="WorkOrder">
+              <PropertyRef Name="TechnicianId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WorkOrderLine_WorkOrder">
+          <End Role="WorkOrder" Type="Self.WorkOrder" Multiplicity="1" />
+          <End Role="WorkOrderLine" Type="Self.WorkOrderLine" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="WorkOrder">
+              <PropertyRef Name="WorkOrderId" />
+            </Principal>
+            <Dependent Role="WorkOrderLine">
+              <PropertyRef Name="WorkOrderId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WorkOrderLine_Part">
+          <End Role="Part" Type="Self.Part" Multiplicity="1" />
+          <End Role="WorkOrderLine" Type="Self.WorkOrderLine" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Part">
+              <PropertyRef Name="PartId" />
+            </Principal>
+            <Dependent Role="WorkOrderLine">
+              <PropertyRef Name="PartId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Inspection_Vehicle">
+          <End Role="Vehicle" Type="Self.Vehicle" Multiplicity="1" />
+          <End Role="Inspection" Type="Self.Inspection" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vehicle">
+              <PropertyRef Name="VehicleId" />
+            </Principal>
+            <Dependent Role="Inspection">
+              <PropertyRef Name="VehicleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="FleetEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Depots" EntityType="Self.Depot" />
+          <EntitySet Name="Vehicles" EntityType="Self.Vehicle" />
+          <EntitySet Name="Technicians" EntityType="Self.Technician" />
+          <EntitySet Name="WorkOrders" EntityType="Self.WorkOrder" />
+          <EntitySet Name="Parts" EntityType="Self.Part" />
+          <EntitySet Name="WorkOrderLines" EntityType="Self.WorkOrderLine" />
+          <EntitySet Name="Inspections" EntityType="Self.Inspection" />
+          <EntitySet Name="AuditEntries" EntityType="Self.AuditEntry" />
+          <AssociationSet Name="FK_Vehicle_Depot" Association="Self.FK_Vehicle_Depot">
+            <End Role="Depot" EntitySet="Depots" />
+            <End Role="Vehicle" EntitySet="Vehicles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Technician_Depot" Association="Self.FK_Technician_Depot">
+            <End Role="Depot" EntitySet="Depots" />
+            <End Role="Technician" EntitySet="Technicians" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WorkOrder_Vehicle" Association="Self.FK_WorkOrder_Vehicle">
+            <End Role="Vehicle" EntitySet="Vehicles" />
+            <End Role="WorkOrder" EntitySet="WorkOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WorkOrder_Technician" Association="Self.FK_WorkOrder_Technician">
+            <End Role="Technician" EntitySet="Technicians" />
+            <End Role="WorkOrder" EntitySet="WorkOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WorkOrderLine_WorkOrder" Association="Self.FK_WorkOrderLine_WorkOrder">
+            <End Role="WorkOrder" EntitySet="WorkOrders" />
+            <End Role="WorkOrderLine" EntitySet="WorkOrderLines" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WorkOrderLine_Part" Association="Self.FK_WorkOrderLine_Part">
+            <End Role="Part" EntitySet="Parts" />
+            <End Role="WorkOrderLine" EntitySet="WorkOrderLines" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Inspection_Vehicle" Association="Self.FK_Inspection_Vehicle">
+            <End Role="Vehicle" EntitySet="Vehicles" />
+            <End Role="Inspection" EntitySet="Inspections" />
+          </AssociationSet>
+          <FunctionImport Name="usp_FleetDashboardCounts" ReturnType="Collection(FleetModel.usp_FleetDashboardCounts_Result)" />
+          <FunctionImport Name="usp_OverdueInspections" ReturnType="Collection(FleetModel.usp_OverdueInspections_Result)">
+            <Parameter Name="DepotId" Mode="In" Type="Int32" />
+            <Parameter Name="AsOf" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="usp_PartUsageByMonth" ReturnType="Collection(FleetModel.usp_PartUsageByMonth_Result)">
+            <Parameter Name="Year" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="usp_RecalculateWorkOrderCost">
+            <Parameter Name="WorkOrderId" Mode="In" Type="Int32" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="usp_FleetDashboardCounts_Result">
+          <Property Type="Int32" Name="OpenWorkOrders" Nullable="false" />
+          <Property Type="Int32" Name="OverdueWorkOrders" Nullable="false" />
+          <Property Type="Int32" Name="VehiclesOffRoad" Nullable="false" />
+          <Property Type="Int32" Name="InspectionsDueSoon" Nullable="false" />
+          <Property Type="Int32" Name="PartsBelowReorder" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="usp_OverdueInspections_Result">
+          <Property Type="Int32" Name="InspectionId" Nullable="false" />
+          <Property Type="Int32" Name="VehicleId" Nullable="false" />
+          <Property Type="String" Name="FleetNumber" Nullable="false" MaxLength="12" />
+          <Property Type="String" Name="Registration" Nullable="false" MaxLength="12" />
+          <Property Type="String" Name="DepotName" Nullable="false" MaxLength="80" />
+          <Property Type="String" Name="InspectionType" Nullable="false" MaxLength="20" />
+          <Property Type="DateTime" Name="DueOn" Nullable="false" Precision="0" />
+          <Property Type="Int32" Name="DaysOverdue" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="usp_PartUsageByMonth_Result">
+          <Property Type="Int32" Name="UsageMonth" Nullable="false" />
+          <Property Type="String" Name="PartNumber" Nullable="false" MaxLength="24" />
+          <Property Type="String" Name="Description" Nullable="false" MaxLength="120" />
+          <Property Type="Int32" Name="QuantityUsed" Nullable="false" />
+          <Property Type="Decimal" Name="TotalCost" Nullable="false" Precision="14" Scale="2" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="FleetModelStoreContainer" CdmEntityContainer="FleetEntities">
+          <EntitySetMapping Name="Depots">
+            <EntityTypeMapping TypeName="FleetModel.Depot">
+              <MappingFragment StoreEntitySet="Depot">
+                <ScalarProperty Name="DepotId" ColumnName="DepotId" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Vehicles">
+            <EntityTypeMapping TypeName="FleetModel.Vehicle">
+              <MappingFragment StoreEntitySet="Vehicle">
+                <ScalarProperty Name="VehicleId" ColumnName="VehicleId" />
+                <ScalarProperty Name="DepotId" ColumnName="DepotId" />
+                <ScalarProperty Name="FleetNumber" ColumnName="FleetNumber" />
+                <ScalarProperty Name="Registration" ColumnName="Registration" />
+                <ScalarProperty Name="Make" ColumnName="Make" />
+                <ScalarProperty Name="Model" ColumnName="Model" />
+                <ScalarProperty Name="VehicleType" ColumnName="VehicleType" />
+                <ScalarProperty Name="YearBuilt" ColumnName="YearBuilt" />
+                <ScalarProperty Name="OdometerKm" ColumnName="OdometerKm" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="AcquiredOn" ColumnName="AcquiredOn" />
+                <ScalarProperty Name="RetiredOn" ColumnName="RetiredOn" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Technicians">
+            <EntityTypeMapping TypeName="FleetModel.Technician">
+              <MappingFragment StoreEntitySet="Technician">
+                <ScalarProperty Name="TechnicianId" ColumnName="TechnicianId" />
+                <ScalarProperty Name="DepotId" ColumnName="DepotId" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="HourlyRate" ColumnName="HourlyRate" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WorkOrders">
+            <EntityTypeMapping TypeName="FleetModel.WorkOrder">
+              <MappingFragment StoreEntitySet="WorkOrder">
+                <ScalarProperty Name="WorkOrderId" ColumnName="WorkOrderId" />
+                <ScalarProperty Name="VehicleId" ColumnName="VehicleId" />
+                <ScalarProperty Name="TechnicianId" ColumnName="TechnicianId" />
+                <ScalarProperty Name="Reference" ColumnName="Reference" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Priority" ColumnName="Priority" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="OpenedOn" ColumnName="OpenedOn" />
+                <ScalarProperty Name="OpenedBy" ColumnName="OpenedBy" />
+                <ScalarProperty Name="DueOn" ColumnName="DueOn" />
+                <ScalarProperty Name="ClosedOn" ColumnName="ClosedOn" />
+                <ScalarProperty Name="ClosedBy" ColumnName="ClosedBy" />
+                <ScalarProperty Name="OdometerKm" ColumnName="OdometerKm" />
+                <ScalarProperty Name="LabourHours" ColumnName="LabourHours" />
+                <ScalarProperty Name="TotalCost" ColumnName="TotalCost" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Parts">
+            <EntityTypeMapping TypeName="FleetModel.Part">
+              <MappingFragment StoreEntitySet="Part">
+                <ScalarProperty Name="PartId" ColumnName="PartId" />
+                <ScalarProperty Name="PartNumber" ColumnName="PartNumber" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="UnitCost" ColumnName="UnitCost" />
+                <ScalarProperty Name="QuantityOnHand" ColumnName="QuantityOnHand" />
+                <ScalarProperty Name="ReorderLevel" ColumnName="ReorderLevel" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WorkOrderLines">
+            <EntityTypeMapping TypeName="FleetModel.WorkOrderLine">
+              <MappingFragment StoreEntitySet="WorkOrderLine">
+                <ScalarProperty Name="WorkOrderLineId" ColumnName="WorkOrderLineId" />
+                <ScalarProperty Name="WorkOrderId" ColumnName="WorkOrderId" />
+                <ScalarProperty Name="PartId" ColumnName="PartId" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="UnitCost" ColumnName="UnitCost" />
+                <ScalarProperty Name="AddedOn" ColumnName="AddedOn" />
+                <ScalarProperty Name="AddedBy" ColumnName="AddedBy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inspections">
+            <EntityTypeMapping TypeName="FleetModel.Inspection">
+              <MappingFragment StoreEntitySet="Inspection">
+                <ScalarProperty Name="InspectionId" ColumnName="InspectionId" />
+                <ScalarProperty Name="VehicleId" ColumnName="VehicleId" />
+                <ScalarProperty Name="InspectionType" ColumnName="InspectionType" />
+                <ScalarProperty Name="DueOn" ColumnName="DueOn" />
+                <ScalarProperty Name="CompletedOn" ColumnName="CompletedOn" />
+                <ScalarProperty Name="Result" ColumnName="Result" />
+                <ScalarProperty Name="InspectorName" ColumnName="InspectorName" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AuditEntries">
+            <EntityTypeMapping TypeName="FleetModel.AuditEntry">
+              <MappingFragment StoreEntitySet="AuditEntry">
+                <ScalarProperty Name="AuditEntryId" ColumnName="AuditEntryId" />
+                <ScalarProperty Name="EntityName" ColumnName="EntityName" />
+                <ScalarProperty Name="EntityId" ColumnName="EntityId" />
+                <ScalarProperty Name="Action" ColumnName="Action" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="OccurredOn" ColumnName="OccurredOn" />
+                <ScalarProperty Name="Detail" ColumnName="Detail" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="usp_FleetDashboardCounts" FunctionName="FleetModel.Store.usp_FleetDashboardCounts">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FleetModel.usp_FleetDashboardCounts_Result">
+                <ScalarProperty Name="OpenWorkOrders" ColumnName="OpenWorkOrders" />
+                <ScalarProperty Name="OverdueWorkOrders" ColumnName="OverdueWorkOrders" />
+                <ScalarProperty Name="VehiclesOffRoad" ColumnName="VehiclesOffRoad" />
+                <ScalarProperty Name="InspectionsDueSoon" ColumnName="InspectionsDueSoon" />
+                <ScalarProperty Name="PartsBelowReorder" ColumnName="PartsBelowReorder" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="usp_OverdueInspections" FunctionName="FleetModel.Store.usp_OverdueInspections">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FleetModel.usp_OverdueInspections_Result">
+                <ScalarProperty Name="InspectionId" ColumnName="InspectionId" />
+                <ScalarProperty Name="VehicleId" ColumnName="VehicleId" />
+                <ScalarProperty Name="FleetNumber" ColumnName="FleetNumber" />
+                <ScalarProperty Name="Registration" ColumnName="Registration" />
+                <ScalarProperty Name="DepotName" ColumnName="DepotName" />
+                <ScalarProperty Name="InspectionType" ColumnName="InspectionType" />
+                <ScalarProperty Name="DueOn" ColumnName="DueOn" />
+                <ScalarProperty Name="DaysOverdue" ColumnName="DaysOverdue" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="usp_PartUsageByMonth" FunctionName="FleetModel.Store.usp_PartUsageByMonth">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="FleetModel.usp_PartUsageByMonth_Result">
+                <ScalarProperty Name="UsageMonth" ColumnName="UsageMonth" />
+                <ScalarProperty Name="PartNumber" ColumnName="PartNumber" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="QuantityUsed" ColumnName="QuantityUsed" />
+                <ScalarProperty Name="TotalCost" ColumnName="TotalCost" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="usp_RecalculateWorkOrderCost" FunctionName="FleetModel.Store.usp_RecalculateWorkOrderCost" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

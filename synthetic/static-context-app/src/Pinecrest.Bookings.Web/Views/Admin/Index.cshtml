@@ -1,0 +1,64 @@
+@using Pinecrest.Bookings.Web.Data
+@{
+    ViewBag.Title = "Admin";
+    var users = (List<AppUser>)ViewBag.Users;
+    var roles = (string[])ViewBag.Roles;
+    var activity = (IList<string>)ViewBag.Activity;
+    var revenue = (List<usp_MonthlyRevenue_Result>)ViewBag.Revenue;
+}
+<h1>Admin</h1>
+
+<h2>Users</h2>
+<table class="grid">
+    <thead><tr><th>User name</th><th>Display name</th><th>Role</th><th>Last sign-in</th><th>Failed</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var user in users)
+        {
+            <tr class="@(user.IsLocked ? "muted" : "")">
+                <td>@user.UserName</td>
+                <td>@user.DisplayName</td>
+                <td>@user.Role</td>
+                <td>@(user.LastSignInOn.HasValue ? user.LastSignInOn.Value.ToString("dd/MM/yyyy HH:mm") : "never")</td>
+                <td>@user.FailedSignIns</td>
+                <td>
+                    @if (user.IsLocked)
+                    {
+                        using (Html.BeginForm("Unlock", "Admin", new { id = user.AppUserId }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <button type="submit">Unlock</button>
+                        }
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@using (Html.BeginForm("SaveUser", "Admin", FormMethod.Post, new { @class = "inline-form" }))
+{
+    @Html.AntiForgeryToken()
+    <input type="text" name="userName" placeholder="User name" />
+    <input type="text" name="displayName" placeholder="Display name" />
+    @Html.DropDownList("role", new SelectList(roles))
+    <input type="password" name="password" placeholder="Password (blank keeps the old one)" autocomplete="new-password" />
+    <button type="submit">Save user</button>
+}
+
+<h2>Revenue in @DateTime.Today.Year</h2>
+<table class="grid">
+    <thead><tr><th>Month</th><th>Bookings</th><th>Revenue</th></tr></thead>
+    <tbody>
+        @foreach (var month in revenue)
+        {
+            <tr>
+                <td>@(new DateTime(DateTime.Today.Year, month.RevenueMonth, 1).ToString("MMMM"))</td>
+                <td>@month.BookingCount</td>
+                <td>@month.Revenue.ToString("N2")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h2>Recent activity @Html.ActionLink("Download the whole log", "ActivityFile", null, new { @class = "button" })</h2>
+<pre class="activity">@string.Join(Environment.NewLine, activity)</pre>

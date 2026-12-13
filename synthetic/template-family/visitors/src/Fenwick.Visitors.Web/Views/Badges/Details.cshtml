@@ -1,0 +1,50 @@
+@model Fenwick.Visitors.Web.Data.Badge
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Badge</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Site.Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Site.Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.BadgeNumber)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.BadgeNumber)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.BadgeType)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.BadgeType)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.IsIssued)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.IsIssued)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.BadgeId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

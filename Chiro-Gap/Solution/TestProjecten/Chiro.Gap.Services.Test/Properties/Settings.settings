@@ -1,0 +1,12 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="Chiro.Gap.Services.Test.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="TestSecurityGroep" Type="System.String" Scope="User">
+      <Value Profile="(Default)">GapServiceConsumers</Value>
+    </Setting>
+    <Setting Name="TestUser" Type="System.String" Scope="User">
+      <Value Profile="(Default)">tester</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

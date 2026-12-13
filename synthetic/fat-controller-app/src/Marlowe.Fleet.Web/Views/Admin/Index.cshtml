@@ -1,0 +1,56 @@
+@{
+    ViewBag.Title = "Admin";
+}
+<h2>Admin</h2>
+
+<h3>Depots</h3>
+<table class="table table-condensed" id="depots">
+    <thead><tr><th>Code</th><th>Name</th><th>Vehicles</th><th>Technicians</th><th>Active</th></tr></thead>
+    <tbody></tbody>
+</table>
+
+<h3>Audit log</h3>
+<form class="form-inline fleet-filters" id="audit-filters">
+    <select class="form-control" name="entityName">
+        <option value="">Everything</option>
+        <option>WorkOrder</option>
+        <option>Vehicle</option>
+        <option>Part</option>
+        <option>Technician</option>
+        <option>Depot</option>
+    </select>
+    <input class="form-control" name="userName" placeholder="User name" />
+    <input class="form-control" name="from" placeholder="From dd/mm/yyyy" />
+    <input class="form-control" name="to" placeholder="To dd/mm/yyyy" />
+    <button type="submit" class="btn btn-default">Search</button>
+    <a class="btn btn-link" href="@Url.Content("~/elmah.axd")">Error log</a>
+</form>
+<table class="table table-condensed small" id="audit">
+    <thead><tr><th>When</th><th>User</th><th>Record</th><th>Action</th><th>Detail</th></tr></thead>
+    <tbody></tbody>
+</table>
+
+@section scripts {
+    <script>
+        $(function () {
+            $.getJSON(fleet.url('Admin/Depots'), function (result) {
+                var body = $('#depots tbody').empty();
+                $.each(result.data, function (i, d) {
+                    $('<tr>').append($('<td>').text(d.Code), $('<td>').text(d.Name), $('<td>').text(d.Vehicles), $('<td>').text(d.Technicians), $('<td>').text(d.IsActive ? 'Yes' : 'No')).appendTo(body);
+                });
+            });
+
+            function search() {
+                $.getJSON(fleet.url('Admin/AuditLog'), $('#audit-filters').serialize(), function (result) {
+                    var body = $('#audit tbody').empty();
+                    $.each(result.data, function (i, a) {
+                        $('<tr>').append($('<td>').text(a.OccurredOn), $('<td>').text(a.UserName), $('<td>').text(a.EntityName + ' ' + a.EntityId), $('<td>').text(a.Action), $('<td>').text(a.Detail || '')).appendTo(body);
+                    });
+                });
+            }
+
+            $('#audit-filters').on('submit', function (e) { e.preventDefault(); search(); });
+            search();
+        });
+    </script>
+}

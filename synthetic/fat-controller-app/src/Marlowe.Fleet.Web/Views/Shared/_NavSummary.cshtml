@@ -1,0 +1,7 @@
+<span class="fleet-nav-summary">
+    <a href="@Url.Action("Index", "WorkOrders", new { status = "AllOpen" })">@ViewBag.OpenCount open</a>
+    @if ((int)ViewBag.OverdueCount > 0)
+    {
+        <a class="text-danger" href="@Url.Action("Index", "WorkOrders", new { overdueOnly = true })">@ViewBag.OverdueCount overdue</a>
+    }
+</span>

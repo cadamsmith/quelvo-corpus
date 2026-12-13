@@ -1,0 +1,25 @@
+@{
+    ViewBag.Title = "Parts";
+}
+<h2>
+    Parts
+    @if (ViewBag.CanAdjust)
+    {
+        <button type="button" class="btn btn-primary pull-right" id="new-part">Add part</button>
+    }
+</h2>
+<p><label class="checkbox-inline"><input type="checkbox" id="include-inactive" /> Include withdrawn parts</label></p>
+
+<table class="table table-striped" id="parts" data-can-adjust="@(ViewBag.CanAdjust ? "true" : "false")">
+    <thead><tr><th>Part number</th><th>Description</th><th class="text-right">Unit cost</th><th class="text-right">On hand</th><th class="text-right">Reorder at</th><th></th></tr></thead>
+</table>
+
+<h3>Usage this year</h3>
+<table class="table table-condensed" id="part-usage">
+    <thead><tr><th>Month</th><th>Part</th><th>Description</th><th class="text-right">Used</th><th class="text-right">Cost</th></tr></thead>
+    <tbody></tbody>
+</table>
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/app/parts.js")"></script>
+}

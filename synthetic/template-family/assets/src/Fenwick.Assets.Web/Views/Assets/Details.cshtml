@@ -1,0 +1,37 @@
+@model Fenwick.Assets.Data.Asset
+
+@{
+    ViewBag.Title = Model.AssetTag;
+}
+
+<h2>@Model.AssetTag <small>@Model.Description</small></h2>
+<dl class="dl-horizontal">
+    <dt>Category</dt>
+    <dd>@Model.Category.Name</dd>
+    <dt>Location</dt>
+    <dd>@Model.Location.Name</dd>
+    <dt>Supplier</dt>
+    <dd>@(Model.Supplier == null ? "" : Model.Supplier.Name)</dd>
+    <dt>Serial</dt>
+    <dd>@Model.SerialNumber</dd>
+    <dt>Purchased</dt>
+    <dd>@Model.PurchasedOn.ToString("dd MMM yyyy") for @Model.PurchaseCost.ToString("C")</dd>
+</dl>
+
+<h3>Assignments</h3>
+<ul>
+    @foreach (var assignment in Model.Assignments)
+    {
+        <li>@assignment.Employee.FullName from @assignment.AssignedOn.ToString("dd MMM yyyy")</li>
+    }
+</ul>
+
+@using (Html.BeginForm("Assign", "Assets", new { id = Model.AssetId }))
+{
+    @Html.AntiForgeryToken()
+    @Html.DropDownList("EmployeeId", null, htmlAttributes: new { @class = "form-control" })
+    <input type="text" name="notes" class="form-control" placeholder="Notes" />
+    <input type="submit" value="Assign" class="btn btn-default" />
+}
+
+<p>@Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-link" })</p>

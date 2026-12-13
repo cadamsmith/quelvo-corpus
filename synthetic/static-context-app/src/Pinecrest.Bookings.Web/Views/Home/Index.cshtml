@@ -1,0 +1,42 @@
+@using Pinecrest.Bookings.Web.Data
+@{
+    ViewBag.Title = "Today";
+    var availability = (List<usp_RoomAvailability_Result>)ViewBag.Availability;
+    var recentRooms = (List<string>)ViewBag.RecentRooms;
+}
+<h1>@DateTime.Today.ToString("dddd d MMMM yyyy")</h1>
+
+<ul class="stat-row">
+    <li><strong>@ViewBag.TodayCount</strong> bookings today</li>
+    <li><strong>@ViewBag.WeekCount</strong> in the next 7 days</li>
+    <li><strong>@ViewBag.TentativeCount</strong> tentative, waiting to be confirmed</li>
+</ul>
+
+<h2>Rooms today</h2>
+<table class="grid">
+    <thead><tr><th>Room</th><th>Seats</th><th>Bookings</th><th>Booked</th><th>First</th><th>Last</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var room in availability)
+        {
+            <tr>
+                <td>@room.Name</td>
+                <td>@room.Capacity</td>
+                <td>@room.BookingCount</td>
+                <td>@(room.BookedMinutes / 60)h @(room.BookedMinutes % 60)m</td>
+                <td>@(room.FirstStart.HasValue ? room.FirstStart.Value.ToString("HH:mm") : "-")</td>
+                <td>@(room.LastEnd.HasValue ? room.LastEnd.Value.ToString("HH:mm") : "-")</td>
+                <td>
+                    @if (CurrentUser.IsStaff)
+                    {
+                        @Html.ActionLink("Book", "Create", "Bookings", new { roomId = room.RoomId }, null)
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (recentRooms.Count > 0)
+{
+    <p class="muted">You recently booked: @string.Join(", ", recentRooms)</p>
+}

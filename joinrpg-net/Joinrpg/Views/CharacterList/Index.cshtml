@@ -1,0 +1,9 @@
+﻿@using JoinRpg.Web.Models.Characters
+@model CharacterListViewModel
+  @{
+      ViewBag.Title = Model.Title;
+  }
+
+<h2>@Model.Title</h2>
+
+@Html.Partial("_CharacterList", Model)

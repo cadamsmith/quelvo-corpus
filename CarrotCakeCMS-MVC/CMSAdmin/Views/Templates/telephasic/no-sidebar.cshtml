@@ -1,0 +1,30 @@
+﻿@inherits CmsWebViewPage
+@{
+	Layout = "_main.cshtml";
+
+	ViewBag.TelephasicBodyStyle = "no-sidebar is-preload";
+}
+
+<!-- Main -->
+<div class="wrapper">
+	<div class="container" id="main">
+
+		<!-- Content -->
+		<article id="content">
+			<header>
+				<h2>@CmsPage.Heading</h2>
+			</header>
+			<div>
+				@CarrotCakeHtml.RenderWidget(CarrotCakeHtml.CommonWidgetZone.phCenterTop)
+			</div>
+			<div>
+				@CarrotCakeHtml.RenderBody(CarrotCakeHtml.TextFieldZone.TextCenter)
+			</div>
+			<div>
+				@CarrotCakeHtml.RenderWidget(CarrotCakeHtml.CommonWidgetZone.phCenterBottom)
+			</div>
+		</article>
+
+		@Html.Partial("_features")
+	</div>
+</div>

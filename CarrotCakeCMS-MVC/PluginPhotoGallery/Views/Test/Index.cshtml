@@ -1,0 +1,41 @@
+﻿@model Carrotware.Web.UI.Components.PagedData<tblGalleryImage>
+
+@{
+	ViewBag.Title = "View Images";
+}
+
+<h2>@ViewBag.Title</h2>
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { @id = "sortTable" })) {
+	@Html.AntiForgeryToken()
+
+	var grid = CarrotWeb.CarrotWebGrid(Model);
+
+	grid.TableAttributes = new { @class = "table table-striped table-fixed-header" };
+	grid.THeadAttributes = new { @class = "header" };
+	grid.ConfigName(Html.NameFor(x => x));
+
+	
+	grid.AddColumn(x => x.GalleryID, new CarrotGridTemplateColumn<tblGalleryImage> {
+		HeaderText = "Gallery",
+		FormatTemplate = @<text> @CarrotWeb.ActionImage("GalleryView", "Test", new { @id = @item.GalleryID }, "~/assets/admin/images/chart_organisation.png", @item.GalleryID.ToString(), null, null) </text>
+	})
+	.AddColumn(x => x.tblGallery.GalleryTitle, new CarrotGridColumn { HeaderText = "Gallery", Sortable = true })
+
+	.AddColumn(x => x.GalleryImageID, new CarrotGridTemplateColumn<tblGalleryImage> {
+		HeaderText = "Image",
+		FormatTemplate = @<text> @CarrotWeb.ActionImage("View", "Test", new { @id = @item.GalleryImageID }, "~/assets/admin/images/image.png", @item.GalleryImageID.ToString(), null, null) </text>
+	})
+	.AddColumn(x => x.GalleryImage, new CarrotGridColumn { HeaderText = "Name", Sortable = true })
+	.AddColumn(x => x.ImageOrder, new CarrotGridColumn { HeaderText = "Order", Sortable = true });
+
+	grid.SetupFooter("ul", new { @class = "tablepager ui-widget ui-helper-clearfix" }, "li", new { @class = "ui-state-default ui-state-active ui-corner-all" }, new { @class = "ui-state-default ui-corner-all" });
+
+	@*
+		@grid.OutputHtmlBody()
+		@grid.OutputFooter()
+	*@
+
+	@grid.Write()
+
+}

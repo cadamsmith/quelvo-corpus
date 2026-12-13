@@ -1,0 +1,43 @@
+// Differences between static-context and its quelvo migration that are expected for this app and accepted, each with
+// its reason. Read by `quelvo replay --accept` (quelvo ADR 0035) in replay-migrated.ps1. Caching, redirect-body and
+// charset noise is classed harmless by replay itself (quelvo ADR 0131). Everything else stays meaningful.
+{
+  "accept": [
+    {
+      "field": "header Location",
+      "legacy": "/Account/Login?ReturnUrl=%2f*",
+      "migrated": "*/Account/Login?ReturnUrl=%2F*",
+      "reason": "The sign-in redirect: ASP.NET Core escapes the return URL with upper-case hex (%2F), System.Web with lower case (%2f). Both decode to the same path, and the sign-in page reads it decoded. Replay treating the case as noise is proposed in quelvo #99."
+    },
+    {
+      "field": "header Set-Cookie __RequestVerificationToken → .AspNetCore.Antiforgery.*",
+      "legacy": "__RequestVerificationToken; httponly; path=/",
+      "migrated": ".AspNetCore.Antiforgery.*; httponly; path=/; samesite=strict",
+      "reason": "ASP.NET Core's antiforgery cookie is SameSite=Strict by default; stricter than legacy, and the app's forms post to the same site."
+    },
+    {
+      "field": "header Set-Cookie .PINECREST",
+      "legacy": "httponly; path=/",
+      "migrated": "httponly; path=/; samesite=lax",
+      "reason": "The forms sign-in cookie, now from cookie authentication (quelvo ADR 0123, ADR 0124), which sets SameSite=Lax. Top-level navigation from another site still carries it; the app has no cross-site POSTs or frames."
+    },
+    {
+      "field": "header Vary",
+      "path": "/bundles/*",
+      "legacy": "User-Agent, Accept-Encoding",
+      "reason": "System.Web.Optimization varied bundles by User-Agent and IIS by its compression; the migrated bundle is the same for every browser, and Kestrel does not compress here."
+    },
+    {
+      "field": "body",
+      "path": "/quelvo-recording-marker",
+      "legacy": "*The resource cannot be found.*",
+      "reason": "Not a user's request: wait-recording.ps1 sends it to flush the recorder. Legacy's body is System.Web's detailed 404 page only because replay-migrated.ps1 sets customErrors mode=\"Off\" on the legacy copy; the app defines no 404 page. The migrated app answers the same 404 with no body (quelvo ADR 0133)."
+    },
+    {
+      "field": "header Content-Type",
+      "path": "/quelvo-recording-marker",
+      "legacy": "text/html; charset=utf-8",
+      "reason": "The Content-Type of that detailed 404 page, which the migrated 404 does not have (above)."
+    }
+  ]
+}

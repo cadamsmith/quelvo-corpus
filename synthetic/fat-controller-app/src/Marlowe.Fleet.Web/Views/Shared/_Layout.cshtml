@@ -1,0 +1,61 @@
+@{
+    var version = typeof(Marlowe.Fleet.Web.MvcApplication).Assembly.GetName().Version.ToString();
+    var controller = (string)ViewContext.RouteData.Values["controller"];
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - Marlowe Fleet</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/dataTables.bootstrap.min.css" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/site.css")?v=@version" />
+</head>
+<body>
+    @PlatformLayout.Header()
+    <nav class="navbar navbar-default navbar-static-top">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="@Url.Action("Index", "Home")">Marlowe Fleet</a>
+            </div>
+            <ul class="nav navbar-nav">
+                <li class="@(controller == "WorkOrders" ? "active" : "")">@Html.ActionLink("Work orders", "Index", "WorkOrders")</li>
+                <li class="@(controller == "Vehicles" ? "active" : "")">@Html.ActionLink("Vehicles", "Index", "Vehicles")</li>
+                <li class="@(controller == "Parts" ? "active" : "")">@Html.ActionLink("Parts", "Index", "Parts")</li>
+                <li class="@(controller == "Reports" ? "active" : "")">@Html.ActionLink("Reports", "Index", "Reports")</li>
+                @if (Access.CanManage())
+                {
+                    <li class="@(controller == "Technicians" ? "active" : "")">@Html.ActionLink("Technicians", "Index", "Technicians")</li>
+                }
+                @if (PlatformUser.IsInRole(Access.ManagerRole))
+                {
+                    <li class="@(controller == "Admin" ? "active" : "")">@Html.ActionLink("Admin", "Index", "Admin")</li>
+                }
+            </ul>
+            <div class="navbar-right navbar-text">
+                @Html.Action("NavSummary", "Home")
+                <span class="fleet-user">@PlatformUser.DisplayName</span>
+                @PlatformLayout.SignOutLink("Sign out")
+            </div>
+        </div>
+    </nav>
+    <div class="container-fluid body-content">
+        <div id="fleet-message" class="alert" style="display:none"></div>
+        @RenderBody()
+    </div>
+    @PlatformLayout.Footer()
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.21/js/dataTables.bootstrap.min.js"></script>
+    <script>
+        var fleet = fleet || {};
+        fleet.root = '@Url.Content("~/")';
+        fleet.user = '@PlatformUser.UserName';
+    </script>
+    <script src="@Url.Content("~/Scripts/app/site.js")?v=@version"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

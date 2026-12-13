@@ -1,0 +1,817 @@
+name: Build legacy apps
+
+# Proves the legacy apps still compile on a Windows machine with Visual Studio build tools.
+# For web apps it also compiles every page and view with aspnet_compiler, and it runs the one legacy test project.
+# The synthetic web apps and the eShop MVC and Web Forms apps are then run on IIS Express with LocalDB and sent real requests.
+# The "migrated" job does the same for the hand-migrated eShop MVC app on .NET 10, served by Kestrel, with the
+# legacy app's smoke.ps1 unchanged; "migrated-webforms" for the Web Forms app rewritten to Razor Pages, with
+# smoke/webforms-migrated/smoke.ps1 (the legacy checks, changed only where a rewrite has to). The replay jobs also compare
+# responses both copies of an app must share. The replay job sends the recorded eShop MVC session to both copies with
+# `quelvo replay` and diffs them (quelvo ADR 0029), and saves the legacy pass; the replay-expected job then replays
+# the migrated app alone against that pass, on a runner where the legacy app never ran (quelvo ADR 0197), then again as
+# the xUnit suite `quelvo replay-suite` writes, with dotnet test (quelvo ADR 0198). The replay-sign-in job replays the static-context app's recorded,
+# signed-in session against two copies of that app, signing in on each (quelvo ADR 0038). The replay-migrated job migrates a copy of that
+# app with `quelvo migrate`, quelvo's output alone since its EDMX model moves without a hand step (quelvo ADR 0188),
+# and replays the same session against legacy and migrated (quelvo ADR 0127). The replay-stubs job runs the
+# fat-controller app with its platform package switched on against Quelvo's side-effect stubs, records a signed-on
+# session and replays it against two copies, legacy against legacy (quelvo ADR 0053, 0054). The replay-stubs-migrated
+# job replays that recording against legacy and a copy quelvo migrated, Tidewater.Platform ported first (quelvo ADR 0190). The replay-webforms job replays the recorded eShop Web Forms
+# session against legacy and the Razor Pages rewrite: postbacks get legacy's own ViewState and are translated for the
+# rewrite (quelvo ADR 0193). The read-only API also runs with Quelvo's recorder switched on. It lives here because workflow_dispatch only finds workflows on the default branch.
+#
+# Runs on pull requests only, plus workflow_dispatch: a merge to main re-ran, on Windows, what its pull request had just
+# run (quelvo ADR 0145). To check main itself, run it by hand from the Actions tab. A pull request runs only the apps
+# it touches, with the jobs that use them; a change to anything shared runs everything (quelvo ADR 0196).
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "eShopModernizing/**"
+      - "synthetic/**"
+      - "!**/*.md"
+      - ".github/workflows/build-legacy.yml"
+      - ".github/legacy-apps.yml"
+      - ".github/select-legacy-jobs.py"
+
+permissions:
+  contents: read
+
+env:
+  # The recorder's hash key for user and session keys (quelvo ADR 0023), shared by the jobs of one run so the replay
+  # job can match recorded users to test accounts (quelvo ADR 0038). It only hides invented names in synthetic apps.
+  QUELVO_HASH_KEY: quelvo-ci-hash-${{ github.run_id }}
+
+# Windows minutes cost more than Linux ones: a newer push to the same PR cancels the older run. Manual runs are never
+# cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Runs only the apps a pull request touches, with the jobs that use them (quelvo ADR 0196). A change to a shared
+  # script, this workflow, legacy-apps.yml or the selector runs everything, and so does a manual run. Linux: seconds,
+  # where each Windows job it skips costs minutes. The build matrix is .github/legacy-apps.yml.
+  select:
+    name: Select the apps to build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      groups: ${{ steps.select.outputs.groups }}
+      matrix: ${{ steps.select.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github
+      - name: Select
+        id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          yq -o=json .github/legacy-apps.yml > "$RUNNER_TEMP/apps.json"
+          if [ "$EVENT" = "pull_request" ]; then
+            gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[] | .filename, (.previous_filename // empty)' > "$RUNNER_TEMP/files.txt"
+          fi
+          # The API lists at most 3000 files; past that the list may be cut short, so run everything.
+          if [ "$EVENT" = "pull_request" ] && [ "$(wc -l < "$RUNNER_TEMP/files.txt")" -lt 3000 ]; then
+            python3 .github/select-legacy-jobs.py "$RUNNER_TEMP/apps.json" < "$RUNNER_TEMP/files.txt" >> "$GITHUB_OUTPUT"
+          else
+            python3 .github/select-legacy-jobs.py "$RUNNER_TEMP/apps.json" --all < /dev/null >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    name: ${{ matrix.name }}
+    needs: select
+    if: needs.select.outputs.matrix != '[]'
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.select.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: microsoft/setup-msbuild@v3
+      - uses: nuget/setup-nuget@v4
+      - name: Install the missing .NET Framework targeting pack
+        if: matrix.targeting-pack
+        shell: pwsh
+        run: |
+          nuget install Microsoft.NETFramework.ReferenceAssemblies.${{ matrix.targeting-pack }} -Version 1.0.3 -OutputDirectory "$env:RUNNER_TEMP\refs" -ExcludeVersion
+          $source = "$env:RUNNER_TEMP\refs\Microsoft.NETFramework.ReferenceAssemblies.${{ matrix.targeting-pack }}\build\.NETFramework\${{ matrix.targeting-pack-version }}"
+          $target = "${env:ProgramFiles(x86)}\Reference Assemblies\Microsoft\Framework\.NETFramework\${{ matrix.targeting-pack-version }}"
+          # The folder can already exist without the assemblies in it, so copy the contents, not the folder.
+          New-Item -ItemType Directory -Force $target | Out-Null
+          Copy-Item "$source\*" $target -Recurse -Force
+          if (-not (Test-Path "$target\mscorlib.dll")) { throw "Targeting pack was not installed to $target" }
+      - name: Build the shared platform package into the local feed
+        if: matrix.needs-platform
+        shell: pwsh
+        run: ./synthetic/pack-platform.ps1
+      # The package, so it can be committed to synthetic/.feed for builds that cannot run msbuild (quelvo's eval).
+      - name: Keep the platform package
+        if: matrix.needs-platform && matrix.solution == 'synthetic/fat-controller-app/Marlowe.Fleet.sln'
+        uses: actions/upload-artifact@v7
+        with:
+          retention-days: 7
+          name: tidewater-platform-package
+          path: synthetic/.feed/*.nupkg
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Restore
+        if: ${{ !matrix.no-restore }}
+        run: nuget restore "${{ matrix.solution }}" -ConfigFile synthetic/nuget.config
+      - name: Build
+        run: msbuild "${{ matrix.solution }}" /p:Configuration=Release /m /v:minimal /nologo
+      - name: Run the NUnit 2 tests
+        if: matrix.tests
+        shell: pwsh
+        run: |
+          nuget install NUnit.Runners -Version 2.6.4 -OutputDirectory "$env:RUNNER_TEMP\nunit" -ExcludeVersion
+          & "$env:RUNNER_TEMP\nunit\NUnit.Runners\tools\nunit-console.exe" "${{ github.workspace }}\${{ matrix.tests }}" /nologo /framework:net-4.5
+          if ($LASTEXITCODE -ne 0) { throw "Tests failed" }
+      - name: Publish to a folder and compile its pages and views
+        if: matrix.web
+        shell: pwsh
+        run: |
+          # Publishing copies only what a deployment would contain and applies the Release config transform.
+          $site = "$env:RUNNER_TEMP\site"
+          msbuild "${{ matrix.web }}" /p:Configuration=Release /t:PipelinePreDeployCopyAllFilesToOneFolder /p:_PackageTempDir="$site" /p:AutoParameterizationWebConfigConnectionStrings=false /v:minimal /nologo
+          if ($LASTEXITCODE -ne 0) { throw "Publishing failed" }
+          $pages = (Get-ChildItem $site -Recurse -Include *.aspx,*.ascx,*.master,*.cshtml,*.asax,*.ashx,*.asmx).Count
+          & "$env:windir\Microsoft.NET\Framework64\v4.0.30319\aspnet_compiler.exe" -nologo -v / -p "$site" -errorstack
+          if ($LASTEXITCODE -ne 0) { throw "aspnet_compiler failed" }
+          Write-Host "Compiled the published site: $pages pages, views and handlers."
+      - name: Keep the published site
+        if: matrix.keep-site
+        uses: actions/upload-artifact@v7
+        with:
+          retention-days: 7
+          name: ${{ matrix.keep-site }}
+          path: ${{ runner.temp }}/site
+      # quelvo is public, so no token is needed.
+      # Pinned to a commit, like the corpus manifests in quelvo, so a change there cannot break this run unseen.
+      - name: Check out quelvo for the recorder
+        if: matrix.record
+        uses: actions/checkout@v4
+        with:
+          repository: cadamsmith/quelvo
+          # quelvo main, past v0.2.0's recorder settings (quelvo ADR 0143): every pin moved together once
+          # Microsoft.Bcl.Cryptography 10.0.15 was flagged (GHSA-jhxf-6qff-p2jg), which fails the older builds.
+          ref: 762d335200e475722e35ec34591eb7839585c609
+          path: quelvo
+      - uses: actions/setup-dotnet@v4
+        if: matrix.record
+        with:
+          global-json-file: quelvo/global.json
+      - name: Build Quelvo.Recorder.Web (net48)
+        if: matrix.record
+        run: dotnet build quelvo/src/Quelvo.Recorder.Web/Quelvo.Recorder.Web.csproj --configuration Release
+      - name: Run the app on IIS Express with LocalDB and make real requests
+        if: matrix.smoke-app
+        shell: pwsh
+        run: |
+          $recorder = if ("${{ matrix.record }}") { "$env:GITHUB_WORKSPACE\quelvo\src\Quelvo.Recorder.Web\bin\Release\net48\Quelvo.Recorder.Web.dll" } else { "" }
+          $probe = "${{ matrix.record }}" -eq "probe"
+          ./synthetic/run-smoke.ps1 -App "${{ matrix.smoke-app }}" -Site "$env:RUNNER_TEMP\site" -Database "${{ matrix.smoke-database }}" -AppFolder "${{ matrix.smoke-folder }}" -Settings "${{ matrix.smoke-settings }}" -Capture "${{ matrix.capture }}" -CaptureTo "$env:RUNNER_TEMP\responses" -RecorderDll $recorder -RecordTo "$env:RUNNER_TEMP\recording" -RecorderTrace "$env:RUNNER_TEMP\recorder-trace.log" -RecordFields "${{ matrix.record-fields }}" -RecorderHashKey $env:QUELVO_HASH_KEY -Probe:$probe
+      - name: Check the recording with Quelvo's loader (.NET 10)
+        if: matrix.record
+        shell: pwsh
+        run: |
+          # The recorder never fails a request; it traces the failure and drops the exchange. Any trace line is a failure.
+          $trace = Get-Content "$env:RUNNER_TEMP\recorder-trace.log" -ErrorAction SilentlyContinue | Where-Object { $_ -match "Quelvo recorder" }
+          if ($trace) { $trace; throw "The recorder traced errors." }
+          dotnet run ${{ matrix.record-check }} -- "$env:RUNNER_TEMP\recording" ${{ matrix.record-check-args }}
+          if ($LASTEXITCODE -ne 0) { throw "Recording check failed." }
+      # On the probe app only: the off file and two settings the recorder cannot apply, each checked to keep the app
+      # serving, then the recorder's overhead with and without the module (quelvo ADR 0143, 0144).
+      - name: Recorder safety and overhead on IIS Express
+        if: matrix.record == 'probe'
+        shell: pwsh
+        run: ./synthetic/recorder/safety.ps1 -Site "$env:RUNNER_TEMP\site" -WorkDir "$env:RUNNER_TEMP\safety"
+      - name: Keep the safety results
+        if: always() && matrix.record == 'probe'
+        uses: actions/upload-artifact@v4
+        with:
+          retention-days: 7
+          name: recorder-safety
+          path: |
+            ${{ runner.temp }}/safety/*.json
+            ${{ runner.temp }}/safety/*.log
+      - name: Keep the recording
+        if: always() && matrix.record
+        uses: actions/upload-artifact@v4
+        with:
+          retention-days: 7
+          name: recording-${{ matrix.smoke-app }}
+          path: |
+            ${{ runner.temp }}/recording
+            ${{ runner.temp }}/recorder-trace.log
+      - name: Keep the saved responses
+        if: matrix.capture
+        uses: actions/upload-artifact@v7
+        with:
+          retention-days: 7
+          name: responses-${{ matrix.smoke-app }}
+          path: ${{ runner.temp }}/responses
+
+  migrated:
+    name: eShop migrated MVC (.NET 10)
+    needs: [select]
+    if: contains(fromJSON(needs.select.outputs.groups), 'eshop-mvc')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Build
+        run: dotnet build eShopModernizing/eShopMigratedMVC/eShopMigratedMVC.slnx -c Release
+      - name: Publish to a folder
+        shell: pwsh
+        run: dotnet publish eShopModernizing/eShopMigratedMVC/src/eShopLegacyMVC/eShopLegacyMVC.csproj -c Release --no-build -o "$env:RUNNER_TEMP\site"
+      - name: Run the app on Kestrel with LocalDB and make real requests
+        shell: pwsh
+        # Same database name as the legacy job: the app's sequence scripts name it.
+        run: ./synthetic/run-smoke-kestrel.ps1 -App eshop-mvc-migrated -AppFolder eShopModernizing/smoke/mvc -Site "$env:RUNNER_TEMP\site" -Assembly eShopLegacyMVC.dll -Database Microsoft.eShopOnContainers.Services.CatalogDb -Capture "api/files,bundles/jquery,bundles/jqueryval,bundles/modernizr,bundles/bootstrap,Content/css" -CaptureTo "$env:RUNNER_TEMP\responses"
+      - name: Keep the saved responses
+        uses: actions/upload-artifact@v7
+        with:
+          retention-days: 7
+          name: responses-eshop-mvc-migrated
+          path: ${{ runner.temp }}/responses
+      # After the smoke run, which changes nothing in the folder: configuration comes from environment variables.
+      - name: Keep the published site
+        uses: actions/upload-artifact@v7
+        with:
+          retention-days: 7
+          name: site-eshop-mvc-migrated
+          path: ${{ runner.temp }}/site
+
+  migrated-webforms:
+    name: eShop migrated Web Forms (.NET 10)
+    needs: [select]
+    if: contains(fromJSON(needs.select.outputs.groups), 'eshop-webforms')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Build
+        run: dotnet build eShopModernizing/eShopMigratedWebForms/eShopMigratedWebForms.slnx -c Release
+      - name: Publish to a folder
+        shell: pwsh
+        run: dotnet publish eShopModernizing/eShopMigratedWebForms/src/eShopLegacyWebForms/eShopLegacyWebForms.csproj -c Release --no-build -o "$env:RUNNER_TEMP\site"
+      - name: Run the app on Kestrel with LocalDB and make real requests
+        shell: pwsh
+        # Same database name as the legacy job: the app's sequence scripts name it. appsettings.json ships with
+        # UseMockData=true, as legacy's Web.config did.
+        run: ./synthetic/run-smoke-kestrel.ps1 -App eshop-webforms-migrated -AppFolder eShopModernizing/smoke/webforms-migrated -Site "$env:RUNNER_TEMP\site" -Assembly eShopLegacyWebForms.dll -Database Microsoft.eShopOnContainers.Services.CatalogDb -Settings "UseMockData=false" -Capture "Pics/1.png,images/brand.png,favicon.ico,bundles/modernizr,Content/css" -CaptureTo "$env:RUNNER_TEMP\responses"
+      - name: Keep the saved responses
+        uses: actions/upload-artifact@v7
+        with:
+          retention-days: 7
+          name: responses-eshop-webforms-migrated
+          path: ${{ runner.temp }}/responses
+      - name: Keep the published site
+        uses: actions/upload-artifact@v7
+        with:
+          retention-days: 7
+          name: site-eshop-webforms-migrated
+          path: ${{ runner.temp }}/site
+
+  replay:
+    name: eShop MVC, replay the recorded session against legacy and migrated, and compare responses
+    needs: [select, build, migrated]
+    if: contains(fromJSON(needs.select.outputs.groups), 'eshop-mvc')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Pinned like the recorder checkout above. quelvo ADR 0029; `quelvo report` is quelvo ADR 0040. Moved to the
+      # caching and redirect classification of quelvo ADR 0131 and ADR 0132, then to --save-expected (quelvo ADR 0197).
+      - name: Check out quelvo for the replay command
+        uses: actions/checkout@v4
+        with:
+          repository: cadamsmith/quelvo
+          ref: 762d335200e475722e35ec34591eb7839585c609
+          path: quelvo
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: quelvo/global.json
+      - name: Build quelvo
+        run: dotnet build quelvo/src/Quelvo.Cli/Quelvo.Cli.csproj -c Release
+      - uses: actions/download-artifact@v8
+        with:
+          name: recording-eshop-mvc
+          path: ${{ runner.temp }}/recording-artifact
+      - uses: actions/download-artifact@v8
+        with:
+          name: site-eshop-mvc
+          path: ${{ runner.temp }}/legacy-site
+      - uses: actions/download-artifact@v8
+        with:
+          name: site-eshop-mvc-migrated
+          path: ${{ runner.temp }}/migrated-site
+      - name: Replay
+        shell: pwsh
+        run: |
+          # The recording artifact also holds the recorder's trace log; the exchanges are in its recording folder.
+          $recording = (Get-ChildItem "$env:RUNNER_TEMP\recording-artifact" -Recurse -Filter *.json | Select-Object -First 1).DirectoryName
+          # The legacy pass is saved too, for the replay-expected job (quelvo ADR 0197).
+          ./eShopModernizing/smoke/mvc/replay.ps1 -Recording $recording -LegacySite "$env:RUNNER_TEMP\legacy-site" -MigratedSite "$env:RUNNER_TEMP\migrated-site" -Quelvo quelvo/src/Quelvo.Cli -Out "$env:RUNNER_TEMP\replay" -SaveExpected "$env:RUNNER_TEMP\replay\legacy-pass.json"
+          "## quelvo replay: eShop MVC legacy vs migrated" | Add-Content $env:GITHUB_STEP_SUMMARY
+          '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+          Get-Content "$env:RUNNER_TEMP\replay\output.txt" | Add-Content $env:GITHUB_STEP_SUMMARY
+          '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+          # The summary counts as a check annotation too, so it can be read through the API without the logs.
+          $head = (Get-Content "$env:RUNNER_TEMP\replay\output.txt" | Where-Object { $_ -match '^(Requests|Database|Differences|Result)' }) -join '%0A'
+          Write-Host "::notice title=quelvo replay (eShop MVC)::$head"
+          # Writes and database side effects, from result.json: each non-GET request's status on both sides, and the
+          # database diffs by field (names only, no values).
+          $result = Get-Content "$env:RUNNER_TEMP\replay\result.json" -Raw | ConvertFrom-Json
+          $lines = @($result.exchanges | Where-Object { $_.method -ne "GET" } | ForEach-Object {
+              "$($_.method) $($_.pathAndQuery): legacy $($_.legacy.statusCode), migrated $($_.migrated.statusCode), fresh: $($_.refreshed -join ',')" })
+          $db = @($result.diffs | Where-Object { $_.exchangeId -eq "database" })
+          $lines += "Database diffs: $($db.Count)"
+          $lines += @($db | Select-Object -First 20 | ForEach-Object { "  $($_.classification): $($_.field)" })
+          Write-Host "::notice title=quelvo replay (eShop MVC) writes::$($lines -join '%0A')"
+          # Where each page body differs (quelvo ADR 0032): the differing regions per request, by field (line), no values.
+          $byRequest = @{}
+          $result.exchanges | ForEach-Object { $byRequest[$_.exchangeId] = "$($_.method) $($_.pathAndQuery)" }
+          $regions = @($result.diffs | Where-Object { $_.field -like 'body line *' -or $_.field -eq 'body (more)' } |
+              Group-Object exchangeId | ForEach-Object {
+                  $fields = @($_.Group | ForEach-Object { $_.field -replace '^body ', '' })
+                  "$($byRequest[$_.Name]): $(@($_.Group | Where-Object { $_.field -like 'body line *' }).Count) region(s): $($fields -join ', ')" })
+          $regions = @("Requests whose body differs: $($regions.Count)") + $regions
+          Write-Host "::notice title=quelvo replay (eShop MVC) body regions::$($regions -join '%0A')"
+          # The migration confidence report from this run's result (quelvo ADR 0040), written before the clean check so a
+          # run that is not clean still gets one. It goes to the log, the summary and the replay artifact.
+          dotnet run --project quelvo/src/Quelvo.Cli -c Release --no-build -- report "$env:RUNNER_TEMP\replay\result.json" --app "eShopModernizing (MVC)" --out "$env:RUNNER_TEMP\replay\report.md"
+          if ($LASTEXITCODE -ne 0) { throw "quelvo report failed (exit $LASTEXITCODE)." }
+          Get-Content "$env:RUNNER_TEMP\replay\report.md"
+          Get-Content "$env:RUNNER_TEMP\replay\report.md" | Add-Content $env:GITHUB_STEP_SUMMARY
+          # Every known difference is fixed, normalized or accepted, so anything meaningful now is a regression.
+          if ((Get-Content "$env:RUNNER_TEMP\replay\exit-code.txt") -ne "0") {
+              Write-Host "::error title=quelvo replay (eShop MVC)::Not clean: a meaningful difference that is neither noise nor accepted. See the job summary."
+              exit 1
+          }
+      - name: Keep the replay result
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          retention-days: 7
+          name: replay-eshop-mvc
+          path: ${{ runner.temp }}/replay
+      # Folded in from a separate compare job, which took half a minute and was billed a whole Windows one (quelvo
+      # ADR 0196). After the replay, and run even when it fails, so neither hides the other.
+      - if: ${{ !cancelled() }}
+        uses: actions/download-artifact@v8
+        with:
+          name: responses-eshop-mvc
+          path: ${{ runner.temp }}/legacy
+      - if: ${{ !cancelled() }}
+        uses: actions/download-artifact@v8
+        with:
+          name: responses-eshop-mvc-migrated
+          path: ${{ runner.temp }}/migrated
+      - name: Compare
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        # /api/files must match byte for byte (quelvo ADR 0014). Bundles are minified by different tools, so they are reported, not required.
+        run: ./eShopModernizing/smoke/mvc/compare.ps1 -Legacy "$env:RUNNER_TEMP\legacy" -Migrated "$env:RUNNER_TEMP\migrated" -MustMatch api_files
+
+  # The replay regression suite as a hand-over runs it (quelvo ADR 0197): the migrated app alone, on a runner where the
+  # legacy app never ran, compared with the legacy pass the replay job saved. Only the recording, that pass and the
+  # migrated site are downloaded.
+  replay-expected:
+    name: eShop MVC, replay the recorded session against migrated alone, compared with the saved legacy pass
+    needs: [select, build, replay, migrated]
+    if: contains(fromJSON(needs.select.outputs.groups), 'eshop-mvc')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      # quelvo main with `quelvo replay-suite` (quelvo ADR 0198). The replay job keeps its pin.
+      - name: Check out quelvo for the replay command
+        uses: actions/checkout@v4
+        with:
+          repository: cadamsmith/quelvo
+          ref: 762d335200e475722e35ec34591eb7839585c609
+          path: quelvo
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: quelvo/global.json
+      - name: Build quelvo
+        run: dotnet build quelvo/src/Quelvo.Cli/Quelvo.Cli.csproj -c Release
+      - uses: actions/download-artifact@v8
+        with:
+          name: recording-eshop-mvc
+          path: ${{ runner.temp }}/recording-artifact
+      - uses: actions/download-artifact@v8
+        with:
+          name: replay-eshop-mvc
+          path: ${{ runner.temp }}/replay
+      - uses: actions/download-artifact@v8
+        with:
+          name: site-eshop-mvc-migrated
+          path: ${{ runner.temp }}/migrated-site
+      - name: Replay against the saved legacy pass
+        shell: pwsh
+        run: |
+          $recording = (Get-ChildItem "$env:RUNNER_TEMP\recording-artifact" -Recurse -Filter *.json | Select-Object -First 1).DirectoryName
+          $expected = "$env:RUNNER_TEMP\replay\legacy-pass.json"
+          if (-not (Test-Path $expected)) { throw "The replay job saved no legacy pass." }
+          ./eShopModernizing/smoke/mvc/replay-expected.ps1 -Recording $recording -Expected $expected -MigratedSite "$env:RUNNER_TEMP\migrated-site" -Quelvo quelvo/src/Quelvo.Cli -Out "$env:RUNNER_TEMP\replay-expected"
+          "## quelvo replay: eShop MVC migrated alone vs the saved legacy pass" | Add-Content $env:GITHUB_STEP_SUMMARY
+          '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+          Get-Content "$env:RUNNER_TEMP\replay-expected\output.txt" | Add-Content $env:GITHUB_STEP_SUMMARY
+          '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+          $head = (Get-Content "$env:RUNNER_TEMP\replay-expected\output.txt" | Where-Object { $_ -match '^(Requests|Database|Differences|Result)' }) -join '%0A'
+          Write-Host "::notice title=quelvo replay (eShop MVC, expected)::$head"
+          if ((Get-Content "$env:RUNNER_TEMP\replay-expected\exit-code.txt") -ne "0") {
+              Write-Host "::error title=quelvo replay (eShop MVC, expected)::Not clean against the saved legacy pass. See the job summary."
+              exit 1
+          }
+      # The same check as a hand-over runs it (quelvo ADR 0198): quelvo writes the xUnit suite from the recording and
+      # the saved pass, and dotnet test runs it against a freshly seeded migrated app.
+      - name: Run the replay suite with dotnet test
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: |
+          $recording = (Get-ChildItem "$env:RUNNER_TEMP\recording-artifact" -Recurse -Filter *.json | Select-Object -First 1).DirectoryName
+          ./eShopModernizing/smoke/mvc/replay-expected.ps1 -Suite -Recording $recording -Expected "$env:RUNNER_TEMP\replay\legacy-pass.json" -MigratedSite "$env:RUNNER_TEMP\migrated-site" -Quelvo quelvo/src/Quelvo.Cli -Out "$env:RUNNER_TEMP\replay-suite"
+          "## quelvo replay-suite: eShop MVC, dotnet test" | Add-Content $env:GITHUB_STEP_SUMMARY
+          '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+          Get-Content "$env:RUNNER_TEMP\replay-suite\output.txt" | Add-Content $env:GITHUB_STEP_SUMMARY
+          '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+          $head = (Get-Content "$env:RUNNER_TEMP\replay-suite\output.txt" | Where-Object { $_ -match '(total|succeeded|failed):' }) -join '%0A'
+          Write-Host "::notice title=quelvo replay-suite (eShop MVC)::$head"
+          if ((Get-Content "$env:RUNNER_TEMP\replay-suite\exit-code.txt") -ne "0") {
+              Write-Host "::error title=quelvo replay-suite (eShop MVC)::The replay suite failed. See the job summary."
+              exit 1
+          }
+      - name: Keep the replay result
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          retention-days: 7
+          name: replay-expected-eshop-mvc
+          path: |
+            ${{ runner.temp }}/replay-expected
+            ${{ runner.temp }}/replay-suite
+            !${{ runner.temp }}/replay-suite/suite/bin
+            !${{ runner.temp }}/replay-suite/suite/obj
+
+  replay-webforms:
+    name: eShop Web Forms, replay the recorded session against legacy and the Razor Pages rewrite, and compare responses
+    needs: [select, build, migrated-webforms]
+    if: contains(fromJSON(needs.select.outputs.groups), 'eshop-webforms')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      # quelvo main with Web Forms postback replay (quelvo ADR 0193) and its page rules (ADR 0194). The other jobs keep
+      # their pin.
+      - name: Check out quelvo for the replay command
+        uses: actions/checkout@v4
+        with:
+          repository: cadamsmith/quelvo
+          ref: 762d335200e475722e35ec34591eb7839585c609
+          path: quelvo
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: quelvo/global.json
+      - name: Build quelvo
+        run: dotnet build quelvo/src/Quelvo.Cli/Quelvo.Cli.csproj -c Release
+      - uses: actions/download-artifact@v8
+        with:
+          name: recording-eshop-webforms
+          path: ${{ runner.temp }}/recording-artifact
+      - uses: actions/download-artifact@v8
+        with:
+          name: site-eshop-webforms
+          path: ${{ runner.temp }}/legacy-site
+      - uses: actions/download-artifact@v8
+        with:
+          name: site-eshop-webforms-migrated
+          path: ${{ runner.temp }}/migrated-site
+      - name: Replay
+        shell: pwsh
+        run: |
+          $recording = (Get-ChildItem "$env:RUNNER_TEMP\recording-artifact" -Recurse -Filter *.json | Select-Object -First 1).DirectoryName
+          ./eShopModernizing/smoke/webforms/replay.ps1 -Recording $recording -LegacySite "$env:RUNNER_TEMP\legacy-site" -MigratedSite "$env:RUNNER_TEMP\migrated-site" -Quelvo quelvo/src/Quelvo.Cli -Out "$env:RUNNER_TEMP\replay"
+          "## quelvo replay: eShop Web Forms legacy vs Razor Pages rewrite" | Add-Content $env:GITHUB_STEP_SUMMARY
+          '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+          Get-Content "$env:RUNNER_TEMP\replay\output.txt" | Add-Content $env:GITHUB_STEP_SUMMARY
+          '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+          $head = (Get-Content "$env:RUNNER_TEMP\replay\output.txt" | Where-Object { $_ -match '^(Requests|Database|Differences|Result)' }) -join '%0A'
+          Write-Host "::notice title=quelvo replay (eShop Web Forms)::$head"
+          # Postbacks: each one's status on both sides and the inputs both targets filled in or dropped (quelvo ADR 0193).
+          $result = Get-Content "$env:RUNNER_TEMP\replay\result.json" -Raw | ConvertFrom-Json
+          $lines = @($result.exchanges | Where-Object { $_.method -ne "GET" } | ForEach-Object {
+              "$($_.method) $($_.pathAndQuery): legacy $($_.legacy.statusCode), migrated $($_.migrated.statusCode), fresh: $($_.refreshed -join ','), still redacted: $($_.redacted -join ',')" })
+          $db = @($result.diffs | Where-Object { $_.exchangeId -eq "database" })
+          $lines += "Database diffs: $($db.Count)"
+          $lines += @($db | Select-Object -First 20 | ForEach-Object { "  $($_.classification): $($_.field)" })
+          Write-Host "::notice title=quelvo replay (eShop Web Forms) postbacks::$($lines -join '%0A')"
+          # Meaningful differences by field, no values: what the first run says about control names, ids and scripts.
+          $byRequest = @{}
+          $result.exchanges | ForEach-Object { $byRequest[$_.exchangeId] = "$($_.method) $($_.pathAndQuery)" }
+          $meaningful = @($result.diffs | Where-Object { $_.classification -eq "Meaningful" } | Group-Object exchangeId | ForEach-Object {
+              "$($byRequest[$_.Name] ?? $_.Name): $(@($_.Group | ForEach-Object { $_.field }) -join ', ')" })
+          $meaningful = @("Requests with meaningful differences: $($meaningful.Count)") + $meaningful
+          Write-Host "::notice title=quelvo replay (eShop Web Forms) meaningful::$($meaningful -join '%0A')"
+          dotnet run --project quelvo/src/Quelvo.Cli -c Release --no-build -- report "$env:RUNNER_TEMP\replay\result.json" --app "eShopModernizing (Web Forms)" --out "$env:RUNNER_TEMP\replay\report.md"
+          if ($LASTEXITCODE -ne 0) { throw "quelvo report failed (exit $LASTEXITCODE)." }
+          Get-Content "$env:RUNNER_TEMP\replay\report.md" | Add-Content $env:GITHUB_STEP_SUMMARY
+          # Every known difference is normalized (quelvo ADR 0193, ADR 0194) or accepted with the owner's reason, so
+          # anything meaningful now is a regression.
+          if ((Get-Content "$env:RUNNER_TEMP\replay\exit-code.txt") -ne "0") {
+              Write-Host "::error title=quelvo replay (eShop Web Forms)::Not clean: a meaningful difference that is neither noise nor accepted. See the job summary."
+              exit 1
+          }
+      - name: Keep the replay result
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          retention-days: 7
+          name: replay-eshop-webforms
+          path: ${{ runner.temp }}/replay
+      # Folded in from a separate compare job, which took half a minute and was billed a whole Windows one (quelvo
+      # ADR 0196). After the replay, and run even when it fails, so neither hides the other.
+      - if: ${{ !cancelled() }}
+        uses: actions/download-artifact@v8
+        with:
+          name: responses-eshop-webforms
+          path: ${{ runner.temp }}/legacy
+      - if: ${{ !cancelled() }}
+        uses: actions/download-artifact@v8
+        with:
+          name: responses-eshop-webforms-migrated
+          path: ${{ runner.temp }}/migrated
+      - name: Compare
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        # Static files are copied unchanged, so they must match byte for byte. Bundles are minified by different
+        # tools, so they are reported, not required.
+        run: ./eShopModernizing/smoke/mvc/compare.ps1 -Legacy "$env:RUNNER_TEMP\legacy" -Migrated "$env:RUNNER_TEMP\migrated" -MustMatch Pics_1.png,images_brand.png,favicon.ico
+
+  replay-sign-in:
+    name: Static-context app, replay the signed-in session against two copies with sign-in
+    needs: [select, build]
+    if: contains(fromJSON(needs.select.outputs.groups), 'static-context')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Pinned like the other quelvo checkouts. Sign-in replay is quelvo ADR 0038.
+      - name: Check out quelvo for the replay command
+        uses: actions/checkout@v4
+        with:
+          repository: cadamsmith/quelvo
+          ref: 762d335200e475722e35ec34591eb7839585c609
+          path: quelvo
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: quelvo/global.json
+      - name: Build quelvo
+        run: dotnet build quelvo/src/Quelvo.Cli/Quelvo.Cli.csproj -c Release
+      - uses: actions/download-artifact@v8
+        with:
+          name: recording-static-context-app
+          path: ${{ runner.temp }}/recording-artifact
+      - uses: actions/download-artifact@v8
+        with:
+          name: site-static-context-app
+          path: ${{ runner.temp }}/site
+      - name: Replay with sign-in
+        shell: pwsh
+        run: |
+          # The recording artifact also holds the recorder's trace log; the exchanges are in its recording folder.
+          $recording = (Get-ChildItem "$env:RUNNER_TEMP\recording-artifact" -Recurse -Filter *.json | Select-Object -First 1).DirectoryName
+          ./synthetic/static-context-app/replay-sign-in.ps1 -Recording $recording -Site "$env:RUNNER_TEMP\site" -Quelvo quelvo/src/Quelvo.Cli -Out "$env:RUNNER_TEMP\replay"
+          foreach ($run in "recorded", "scripted") {
+              "## quelvo replay --sign-in: static-context app, $run sign-in, two copies" | Add-Content $env:GITHUB_STEP_SUMMARY
+              '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+              Get-Content "$env:RUNNER_TEMP\replay\$run\output.txt" | Add-Content $env:GITHUB_STEP_SUMMARY
+              '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+              $head = (Get-Content "$env:RUNNER_TEMP\replay\$run\output.txt" | Where-Object { $_ -match '^(Requests|Sign-ins|Database|Differences|Result)' }) -join '%0A'
+              Write-Host "::notice title=quelvo replay --sign-in ($run)::$head"
+          }
+          $problems = Get-Content "$env:RUNNER_TEMP\replay\problems.txt" -Raw -ErrorAction SilentlyContinue
+          if ($problems -and $problems.Trim()) {
+              Write-Host "::error title=quelvo replay --sign-in::$($problems.Trim() -replace "`n", '%0A')"
+              exit 1
+          }
+      - name: Keep the replay result
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          retention-days: 7
+          name: replay-sign-in-static-context-app
+          path: ${{ runner.temp }}/replay
+
+  replay-migrated:
+    name: Static-context app, replay the signed-in session against legacy and quelvo-migrated (.NET 10)
+    needs: [select, build]
+    if: contains(fromJSON(needs.select.outputs.groups), 'static-context')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Pinned like the other quelvo checkouts. The migration is quelvo's output at this commit: first where
+      # static-context builds migrated (quelvo ADR 0126), now with MVC 5 Json() dates (quelvo ADR 0129),
+      # X-Frame-Options with every antiforgery token (quelvo ADR 0130), System.Web's Cache-Control: private
+      # (quelvo ADR 0132), and form helpers as MVC 5 rendered them (quelvo ADR 0133). Now quelvo main after the EDMX
+      # model moves with no hand step (quelvo ADR 0187, 0188) and scripts compare by code (quelvo ADR 0189).
+      # This job is quelvo ADR 0127.
+      - name: Check out quelvo for the migrate and replay commands
+        uses: actions/checkout@v4
+        with:
+          repository: cadamsmith/quelvo
+          ref: 762d335200e475722e35ec34591eb7839585c609
+          path: quelvo
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: quelvo/global.json
+      - name: Build quelvo
+        run: dotnet build quelvo/src/Quelvo.Cli/Quelvo.Cli.csproj -c Release
+      - name: Migrate a copy with quelvo, publish
+        shell: pwsh
+        run: |
+          $copy = "$env:RUNNER_TEMP\static-context-migrated"
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\replay" | Out-Null
+          Copy-Item synthetic/static-context-app $copy -Recurse
+          dotnet run --project quelvo/src/Quelvo.Cli -c Release --no-build -- migrate $copy | Tee-Object -FilePath "$env:RUNNER_TEMP\replay\migrate.txt"
+          if ($LASTEXITCODE -ne 0) { throw "quelvo migrate exited with $LASTEXITCODE." }
+          dotnet publish "$copy\src\Pinecrest.Bookings.Web\Pinecrest.Bookings.Web.csproj" -c Release -o "$env:RUNNER_TEMP\migrated-site"
+          if ($LASTEXITCODE -ne 0) { throw "The migrated app does not publish." }
+      - uses: actions/download-artifact@v8
+        with:
+          name: recording-static-context-app
+          path: ${{ runner.temp }}/recording-artifact
+      - uses: actions/download-artifact@v8
+        with:
+          name: site-static-context-app
+          path: ${{ runner.temp }}/site
+      - name: Replay legacy against migrated, with sign-in
+        shell: pwsh
+        run: |
+          $recording = (Get-ChildItem "$env:RUNNER_TEMP\recording-artifact" -Recurse -Filter *.json | Select-Object -First 1).DirectoryName
+          ./synthetic/static-context-app/replay-migrated.ps1 -Recording $recording -LegacySite "$env:RUNNER_TEMP\site" -MigratedSite "$env:RUNNER_TEMP\migrated-site" -Quelvo quelvo/src/Quelvo.Cli -Out "$env:RUNNER_TEMP\replay"
+          foreach ($run in "recorded", "scripted") {
+              $output = "$env:RUNNER_TEMP\replay\$run\output.txt"
+              if (-not (Test-Path $output)) { continue }
+              "## quelvo replay --sign-in: static-context app, $run sign-in, legacy against migrated" | Add-Content $env:GITHUB_STEP_SUMMARY
+              '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+              Get-Content $output | Add-Content $env:GITHUB_STEP_SUMMARY
+              '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+              $head = (Get-Content $output | Where-Object { $_ -match '^(Requests|Sign-ins|Database|Differences|Result)' }) -join '%0A'
+              Write-Host "::notice title=quelvo replay legacy vs migrated ($run)::$head"
+          }
+          # Differences are reported, not failed on, until they have been worked through (quelvo ADR 0127).
+          $problems = Get-Content "$env:RUNNER_TEMP\replay\problems.txt" -Raw -ErrorAction SilentlyContinue
+          if ($problems -and $problems.Trim()) {
+              Write-Host "::error title=quelvo replay legacy vs migrated::$($problems.Trim() -replace "`n", '%0A')"
+              exit 1
+          }
+      - name: Keep the replay result and quelvo migrate's output
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          retention-days: 7
+          name: replay-migrated-static-context-app
+          path: ${{ runner.temp }}/replay
+
+  replay-stubs:
+    name: Fat-controller app, record and replay a signed-on session with stubs (legacy against legacy)
+    needs: [select, build]
+    if: contains(fromJSON(needs.select.outputs.groups), 'fat-controller')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Pinned like the other quelvo checkouts. Side-effect stubs are quelvo ADR 0053; `quelvo stubs` is ADR 0054.
+      - name: Check out quelvo for the stubs, recorder and replay command
+        uses: actions/checkout@v4
+        with:
+          repository: cadamsmith/quelvo
+          ref: 762d335200e475722e35ec34591eb7839585c609
+          path: quelvo
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: quelvo/global.json
+      - name: Build quelvo and the recorder
+        run: |
+          dotnet build quelvo/src/Quelvo.Cli/Quelvo.Cli.csproj -c Release
+          dotnet build quelvo/src/Quelvo.Recorder.Web/Quelvo.Recorder.Web.csproj -c Release
+      - uses: actions/download-artifact@v8
+        with:
+          name: site-fat-controller-app
+          path: ${{ runner.temp }}/site
+      - name: Record and replay with stubs
+        shell: pwsh
+        run: |
+          ./synthetic/fat-controller-app/replay-stubs.ps1 -Site "$env:RUNNER_TEMP\site" `
+            -QuelvoCli "$env:GITHUB_WORKSPACE\quelvo\src\Quelvo.Cli\bin\Release\net10.0\quelvo.dll" `
+            -RecorderDll "$env:GITHUB_WORKSPACE\quelvo\src\Quelvo.Recorder.Web\bin\Release\net48\Quelvo.Recorder.Web.dll" `
+            -Out "$env:RUNNER_TEMP\replay"
+          foreach ($run in "same", "changed") {
+              $output = "$env:RUNNER_TEMP\replay\$run\output.txt"
+              if (-not (Test-Path $output)) { continue }
+              "## quelvo replay --stubs: fat-controller app, $run, legacy against legacy" | Add-Content $env:GITHUB_STEP_SUMMARY
+              '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+              Get-Content $output | Add-Content $env:GITHUB_STEP_SUMMARY
+              '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+              $head = (Get-Content $output | Where-Object { $_ -match '^(Requests|Database|Stubbed|Differences|Result)' }) -join '%0A'
+              Write-Host "::notice title=quelvo replay --stubs ($run)::$head"
+          }
+          $problems = Get-Content "$env:RUNNER_TEMP\replay\problems.txt" -Raw -ErrorAction SilentlyContinue
+          if ($problems -and $problems.Trim()) {
+              Write-Host "::error title=quelvo replay --stubs::$($problems.Trim() -replace "`n", '%0A')"
+              exit 1
+          }
+      - name: Keep the replay result
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          retention-days: 7
+          name: replay-stubs-fat-controller-app
+          path: ${{ runner.temp }}/replay
+
+  replay-stubs-migrated:
+    name: Fat-controller app, replay the signed-on session with stubs against legacy and quelvo-migrated (.NET 10)
+    needs: [select, build, replay-stubs]
+    if: contains(fromJSON(needs.select.outputs.groups), 'fat-controller')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Pinned like the other quelvo checkouts. The platform module as middleware the app registers from Web.config,
+      # and that sets up the package's own holders, is quelvo ADR 0190; mail, required parameters and private caching are
+      # quelvo ADR 0191. This job is quelvo ADR 0190.
+      - name: Check out quelvo for the migrate and replay commands
+        uses: actions/checkout@v4
+        with:
+          repository: cadamsmith/quelvo
+          ref: 762d335200e475722e35ec34591eb7839585c609
+          path: quelvo
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: quelvo/global.json
+      - name: Build quelvo
+        run: dotnet build quelvo/src/Quelvo.Cli/Quelvo.Cli.csproj -c Release
+      - name: Port Tidewater.Platform, migrate a copy of the app with quelvo, publish
+        shell: pwsh
+        run: |
+          # As quelvo's eval does it (quelvo ADR 0102): the package migrated and packed into a feed of its own, then
+          # the app migrated with that package version, restored through a packages folder of this job's own.
+          $quelvo = "$env:GITHUB_WORKSPACE\quelvo\src\Quelvo.Cli\bin\Release\net10.0\quelvo.dll"
+          $work = "$env:RUNNER_TEMP\fleet-migrated\synthetic"
+          New-Item -ItemType Directory -Force "$work\.feed", "$env:RUNNER_TEMP\replay" | Out-Null
+          Copy-Item synthetic/nuget.config $work
+          Copy-Item synthetic/platform-module "$work\platform-module" -Recurse
+          Copy-Item synthetic/fat-controller-app "$work\fat-controller-app" -Recurse
+          $env:NUGET_PACKAGES = "$env:RUNNER_TEMP\nuget-fleet-migrated"
+          dotnet $quelvo migrate "$work\platform-module" | Tee-Object -FilePath "$env:RUNNER_TEMP\replay\migrate-platform.txt"
+          if ($LASTEXITCODE -ne 0) { throw "quelvo migrate (Tidewater.Platform) exited with $LASTEXITCODE." }
+          dotnet pack "$work\platform-module\src\Tidewater.Platform\Tidewater.Platform.csproj" -c Release -p:Version=3.0.0 -o "$work\.feed"
+          if ($LASTEXITCODE -ne 0) { throw "The ported Tidewater.Platform does not pack." }
+          dotnet $quelvo migrate "$work\fat-controller-app" --package Tidewater.Platform=3.0.0 | Tee-Object -FilePath "$env:RUNNER_TEMP\replay\migrate.txt"
+          if ($LASTEXITCODE -ne 0) { throw "quelvo migrate exited with $LASTEXITCODE." }
+          dotnet publish "$work\fat-controller-app\src\Marlowe.Fleet.Web\Marlowe.Fleet.Web.csproj" -c Release -o "$env:RUNNER_TEMP\migrated-site"
+          if ($LASTEXITCODE -ne 0) { throw "The migrated app does not publish." }
+      - uses: actions/download-artifact@v8
+        with:
+          name: replay-stubs-fat-controller-app
+          path: ${{ runner.temp }}/stubs-run
+      - uses: actions/download-artifact@v8
+        with:
+          name: site-fat-controller-app
+          path: ${{ runner.temp }}/site
+      - name: Replay legacy against migrated, with stubs
+        shell: pwsh
+        run: |
+          ./synthetic/fat-controller-app/replay-migrated.ps1 -Recording "$env:RUNNER_TEMP\stubs-run\recording" `
+            -LegacySite "$env:RUNNER_TEMP\site" -MigratedSite "$env:RUNNER_TEMP\migrated-site" `
+            -QuelvoCli "$env:GITHUB_WORKSPACE\quelvo\src\Quelvo.Cli\bin\Release\net10.0\quelvo.dll" -Out "$env:RUNNER_TEMP\replay"
+          $output = "$env:RUNNER_TEMP\replay\output.txt"
+          if (Test-Path $output) {
+              "## quelvo replay --stubs: fat-controller app, legacy against migrated" | Add-Content $env:GITHUB_STEP_SUMMARY
+              '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+              Get-Content $output | Add-Content $env:GITHUB_STEP_SUMMARY
+              '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+              $head = (Get-Content $output | Where-Object { $_ -match '^(Requests|Database|Stubbed|Differences|Result)' }) -join '%0A'
+              Write-Host "::notice title=quelvo replay --stubs legacy vs migrated::$head"
+          }
+          # Differences are reported, not failed on, until they have been worked through (quelvo ADR 0127, 0190).
+          $problems = Get-Content "$env:RUNNER_TEMP\replay\problems.txt" -Raw -ErrorAction SilentlyContinue
+          if ($problems -and $problems.Trim()) {
+              Write-Host "::error title=quelvo replay --stubs legacy vs migrated::$($problems.Trim() -replace "`n", '%0A')"
+              exit 1
+          }
+      - name: Keep the replay result and quelvo migrate's output
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          retention-days: 7
+          name: replay-stubs-migrated-fat-controller-app
+          path: ${{ runner.temp }}/replay

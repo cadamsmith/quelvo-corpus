@@ -1,0 +1,82 @@
+// Differences between the legacy eShop MVC app and its hand migration (eShopMigratedMVC) that are expected for an
+// MVC 5 -> ASP.NET Core migration and accepted, each with its reason. Read by `quelvo replay --accept` (quelvo ADR 0035)
+// in replay.ps1. Caching, Pragma and redirect-body noise is classed harmless by replay itself (quelvo ADR 0131), so
+// it has no rules here. Real behaviour differences that are not accepted stay meaningful: see the job's output.
+{
+  "accept": [
+    {
+      "field": "header Cache-Control",
+      "legacy": "private",
+      "reason": "System.Web marks every response Cache-Control: private; this hand migration sends none on these 200s and the 404, so a shared cache may store them (quelvo ADR 0131, ADR 0132; quelvo's own migrations now restore private). Accepted for this app: it has no sign-in, so every visitor gets the same catalogue pages. Where the migrated side sends no-store, no-cache, replay itself classes the difference harmless."
+    },
+    {
+      "field": "header Vary",
+      "legacy": "*Accept-Encoding",
+      "reason": "IIS adds Vary for its compression (and System.Web.Optimization adds User-Agent to bundles); Kestrel does not compress here."
+    },
+    {
+      "field": "header X-Content-Type-Options",
+      "migrated": "nosniff",
+      "reason": "WebOptimizer adds nosniff to the bundles; stricter than legacy."
+    },
+    {
+      "field": "header Cache-Control",
+      "path": "/bundles/*",
+      "legacy": "public",
+      "migrated": "max-age=31536000, immutable",
+      "reason": "WebOptimizer caches bundles for a year; the page links them with a cache-buster version, as System.Web.Optimization did (MIGRATION-LOG entry 9)."
+    },
+    {
+      "field": "header Cache-Control",
+      "path": "/Content/css",
+      "legacy": "public",
+      "migrated": "max-age=31536000, immutable",
+      "reason": "As for /bundles/*: the CSS bundle."
+    },
+    {
+      "field": "body*",
+      "path": "/bundles/*",
+      "reason": "Another minifier: WebOptimizer instead of System.Web.Optimization (MIGRATION-LOG entry 9). The same files go in."
+    },
+    {
+      "field": "body*",
+      "path": "/Content/css",
+      "reason": "System.Web.Optimization could not minify Bootstrap 4's CSS and served it unminified with an error comment; WebOptimizer minifies it (MIGRATION-LOG entry 9)."
+    },
+    {
+      "field": "header Set-Cookie __RequestVerificationToken",
+      "legacy": "httponly; path=/",
+      "migrated": "httponly; path=/; samesite=strict",
+      "reason": "ASP.NET Core's antiforgery cookie is SameSite=Strict by default; stricter than legacy, and the forms post to the same site."
+    },
+    {
+      "field": "body*",
+      "migrated": "*The request could not be completed.*",
+      "reason": "400 and 404 pages: legacy's are IIS's and ASP.NET's detailed local pages (CI runs it with customErrors Off); the migrated app's is its own status page (MIGRATION-LOG entry 24)."
+    },
+    {
+      "field": "body*",
+      "path": "/Catalog/Create",
+      "legacy": "*The required anti-forgery cookie*",
+      "reason": "500 for a post without a token: legacy shows ASP.NET's detailed error page (customErrors Off), the migrated app its Error view. The status is the same (MIGRATION-LOG, 'Avoided before they broke')."
+    },
+    {
+      "field": "body*",
+      "path": "/Catalog/Create",
+      "legacy": "*System.Web.Mvc.HttpAntiForgeryException*",
+      "reason": "The same post without a token, once replay reduces ASP.NET's error page to its exception type (quelvo ADR 0194)."
+    },
+    {
+      "field": "body*",
+      "path": "/Catalog/*",
+      "legacy": "*<div class=\"validation-summary-errors text-danger\"><ul><li style=\"display:none\"></li></ul></div>*",
+      "reason": "A form posted with only field errors: MVC 5's ValidationSummary(true) renders an empty, hidden summary; ASP.NET Core renders none. With a form-level error both render the same summary with the message (checked by a diagnostic run, MIGRATION-LOG 'Known differences')."
+    },
+    {
+      "field": "header Set-Cookie ASP.NET_SessionId",
+      "path": "/Catalog/Create",
+      "migrated": "httponly; path=/; samesite=lax",
+      "reason": "The POST without a token (500 on both sides): the migrated app's Session_Start middleware (MIGRATION-LOG entry 8) runs before the antiforgery filter throws and starts a session; legacy sends no session cookie on that failed request. Error path only; the session holds only the machine name and its start time."
+    }
+  ]
+}

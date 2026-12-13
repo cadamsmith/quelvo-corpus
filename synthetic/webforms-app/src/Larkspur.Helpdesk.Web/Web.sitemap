@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0">
+  <siteMapNode url="~/Default.aspx" title="Home">
+    <siteMapNode url="~/Tickets/Browse.aspx" title="Tickets">
+      <siteMapNode url="~/Tickets/Create.aspx" title="New ticket" />
+      <siteMapNode url="~/Tickets/Detail.aspx" title="Ticket" />
+    </siteMapNode>
+    <siteMapNode url="~/Reports/Summary.aspx" title="Summary" />
+    <siteMapNode url="~/Admin/Categories.aspx" title="Categories" />
+  </siteMapNode>
+</siteMap>

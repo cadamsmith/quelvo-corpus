@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+  <metadata>
+    <id>Tidewater.Platform</id>
+    <version>2.3.0</version>
+    <authors>Tidewater Shared Services</authors>
+    <description>Shared sign-on, role lookup and page chrome for Tidewater web applications. Synthetic sample.</description>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+  </metadata>
+  <files>
+    <file src="bin\Release\Tidewater.Platform.dll" target="lib\net48" />
+    <file src="content\web.config.transform" target="content" />
+  </files>
+</package>

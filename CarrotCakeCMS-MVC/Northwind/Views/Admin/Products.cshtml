@@ -1,0 +1,69 @@
+﻿@model PagedData<Product>
+
+@{
+	ViewBag.Title = "Products";
+}
+
+<script type="text/javascript">
+	function CheckTheBoxes() {
+		checkGridBoxes('frmNorthwindProducts');
+	}
+
+	function UncheckTheBoxes() {
+		uncheckGridBoxes('frmNorthwindProducts');
+	}
+</script>
+
+<p>
+	@Html.ActionLink("Create New", "CreateProduct")
+</p>
+
+<p>
+	<input type="button" value="Check All" onclick="CheckTheBoxes()" />&nbsp;&nbsp;&nbsp;&nbsp;
+	<input type="button" value="Uncheck All" onclick="UncheckTheBoxes()" />
+</p>
+
+@*@Html.TextBox("")*@
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "frmNorthwindProducts" })) {
+	@Html.AntiForgeryToken()
+
+	var grid = CarrotWeb.CarrotWebGrid(Model);
+	grid.PrettifyHeadings = true;
+	grid.HtmlFormId = "frmNorthwindProducts";
+
+	grid.SetTableAttributes(new { @class = "datatable table table-striped" }, new { @class = "tablehead header thead-dark" }, null);
+	grid.SetupFooter("ul", new { @class = "pagination flex-wrap mb-3" }, "li", new { @class = "page-item active" }, new { @class = "page-item" });
+
+	grid
+		.AddColumn(new CarrotGridTemplateColumn<Product> {
+			HasHeadingText = false,
+			FormatTemplate = @<text> @CarrotWeb.ActionImage("EditProduct", "Admin", new { @id = @item.ProductID }, "~/assets/admin/images/pencil.png", "Edit", null, null) </text>
+		})
+		.AddColumn(x => x.ProductID, new CarrotGridColumn { Sortable = true })
+		.AddColumn(new CarrotGridTemplateColumn<Product> {
+			HeaderText = "SUP",
+			FormatTemplate = @<text> @grid.DropDownFor(m => m.SupplierID, new SelectList(ViewBag.SupplierList, "SupplierID", "CompanyName"), String.Empty, new { @class = "form-control form-select" }) </text>
+		})
+		.AddColumn(x => x.Supplier.CompanyName, new CarrotGridColumn { Sortable = true })
+		.AddColumn(new CarrotGridTemplateColumn<Product> {
+			HeaderText = "TXT",
+			FormatTemplate = @<text> @grid.FormFieldFor(m => m.ProductName, GridFormFieldType.TextBox, new { maxlength = "64", @class = "form-control" }) </text>
+		})
+		.AddColumn(x => x.ProductName, new CarrotGridColumn { Sortable = true })
+		.AddColumn(new CarrotGridTemplateColumn<Product> {
+			HeaderText = "CHK",
+			FormatTemplate = @<text>
+				@grid.FormFieldFor(m => m.Discontinued, GridFormFieldType.Checkbox)
+				@grid.FormFieldFor(m => m.ProductID, GridFormFieldType.Hidden)
+			</text>
+		})
+		.AddColumn(x => x.Discontinued, new CarrotGridBooleanImageColumn { Sortable = true })
+		.AddColumn(x => x.QuantityPerUnit, new CarrotGridColumn { Sortable = true })
+		.AddColumn(x => x.UnitPrice, new CarrotGridColumn { Sortable = true, CellFormatString = "{0:C}" })
+		.AddColumn(x => x.UnitsInStock, new CarrotGridColumn { Sortable = true })
+		.AddColumn(x => x.UnitsOnOrder, new CarrotGridColumn { Sortable = true })
+		.AddColumn(x => x.ReorderLevel, new CarrotGridColumn { Sortable = true });
+
+	@grid.Write()
+}

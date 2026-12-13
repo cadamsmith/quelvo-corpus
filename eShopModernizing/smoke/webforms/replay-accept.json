@@ -1,0 +1,115 @@
+// Differences between the legacy eShop Web Forms app and its hand migration to Razor Pages (eShopMigratedWebForms)
+// that are expected and accepted, each with its reason. Read by `quelvo replay --accept` (quelvo ADR 0035) in
+// replay.ps1. Web Forms' own mechanics (ViewState, the server form and its scripts, control names and generated ids)
+// and markup a browser renders the same are normalized by replay itself (quelvo ADR 0193, ADR 0194), so they have no
+// rules here. Decided by the owner from the first replay (quelvo #3, 2026-12-12).
+{
+  "accept": [
+    {
+      "field": "body*",
+      "migrated": "*data-val=*",
+      "reason": "Client-side validation: the rewrite renders ASP.NET Core's unobtrusive validation attributes (data-val-*) where legacy rendered Web Forms validators. On both sides the rules run in the browser only; the server accepts what the page lets through (quelvo ADR 0015)."
+    },
+    {
+      "field": "body*",
+      "legacy": "*Scripts/jquery-3.3.1.min.js*",
+      "reason": "Client-side scripts: legacy's ScriptManager loads jQuery, Bootstrap and Respond at the top of the server form; the rewrite loads the same files at the end of the page."
+    },
+    {
+      "field": "body*",
+      "migrated": "*/Scripts/jquery-3.3.1.min.js*",
+      "reason": "As above: the same three scripts, loaded at the end of the rewrite's pages."
+    },
+    {
+      "field": "body*",
+      "legacy": "*</footer></body>*",
+      "migrated": "*</footer><script*",
+      "reason": "As above: the end of the page, where only the rewrite loads the three scripts."
+    },
+    {
+      "field": "body*",
+      "path": "/Catalog/*",
+      "migrated": "*<form method=\"post\"*",
+      "reason": "Each of the rewrite's forms wraps only its own fields, where Web Forms had one form around the whole page (replay leaves that one out, quelvo ADR 0194). Owner-approved 2026-12-12."
+    },
+    {
+      "field": "body*",
+      "path": "/Catalog/*",
+      "migrated": "*<antiforgery-token>*",
+      "reason": "The rewrite's forms carry an antiforgery token where Web Forms had ViewState and event validation (quelvo ADR 0015)."
+    },
+    {
+      "field": "body*",
+      "path": "/Catalog/*",
+      "legacy": "*href=\"../*",
+      "migrated": "*href=\"/\"*",
+      "reason": "Cancel and Back to list: legacy links relative to the page (../../ from /Catalog/Edit/13), the rewrite to /. In a browser both open the home page. Owner-approved 2026-12-12."
+    },
+    {
+      "field": "header Cache-Control",
+      "legacy": "private",
+      "reason": "System.Web marks every response Cache-Control: private; this hand migration sends none, so a shared cache may store them. Accepted for this app as for the MVC one: it has no sign-in, so every visitor gets the same catalogue pages."
+    },
+    {
+      "field": "header Cache-Control",
+      "path": "/bundles/*",
+      "legacy": "public",
+      "migrated": "max-age=31536000, immutable",
+      "reason": "WebOptimizer caches bundles for a year; the page links them with a cache-buster version, as System.Web.Optimization did."
+    },
+    {
+      "field": "header Cache-Control",
+      "path": "/Content/css",
+      "legacy": "public",
+      "migrated": "max-age=31536000, immutable",
+      "reason": "As for /bundles/*: the CSS bundle."
+    },
+    {
+      "field": "header Vary",
+      "legacy": "*Accept-Encoding",
+      "reason": "IIS adds Vary for its compression (and System.Web.Optimization adds User-Agent to bundles); Kestrel does not compress here."
+    },
+    {
+      "field": "header X-Content-Type-Options",
+      "migrated": "nosniff",
+      "reason": "WebOptimizer adds nosniff to the bundles; stricter than legacy."
+    },
+    {
+      "field": "header X-Frame-Options",
+      "migrated": "SAMEORIGIN",
+      "reason": "ASP.NET Core's antiforgery adds X-Frame-Options to a page with a form; stricter than legacy."
+    },
+    {
+      "field": "header Set-Cookie .AspNetCore.Antiforgery.*",
+      "reason": "The rewrite's forms carry an antiforgery token in place of ViewState and event validation (quelvo ADR 0015); its cookie is set with the form."
+    },
+    {
+      "field": "header Set-Cookie ASP.NET_SessionId",
+      "path": "/Catalog/Details*",
+      "migrated": "httponly; path=/; samesite=lax",
+      "reason": "500s for an unknown or bad id: the rewrite's session middleware starts a session before the page fails; legacy sends no session cookie on the failed request. Error path only; the session holds only the machine name and its start time."
+    },
+    {
+      "field": "body*",
+      "path": "/Content/css",
+      "reason": "System.Web.Optimization could not minify Bootstrap 4's CSS (its minifier does not read CSS custom properties) and served it unminified with an error comment; WebOptimizer minifies it. A browser applies the same styles."
+    },
+    {
+      "field": "body*",
+      "legacy": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\"*",
+      "reason": "404s: legacy answers with IIS's or ASP.NET's detailed error page (CI runs it with customErrors Off); Kestrel answers with an empty body. The status is the same."
+    },
+    {
+      "field": "header Content-Type",
+      "legacy": "text/html; charset=utf-8",
+      "reason": "The same 404s: legacy's error page is HTML; Kestrel's empty 404 has no content type."
+    },
+    {
+      "field": "body*",
+      "path": "/Catalog/Edit/*",
+      "legacy": "*System.ArgumentException*",
+      "migrated": "*SqlException*",
+      "reason": "A brand id the drop-down never offered: legacy refuses it through event validation, the rewrite through the database's foreign key. Both are 500s, as quelvo ADR 0015 decided: a value the page never rendered is refused by whatever refuses it now."
+    }
+  ]
+}

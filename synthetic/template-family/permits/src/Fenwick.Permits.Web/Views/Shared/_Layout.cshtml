@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Fenwick Permits</title>
+    <link href="~/Content/bootstrap.min.css?v=@AssetVersion.Value" rel="stylesheet" />
+    <link href="~/Content/Site.css?v=@AssetVersion.Value" rel="stylesheet" />
+    <script src="~/Scripts/modernizr-2.8.3.js"></script>
+</head>
+<body>
+    @PlatformLayout.Header()
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                @Html.ActionLink("Fenwick Permits", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            </div>
+            <div class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+                    <li>@Html.ActionLink("Permits", "Index", "Permits", new { area = "" }, null)</li>
+                    <li>@Html.ActionLink("Applicants", "Index", "Applicants", new { area = "" }, null)</li>
+                    <li>@Html.ActionLink("Inspections", "Index", "Inspections", new { area = "" }, null)</li>
+                    <li>@Html.ActionLink("Fees due", "Index", "Fees", new { area = "Reports" }, null)</li>
+                    <li>@Html.ActionLink("Permit types", "Index", "PermitTypes", new { area = "Admin" }, null)</li>
+                </ul>
+                @Html.Partial("_LoginPartial")
+            </div>
+        </div>
+    </div>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        @{ Html.RenderPartial("_Footer"); }
+    </div>
+
+    <script src="~/Scripts/jquery-3.4.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js?v=@AssetVersion.Value"></script>
+    <script src="~/Scripts/app/site.js?v=@AssetVersion.Value"></script>
+    @PlatformLayout.Footer()
+    @RenderSection("scripts", required: false)
+</body>
+</html>

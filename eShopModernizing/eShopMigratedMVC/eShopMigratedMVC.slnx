@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="eShopLegacy.Utilities/eShopLegacy.Utilities.csproj" />
+  <Project Path="src/eShopLegacyMVC/eShopLegacyMVC.csproj" />
+</Solution>

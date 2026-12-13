@@ -1,0 +1,11 @@
+{
+  "accept": [
+    {
+      "field": "side-effect*",
+      "path": "/WorkOrders/Get",
+      "legacy": "*Marlowe Fleet error*",
+      "migrated": "*Marlowe Fleet error*",
+      "reason": "ELMAH's error mail lists server variables (port, physical path, times) that differ between two copies of the app. The platform's error report for the same request is still compared."
+    }
+  ]
+}

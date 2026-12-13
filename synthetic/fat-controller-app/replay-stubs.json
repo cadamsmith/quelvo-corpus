@@ -1,0 +1,19 @@
+{
+  "http": {
+    "listen": "http://localhost:9101",
+    "routes": [
+      { "method": "GET", "path": "/signon/validate", "contentType": "application/json",
+        "body": "{ \"valid\": true, \"user\": \"super.one\" }" },
+      { "method": "GET", "path": "/signon/login", "contentType": "text/html",
+        "body": "<p>Stand-in sign-on page. Replay never follows the redirect here.</p>" },
+      { "method": "GET", "path": "/roles/applications/FLEET/users/super.one", "contentType": "application/json",
+        "body": "{ \"displayName\": \"Supervisor One (stub)\", \"department\": \"Northgate Depot\", \"roles\": [\"Fleet.Supervisor\"] }" },
+      { "method": "GET", "path": "/layout/header", "contentType": "text/html",
+        "body": "<div class=\"tw-header tw-header-stub\"><span class=\"tw-brand\">Tidewater</span></div>" },
+      { "method": "GET", "path": "/layout/footer", "contentType": "text/html",
+        "body": "<div class=\"tw-footer tw-footer-stub\">Tidewater Shared Services</div>" },
+      { "method": "POST", "path": "/errorlog/errors", "status": 204 }
+    ]
+  },
+  "smtp": { "listen": "localhost:2525" }
+}

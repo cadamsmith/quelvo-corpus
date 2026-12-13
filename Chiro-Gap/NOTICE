@@ -1,0 +1,47 @@
+GAP - Groepsadministratieprogramma
+
+Copyright (C) 2008-2014 Chirojeugd-Vlaanderen vzw
+Copyright (C) 2009-2014 Tom Haepers
+Copyright (C) 2008-2014 Broes De Cat
+Copyright (C) 2013 Arno Soontjens
+Copyright (C) 2009-2010 Koen Meersman
+Copyright (C) 2009-2010 Peter Bertels
+Copyright (C) 2012 Mattias Keustermans
+Copyright (C) 2013-2015 Ben Bridts
+Copyright (C) 2014-2015 Sam Segers
+
+Contributions for Chirojeugd-Vlaanderen vzw by
+  * Johan Vervloet
+  * Bart Boone
+  * Mattias Michaux
+  * Tim Mallezie
+
+GAP uses the following projects:
+
+Chiro.Cdf.ServiceHelper, by the GAP-developers,
+released under the Apache 2.0 license.
+http://websites.chiro.be/projects/servicehelper
+
+Chiro.CiviCrm.Wcf, by Chirojeugd-Vlaanderen vzw,
+released under the Apache 2.0 license.
+http://websites.chiro.be/projects/chiro-civicrm-wcf
+
+GAP uses the following NuGet Packages:
+
+* Nancy.Hosting.Aspnet
+* Unity
+* Nancy
+* Nancy.Bootstrappers.Unity
+* Microsoft.Web.Infrastructure
+* Moq
+* Microsoft.AspNet.WebPages
+* Microsoft.jQuery.Unobtrusive.Validation
+* Microsoft.AspNet.Mvc
+* jQuery
+* EntityFramework
+* Microsoft.AspNet.Razor
+* jQuery.Validation
+* EPPlus
+* AutoMapper
+
+Please see nuget.org for licensing information for these packages.

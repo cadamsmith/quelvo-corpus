@@ -1,0 +1,932 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{24952B80-7D38-44DE-B431-BDC9C1E71D63}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>JoinRpg.Web</RootNamespace>
+    <AssemblyName>JoinRpg.Web</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <ApplicationInsightsResourceId>/subscriptions/f0fe6f62-070f-4b7b-bcd1-c4265207fead/resourcegroups/Default-ApplicationInsights-CentralUS/providers/microsoft.insights/components/Joinrpg</ApplicationInsightsResourceId>
+    <TargetFrameworkProfile />
+    <Use64BitIISExpress />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\JoinRpg.Web.xml</DocumentationFile>
+    <NoWarn>CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime, Version=3.5.0.2, Culture=neutral, PublicKeyToken=eb42632606e9261f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="JetBrains.Annotations, Version=10.4.0.0, Culture=neutral, PublicKeyToken=1010a0d8d6380325, processorArchitecture=MSIL">
+      <HintPath>..\packages\JetBrains.Annotations.10.4.0\lib\net\JetBrains.Annotations.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="mailgun_csharp, Version=0.5.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\mailgun_csharp.0.6.0.0\lib\net45\mailgun_csharp.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.2\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.1\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.2\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Owin, Version=4.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.0.1\lib\net45\Microsoft.Owin.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=4.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.4.0.1\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=4.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.4.0.1\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies, Version=4.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.4.0.1\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Google, Version=4.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Google.4.0.1\lib\net45\Microsoft.Owin.Security.Google.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth, Version=4.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.4.0.1\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\CommonServiceLocator.1.3\lib\portable-net4+sl5+netcore45+wpa81+wp8\Microsoft.Practices.ServiceLocation.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity, Version=4.0.0.0, Culture=neutral, PublicKeyToken=6d32ff45e0ccc69f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.4.0.1\lib\net45\Microsoft.Practices.Unity.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.Configuration, Version=4.0.0.0, Culture=neutral, PublicKeyToken=6d32ff45e0ccc69f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.4.0.1\lib\net45\Microsoft.Practices.Unity.Configuration.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.Mvc, Version=4.0.0.0, Culture=neutral, PublicKeyToken=6d32ff45e0ccc69f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.Mvc.4.0.1\lib\net45\Microsoft.Practices.Unity.Mvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.RegistrationByConvention, Version=4.0.0.0, Culture=neutral, PublicKeyToken=6d32ff45e0ccc69f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.4.0.1\lib\net45\Microsoft.Practices.Unity.RegistrationByConvention.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=10.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.10.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Owin.Security.Providers.VKontakte, Version=2.0.0.0, Culture=neutral, PublicKeyToken=1328b8c16b108c43, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.Security.Providers.VKontakte.2.21.0\lib\net45\Owin.Security.Providers.VKontakte.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Swashbuckle.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cd1bb07a5ac7c7bc, processorArchitecture=MSIL">
+      <HintPath>..\packages\Swashbuckle.Core.5.6.0\lib\net40\Swashbuckle.Core.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.3\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.Helpers.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.3\lib\net45\System.Web.Http.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.3\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.3\lib\net45\System.Web.Mvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Optimization, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Unity.WebApi, Version=5.2.3.0, Culture=neutral, PublicKeyToken=43da31bc42a85347, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.WebAPI.5.2.3\lib\net45\Unity.WebApi.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="WebActivatorEx, Version=2.0.0.0, Culture=neutral, PublicKeyToken=7b26dc2a43f6a0d4, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebActivatorEx.2.2.0\lib\net40\WebActivatorEx.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="WebGrease, Version=1.6.5135.21930, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Code\SearchableDropdownMvcHelper.cs" />
+    <Content Include="App_Code\ConfirmDialog.cs" />
+    <Compile Include="App_Start\ApiSignInProvider.cs" />
+    <Compile Include="App_Start\SwaggerConfig.cs" />
+    <Compile Include="Controllers\AccommodationPrintController.cs" />
+    <Compile Include="Controllers\AccommodationTypeController.cs" />
+    <Compile Include="Areas\Admin\Controllers\AdminHomeController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ProjectListController.cs" />
+    <Compile Include="Controllers\Money\TransferController.cs" />
+    <Compile Include="Controllers\ReportsController.cs" />
+    <Compile Include="Controllers\XGameApi\CheckInController.cs" />
+    <Compile Include="Controllers\XGameApi\MetaDataApicontroller.cs" />
+    <Compile Include="Controllers\XGameApi\MyProfileController.cs" />
+    <Compile Include="Controllers\XGameApi\XGameApiController.cs" />
+    <Compile Include="Filter\XGameAuthorize.cs" />
+    <Compile Include="Filter\PermissionExtensions.cs" />
+    <Compile Include="Helpers\EnumExtensions.cs" />
+    <Compile Include="Helpers\InviteStateExtensions.cs" />
+    <Compile Include="Models\AccommodationPotentialNeighbors.cs" />
+    <Compile Include="Models\Accommodation\AccommodationListViewModel.cs" />
+    <Compile Include="Models\Accommodation\AccRequestViewModel.cs" />
+    <Compile Include="Models\Accommodation\RoomTypeRoomsListViewModel.cs" />
+    <Compile Include="Models\Accommodation\RoomTypeViewModel.cs" />
+    <Compile Include="Models\Accommodation\AccommodationRequestViewModel.cs" />
+    <Compile Include="Models\Accommodation\AccomodationReportExporter.cs" />
+    <Compile Include="Models\Accommodation\AccomodationReportModels.cs" />
+    <Compile Include="Models\Accommodation\ClaimAccommodationViewModel.cs" />
+    <Compile Include="Models\Accommodation\RoomViewModel.cs" />
+    <Compile Include="Models\AddClaimViewModel.cs" />
+    <Compile Include="Models\Characters\BusyStatusExtensions.cs" />
+    <Compile Include="Models\Characters\CharacterBusyStatusView.cs" />
+    <Compile Include="Models\Characters\CharacterGroupReportItemViewModel.cs" />
+    <Compile Include="Models\Characters\CharacterGroupReportViewModel.cs" />
+    <Compile Include="Models\CheckIn\SecondRoleViewModel.cs" />
+    <Compile Include="Models\ClaimDenialStatusView.cs" />
+    <Compile Include="Models\GameRolesReportViewModel.cs" />
+    <Compile Include="Models\InviteRequestViewModel.cs" />
+    <Compile Include="Models\Money\Enums.cs" />
+    <Compile Include="Models\Money\MoneyTransferViewModel.cs" />
+    <Compile Include="Models\Plot\PublishPlotElementViewModel.cs" />
+    <Compile Include="Models\Reports\Report2DResultViewModel.cs" />
+    <Compile Include="WebApiConfig.cs" />
+    <Content Include="App_Code\MvcIntrinsics.cs" />
+    <Content Include="App_Code\MvcHelpers.cs" />
+    <Content Include="App_Code\MoveControlHtmlHelper.cs" />
+    <Compile Include="Areas\Admin\AdminAreaRegistration.cs" />
+    <Compile Include="Areas\Admin\Models\ChangeEmailModel.cs" />
+    <Compile Include="Controllers\XGameApi\CharacterApiController.cs" />
+    <Compile Include="Controllers\ForumController.cs" />
+    <Compile Include="Controllers\CheckInController.cs" />
+    <Compile Include="Filter\JoinRpgExceptionHandler.cs" />
+    <Compile Include="Filter\MasterAuthorize.cs" />
+    <Compile Include="Helpers\AdminAuthorizeAttribute.cs" />
+    <Compile Include="Areas\Admin\Controllers\UsersController.cs" />
+    <Compile Include="Controllers\CharacterListController.cs" />
+    <Compile Include="Controllers\ClaimListController.cs" />
+    <Compile Include="Controllers\PluginSetupController.cs" />
+    <Compile Include="Controllers\PrintController.cs" />
+    <Compile Include="Controllers\FinancesController.cs" />
+    <Compile Include="Controllers\GameToolsController.cs" />
+    <Compile Include="Controllers\MassMailController.cs" />
+    <Compile Include="Helpers\CharacterAndGroupPrefixer.cs" />
+    <Compile Include="Models\ApisIndexViewModel.cs" />
+    <Compile Include="Models\CharacterGroups\CharacterGroupDetailsViewModel.cs" />
+    <Compile Include="Models\CheckIn\CheckInClaimModel.cs" />
+    <Compile Include="Models\CheckIn\CheckInVewModel.cs" />
+    <Compile Include="Models\ClaimStatusView.cs" />
+    <Compile Include="Models\Exporters\CharacterListExporterBase.cs" />
+    <Compile Include="Models\ForumModels.cs" />
+    <Compile Include="Models\Exporters\CharacterListItemViewModelExporter.cs" />
+    <Compile Include="Models\Exporters\ClaimListItemViewModelExporter.cs" />
+    <Compile Include="Models\Exporters\CustomExporter.cs" />
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\IdentityConfig.cs" />
+    <Compile Include="Helpers\IndentityEmailService.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\Startup.Auth.cs" />
+    <Compile Include="App_Start\UnityConfig.cs" />
+    <Compile Include="App_Start\UnityMvcActivator.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\AclController.cs" />
+    <Compile Include="Controllers\CharacterController.cs" />
+    <Compile Include="Controllers\ClaimController.cs" />
+    <Compile Include="Controllers\Common\ControllerBase.cs" />
+    <Compile Include="Controllers\Common\ControllerGameBase.cs" />
+    <Compile Include="Controllers\GameController.cs" />
+    <Compile Include="Controllers\GameFieldController.cs" />
+    <Compile Include="Controllers\GameGroupsController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\ManageController.cs" />
+    <Compile Include="Controllers\MenuController.cs" />
+    <Compile Include="Controllers\PlotController.cs" />
+    <Compile Include="Controllers\SearchController.cs" />
+    <Compile Include="Controllers\UserController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\JoinrpgMarkdownLinkRenderer.cs" />
+    <Compile Include="Helpers\MagicControlHelper.cs" />
+    <Compile Include="Helpers\ModelStateExtensions.cs" />
+    <Compile Include="Helpers\ObjectLinkHelper.cs" />
+    <Compile Include="Helpers\ApiSecretsStorage.cs" />
+    <Compile Include="Helpers\UriServiceImpl.cs" />
+    <Compile Include="Helpers\UserHelper.cs" />
+    <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\AclViewModel.cs" />
+    <Compile Include="Models\Characters\CharacterListItemViewModel.cs" />
+    <Compile Include="Models\Characters\CharacterTreeBuilder.cs" />
+    <Compile Include="Models\Characters\CharacterTreeViewModel.cs" />
+    <Compile Include="Models\Characters\CharacterViewModels.cs" />
+    <Compile Include="Models\CommentModels.cs" />
+    <Compile Include="Models\ClaimListItemViewModel.cs" />
+    <Compile Include="Models\CustomFieldsViewModels.cs" />
+    <Compile Include="Models\Exporters\MoneySummaryByMasterExporter.cs" />
+    <Compile Include="Models\Money\FinanceModels.cs" />
+    <Compile Include="Models\GameObjectViewModelBase.cs" />
+    <Compile Include="Models\Characters\CharacterDetailsViewModel.cs" />
+    <Compile Include="Models\Characters\CharacterGroupListViewModel.cs" />
+    <Compile Include="Models\Characters\CharacterGroupListItemViewModel.cs" />
+    <Compile Include="Models\CharacterGroups\EditCharacterGroupViewModel.cs" />
+    <Compile Include="Models\Characters\CharacterViewModel.cs" />
+    <Compile Include="Models\ClaimViewModel.cs" />
+    <Compile Include="Models\IOperationsAwareView.cs" />
+    <Compile Include="Models\IProjectIdAware.cs" />
+    <Compile Include="Models\MassMailViewModels.cs" />
+    <Compile Include="Models\CommonTypes\IMovableListItem.cs" />
+    <Compile Include="Models\Money\FinanceReportModels.cs" />
+    <Compile Include="Models\MoveControlParametersViewModel.cs" />
+    <Compile Include="Models\Permission.cs" />
+    <Compile Include="Models\Plugins\PluginListViewModel.cs" />
+    <Compile Include="Models\Print\PrintCharacterViewModel.cs" />
+    <Compile Include="Models\Print\HandoutReportViewModel.cs" />
+    <Compile Include="Models\Print\PrintIndexViewModel.cs" />
+    <Compile Include="Models\ProblemViewModel.cs" />
+    <Compile Include="Models\ProjectViewModels.cs" />
+    <Compile Include="Models\ErrorNoAccessToProjectViewModel.cs" />
+    <Compile Include="Models\GameFieldViewModel.cs" />
+    <Compile Include="Models\GameObjectLinkViewModel.cs" />
+    <Compile Include="Models\GameRolesViewModel.cs" />
+    <Compile Include="Models\HomeViewModel.cs" />
+    <Compile Include="Models\ManageViewModels.cs" />
+    <Compile Include="Models\MasterMenuViewModel.cs" />
+    <Compile Include="Models\Plot\AddPlotElementViewModel.cs" />
+    <Compile Include="Models\Plot\AddPlotFolderViewModel.cs" />
+    <Compile Include="Models\Plot\EditPlotFolderViewModel.cs" />
+    <Compile Include="Models\Plot\PlotElementViewModel.cs" />
+    <Compile Include="Models\Plot\PlotFolderListViewModel.cs" />
+    <Compile Include="Models\Plot\PlotFolderViewModelBase.cs" />
+    <Compile Include="Models\ProjectCreateViewModel.cs" />
+    <Compile Include="Models\SearchResultViewModel.cs" />
+    <Compile Include="Models\CharacterGroups\SubscribeSettingsViewModel.cs" />
+    <Compile Include="Models\TargetedSearchResultViewModel.cs" />
+    <Compile Include="Models\UserProfileViewModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Startup.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-datepicker.css" />
+    <Content Include="Content\bootstrap-datepicker.min.css" />
+    <Content Include="Content\bootstrap-datepicker.standalone.css" />
+    <Content Include="Content\bootstrap-datepicker.standalone.min.css" />
+    <Content Include="Content\bootstrap-datepicker3.css" />
+    <Content Include="Content\bootstrap-datepicker3.min.css" />
+    <Content Include="Content\bootstrap-datepicker3.standalone.css" />
+    <Content Include="Content\bootstrap-datepicker3.standalone.min.css" />
+    <Content Include="Content\bootstrap-select.css" />
+    <Content Include="Content\bootstrap-select.min.css" />
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\fonts\LigatureSymbols\LigatureSymbols-2.11-1aafc4bd.svg" />
+    <Content Include="Content\Images\ajax-loader-879d35b3.gif" />
+    <Content Include="Content\Images\fee.jpg" />
+    <Content Include="Content\Images\shut-up-and-take-my-money.png" />
+    <Content Include="Content\Images\vk_icon.png" />
+    <Content Include="Content\multicontrol.css" />
+    <Content Include="Content\Print.css" />
+    <Content Include="external\joinrpg-api.css" />
+    <Content Include="external\joinrpg-api.js" />
+    <Content Include="external\roles-1.js" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="App_Code\RouteHelper.cshtml" />
+    <Content Include="App_Code\DisplayCount.cshtml" />
+    <Content Include="Areas\Admin\Views\web.config" />
+    <Content Include="Content\fonts\LigatureSymbols\LigatureSymbols-2.11-27098c9a.woff" />
+    <Content Include="Content\fonts\LigatureSymbols\LigatureSymbols-2.11-86884cb5.ttf" />
+    <Content Include="Content\fonts\LigatureSymbols\LigatureSymbols-2.11-96f41a7f.eot" />
+    <Content Include="Content\fonts\LigatureSymbols\LigatureSymbols-2.11-c0a8173a.otf" />
+    <Content Include="Areas\Admin\Views\ProjectList\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\Admin\Views\AdminHome\Index.cshtml" />
+    <Content Include="Content\bootstrap-datepicker3.standalone.min.css.map" />
+    <Content Include="Content\bootstrap-datepicker3.standalone.css.map" />
+    <Content Include="Content\bootstrap-datepicker3.min.css.map" />
+    <Content Include="Content\bootstrap-datepicker3.css.map" />
+    <Content Include="Content\bootstrap-datepicker.standalone.min.css.map" />
+    <Content Include="Content\bootstrap-datepicker.standalone.css.map" />
+    <Content Include="Content\bootstrap-datepicker.min.css.map" />
+    <Content Include="Content\bootstrap-datepicker.css.map" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-theme.min.css.map" />
+    <Content Include="Content\bootstrap-theme.css.map" />
+    <Content Include="Content\bootstrap-select.css.map" />
+    <None Include="packages.config">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Scripts\bootstrap-select.js" />
+    <Content Include="Scripts\bootstrap-select.js.map" />
+    <None Include="Scripts\jquery-2.1.4.intellisense.js" />
+    <Content Include="Scripts\bootstrap-datepicker.js" />
+    <Content Include="Scripts\bootstrap-datepicker.min.js" />
+    <Content Include="Scripts\bootstrap-select.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\claim.js" />
+    <Content Include="Scripts\edit-funcs.js" />
+    <Content Include="Scripts\createfield.js" />
+    <Content Include="Scripts\editfieldvalues.js" />
+    <None Include="Scripts\jquery-3.1.1.intellisense.js" />
+    <Content Include="Scripts\i18n\defaults-ar_AR.js" />
+    <Content Include="Scripts\i18n\defaults-ar_AR.min.js" />
+    <Content Include="Scripts\i18n\defaults-bg_BG.js" />
+    <Content Include="Scripts\i18n\defaults-bg_BG.min.js" />
+    <Content Include="Scripts\i18n\defaults-cro_CRO.js" />
+    <Content Include="Scripts\i18n\defaults-cro_CRO.min.js" />
+    <Content Include="Scripts\i18n\defaults-cs_CZ.js" />
+    <Content Include="Scripts\i18n\defaults-cs_CZ.min.js" />
+    <Content Include="Scripts\i18n\defaults-da_DK.js" />
+    <Content Include="Scripts\i18n\defaults-da_DK.min.js" />
+    <Content Include="Scripts\i18n\defaults-de_DE.js" />
+    <Content Include="Scripts\i18n\defaults-de_DE.min.js" />
+    <Content Include="Scripts\i18n\defaults-en_US.js" />
+    <Content Include="Scripts\i18n\defaults-en_US.min.js" />
+    <Content Include="Scripts\i18n\defaults-es_CL.js" />
+    <Content Include="Scripts\i18n\defaults-es_CL.min.js" />
+    <Content Include="Scripts\i18n\defaults-es_ES.js" />
+    <Content Include="Scripts\i18n\defaults-es_ES.min.js" />
+    <Content Include="Scripts\i18n\defaults-et_EE.js" />
+    <Content Include="Scripts\i18n\defaults-et_EE.min.js" />
+    <Content Include="Scripts\i18n\defaults-eu.js" />
+    <Content Include="Scripts\i18n\defaults-eu.min.js" />
+    <Content Include="Scripts\i18n\defaults-fa_IR.js" />
+    <Content Include="Scripts\i18n\defaults-fa_IR.min.js" />
+    <Content Include="Scripts\i18n\defaults-fi_FI.js" />
+    <Content Include="Scripts\i18n\defaults-fi_FI.min.js" />
+    <Content Include="Scripts\i18n\defaults-fr_FR.js" />
+    <Content Include="Scripts\i18n\defaults-fr_FR.min.js" />
+    <Content Include="Scripts\i18n\defaults-hu_HU.js" />
+    <Content Include="Scripts\i18n\defaults-hu_HU.min.js" />
+    <Content Include="Scripts\i18n\defaults-id_ID.js" />
+    <Content Include="Scripts\i18n\defaults-id_ID.min.js" />
+    <Content Include="Scripts\i18n\defaults-it_IT.js" />
+    <Content Include="Scripts\i18n\defaults-it_IT.min.js" />
+    <Content Include="Scripts\i18n\defaults-ja_JP.js" />
+    <Content Include="Scripts\i18n\defaults-ja_JP.min.js" />
+    <Content Include="Scripts\i18n\defaults-kh_KM.js" />
+    <Content Include="Scripts\i18n\defaults-kh_KM.min.js" />
+    <Content Include="Scripts\i18n\defaults-ko_KR.js" />
+    <Content Include="Scripts\i18n\defaults-ko_KR.min.js" />
+    <Content Include="Scripts\i18n\defaults-lt_LT.js" />
+    <Content Include="Scripts\i18n\defaults-lt_LT.min.js" />
+    <Content Include="Scripts\i18n\defaults-nb_NO.js" />
+    <Content Include="Scripts\i18n\defaults-nb_NO.min.js" />
+    <Content Include="Scripts\i18n\defaults-nl_NL.js" />
+    <Content Include="Scripts\i18n\defaults-nl_NL.min.js" />
+    <Content Include="Scripts\i18n\defaults-pl_PL.js" />
+    <Content Include="Scripts\i18n\defaults-pl_PL.min.js" />
+    <Content Include="Scripts\i18n\defaults-pt_BR.js" />
+    <Content Include="Scripts\i18n\defaults-pt_BR.min.js" />
+    <Content Include="Scripts\i18n\defaults-pt_PT.js" />
+    <Content Include="Scripts\i18n\defaults-pt_PT.min.js" />
+    <Content Include="Scripts\i18n\defaults-ro_RO.js" />
+    <Content Include="Scripts\i18n\defaults-ro_RO.min.js" />
+    <Content Include="Scripts\i18n\defaults-ru_RU.js" />
+    <Content Include="Scripts\i18n\defaults-ru_RU.min.js" />
+    <Content Include="Scripts\i18n\defaults-sk_SK.js" />
+    <Content Include="Scripts\i18n\defaults-sk_SK.min.js" />
+    <Content Include="Scripts\i18n\defaults-sl_SI.js" />
+    <Content Include="Scripts\i18n\defaults-sl_SI.min.js" />
+    <Content Include="Scripts\i18n\defaults-sv_SE.js" />
+    <Content Include="Scripts\i18n\defaults-sv_SE.min.js" />
+    <Content Include="Scripts\i18n\defaults-tr_TR.js" />
+    <Content Include="Scripts\i18n\defaults-tr_TR.min.js" />
+    <Content Include="Scripts\i18n\defaults-ua_UA.js" />
+    <Content Include="Scripts\i18n\defaults-ua_UA.min.js" />
+    <Content Include="Scripts\i18n\defaults-vi_VN.js" />
+    <Content Include="Scripts\i18n\defaults-vi_VN.min.js" />
+    <Content Include="Scripts\i18n\defaults-zh_CN.js" />
+    <Content Include="Scripts\i18n\defaults-zh_CN.min.js" />
+    <Content Include="Scripts\i18n\defaults-zh_TW.js" />
+    <Content Include="Scripts\i18n\defaults-zh_TW.min.js" />
+    <Content Include="Scripts\jquery-3.1.1.js" />
+    <Content Include="Scripts\jquery-3.1.1.min.js" />
+    <Content Include="Scripts\jquery-3.1.1.slim.js" />
+    <Content Include="Scripts\jquery-3.1.1.slim.min.js" />
+    <Content Include="Scripts\jquery.details.min.js" />
+    <Content Include="Scripts\jquery.popconfirm.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\keyhandler.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ar.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.az.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.bg.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.bs.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ca.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.cs.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.cy.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.da.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.de.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.el.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.en-AU.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.en-GB.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.eo.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.es.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.et.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.eu.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.fa.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.fi.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.fo.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.fr-CH.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.fr.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.gl.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.he.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.hr.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.hu.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.hy.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.id.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.is.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.it-CH.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.it.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ja.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ka.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.kh.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.kk.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ko.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.kr.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.lt.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.lv.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.me.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.mk.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.mn.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ms.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.nb.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.nl-BE.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.nl.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.no.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.pl.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.pt-BR.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.pt.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ro.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.rs-latin.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.rs.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ru.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sk.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sl.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sq.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sr-latin.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sr.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sv.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sw.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.th.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.tr.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.uk.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.vi.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.zh-CN.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.zh-TW.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\multicontrol.js" />
+    <Content Include="Scripts\respond.js" />
+    <Content Include="Scripts\respond.matchmedia.addListener.js" />
+    <Content Include="Scripts\respond.matchmedia.addListener.min.js" />
+    <Content Include="Scripts\respond.min.js" />
+    <Content Include="Scripts\rooms.js" />
+    <Content Include="Scripts\roomsMessages.js" />
+    <Content Include="Scripts\_references.js" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Account\_ExternalLoginsListPartial.cshtml" />
+    <Content Include="Views\Account\ConfirmEmail.cshtml" />
+    <Content Include="Views\Account\ExternalLoginConfirmation.cshtml" />
+    <Content Include="Views\Account\ExternalLoginFailure.cshtml" />
+    <Content Include="Views\Account\ForgotPassword.cshtml" />
+    <Content Include="Views\Account\ForgotPasswordConfirmation.cshtml" />
+    <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Account\Register.cshtml" />
+    <Content Include="Views\Account\ResetPassword.cshtml" />
+    <Content Include="Views\Account\ResetPasswordConfirmation.cshtml" />
+    <Content Include="Views\Manage\ChangePassword.cshtml" />
+    <Content Include="Views\Manage\Index.cshtml" />
+    <Content Include="Views\Manage\ManageLogins.cshtml" />
+    <Content Include="Views\Manage\SetPassword.cshtml" />
+    <Content Include="Views\Shared\Lockout.cshtml" />
+    <Content Include="Views\Shared\_LoginPartial.cshtml" />
+    <Content Include="Views\Game\Create.cshtml" />
+    <Content Include="Views\Game\Details.cshtml" />
+    <Content Include="Views\GameField\Index.cshtml" />
+    <Content Include="Views\GameField\Create.cshtml" />
+    <Content Include="Views\GameField\Edit.cshtml" />
+    <Content Include="Views\GameField\Delete.cshtml" />
+    <Content Include="Views\GameGroups\Index.cshtml" />
+    <Content Include="Views\GameGroups\AddGroup.cshtml" />
+    <Content Include="Views\Character\Create.cshtml" />
+    <Content Include="Views\Claim\Add.cshtml" />
+    <Content Include="Views\ClaimList\Index.cshtml" />
+    <Content Include="Views\Claim\Edit.cshtml" />
+    <Content Include="Views\Character\Details.cshtml" />
+    <Content Include="Views\Comments\AddCommentPartial.cshtml" />
+    <Content Include="Views\GameGroups\Edit.cshtml" />
+    <Content Include="Views\GameGroups\Delete.cshtml" />
+    <Content Include="Views\Game\Edit.cshtml" />
+    <Content Include="Views\User\Details.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\FieldValueViewModel.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\FieldValueViewModel.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Enum.cshtml" />
+    <Content Include="Views\Shared\SuperSearchPartial.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\TargetedSearchResultViewModel.cshtml" />
+    <Content Include="Views\Search\Index.cshtml" />
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\Shared\_MasterMenuPartial.cshtml" />
+    <Content Include="Views\Plot\Index.cshtml" />
+    <Content Include="Views\Plot\Create.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\GameObjectLinkViewModel.cshtml" />
+    <Content Include="Views\Plot\Edit.cshtml" />
+    <Content Include="Views\Plot\_PlotElements.cshtml" />
+    <Content Include="Views\Plot\CreateElement.cshtml" />
+    <Content Include="Views\Menu\MyProjectDropdown.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\MarkdownString.cshtml" />
+    <Content Include="Views\Account\RegisterSuccess.cshtml" />
+    <Content Include="Views\Account\EmailUnconfirmed.cshtml" />
+    <Content Include="Views\Plot\Delete.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\PlotFolderListItemViewModel.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\Enum.cshtml" />
+    <Content Include="Views\Plot\EditElementPartial.cshtml" />
+    <Content Include="Views\Plot\ShowElementPartial.cshtml" />
+    <Content Include="Views\Manage\SetupProfile.cshtml" />
+    <Content Include="Views\Acl\Index.cshtml" />
+    <Content Include="Views\Acl\Delete.cshtml" />
+    <Content Include="Views\Acl\Edit.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\SubscribeSettingsViewModel.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\EventTime.cshtml" />
+    <Content Include="Views\GameGroups\_GroupHelpTextPartial.cshtml" />
+    <Content Include="Views\Character\Delete.cshtml" />
+    <Content Include="Views\ClaimList\ByGroup.cshtml" />
+    <Content Include="Views\GameField\ValuesList.cshtml" />
+    <Content Include="Views\GameField\CreateValue.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\User.cshtml" />
+    <Content Include="Views\GameField\EditValue.cshtml" />
+    <Content Include="Views\Shared\AvailClaimTargetsPartial.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\ProjectDropDown.cshtml" />
+    <Content Include="Views\Character\Edit.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\IPlayerCharacter.cshtml" />
+    <Content Include="Views\GameGroups\_GroupEditControls.cshtml" />
+    <Content Include="Views\GameGroups\_CharacterEditControls.cshtml" />
+    <Content Include="Views\GameGroups\_CharacterPartial.cshtml" />
+    <Content Include="Views\Shared\_EditFieldsPartial.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\CharacterParentGroupsViewModel.cshtml" />
+    <Content Include="Views\Shared\_PlotForCharacterPartial.cshtml" />
+    <Content Include="Views\Shared\CharacterNavigation.cshtml" />
+    <Content Include="Views\Claim\_ClaimFinancePartial.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\ClaimFeeViewModel.cshtml" />
+    <Content Include="Views\Shared\ProjectCard.cshtml" />
+    <Content Include="Views\Home\BrowseGames.cshtml" />
+    <Content Include="Views\Finances\Setup.cshtml" />
+    <Content Include="Views\Finances\Operations.cshtml" />
+    <Content Include="Views\Shared\_ListOperationsDropdown.cshtml" />
+    <Content Include="Views\Comments\_CommentPartial.cshtml" />
+    <Content Include="Views\GameTools\Apis.cshtml" />
+    <Content Include="Views\GameGroups\Hot.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\UserProfileDetailsViewModel.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\Skype.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\Livejournal.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\Vkontakte.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\Email.cshtml" />
+    <Content Include="Views\MassMail\ForClaims.cshtml" />
+    <Content Include="Views\MassMail\Success.cshtml" />
+    <Content Include="Views\GameGroups\Report.cshtml" />
+    <Content Include="Views\Finances\MoneySummary.cshtml" />
+    <Content Include="Views\GameGroups\EditSubscribe.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\ProblemViewModel.cshtml" />
+    <Content Include="Views\Shared\_PlayerMenuPartial.cshtml" />
+    <Content Include="Views\Home\HowToHelp.cshtml" />
+    <Content Include="Views\Home\FromAllrpgInfo.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\MandatoryStatusViewType.cshtml" />
+    <Content Include="Views\Shared\_MoveControlPartial.cshtml" />
+    <Content Include="Views\CharacterList\Index.cshtml" />
+    <Content Include="Views\Print\Character.cshtml" />
+    <Content Include="Views\Print\PrintCharacter.cshtml" />
+    <Content Include="Views\Print\CharacterList.cshtml" />
+    <Content Include="Views\Print\CharacterListHeader.cshtml" />
+    <Content Include="Views\Print\Index.cshtml" />
+    <Content Include="Views\Print\HandoutReport.cshtml" />
+    <Content Include="Views\Print\PrintCards.cshtml" />
+    <Content Include="Views\Plot\FlatList.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\PlotStatus.cshtml" />
+    <Content Include="Views\PluginSetup\ShowMarkdown.cshtml" />
+    <Content Include="Views\Plot\EditElement.cshtml" />
+    <Content Include="Views\Game\Close.cshtml" />
+    <Content Include="Views\Finances\CreatePaymentTypePartial.cshtml" />
+    <Content Include="Views\Finances\EditPaymentType.cshtml" />
+    <Content Include="Views\Finances\CreateFeeSettingPartial.cshtml" />
+    <Content Include="Views\Home\Funding2016.cshtml" />
+    <Content Include="Views\User\AddToProject.cshtml" />
+    <Content Include="Views\User\ChangeEmailForm.cshtml" />
+    <Content Include="Views\Shared\ErrorNoAccessToProject.cshtml" />
+    <Content Include="Views\Forum\CreateThread.cshtml" />
+    <Content Include="Views\Forum\ViewThread.cshtml" />
+    <Content Include="Views\Comments\CommentsListPartial.cshtml" />
+    <Content Include="Views\Forum\ListThreads.cshtml" />
+    <Content Include="Views\Forum\DisplayTemplates\ForumThreadListItemViewModel.cshtml" />
+    <Content Include="Views\GameGroups\Details.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\CharacterGroupDetailsViewModel.cshtml" />
+    <Content Include="Views\ClaimList\_ClaimList.cshtml" />
+    <Content Include="Views\CharacterList\ByGroup.cshtml" />
+    <Content Include="Views\CharacterList\_CharacterList.cshtml" />
+    <Content Include="Views\Forum\ListThreadsByGroup.cshtml" />
+    <Content Include="Views\Print\_CharacterHandout.cshtml" />
+    <Content Include="Views\Plot\ForGroup.cshtml" />
+    <Content Include="Views\Plot\FolderList.cshtml" />
+    <Content Include="Views\Plot\CreateHandout.cshtml" />
+    <Content Include="Views\Plot\ShowElementVersion.cshtml" />
+    <Content Include="Views\Claim\ClaimOperationPartial.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\PhoneNumber.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\Telegram.cshtml" />
+    <Content Include="Views\PluginSetup\Index.cshtml" />
+    <Content Include="Views\GameField\FieldList.cshtml" />
+    <Content Include="Views\GameField\DeletedList.cshtml" />
+    <Content Include="Views\Shared\CreateUpdated.cshtml" />
+    <Content Include="Views\CheckIn\CheckInNotStarted.cshtml" />
+    <Content Include="Views\CheckIn\Index.cshtml" />
+    <Content Include="Views\CheckIn\CheckIn.cshtml" />
+    <Content Include="Views\CheckIn\SecondRole.cshtml" />
+    <Content Include="Views\Claim\_CheckInStatusBoard.cshtml" />
+    <Content Include="Views\CheckIn\Setup.cshtml" />
+    <Content Include="Views\CheckIn\Stat.cshtml" />
+    <Content Include="Views\Reports\Report2D.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\_SelectOptionPartial.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\_SelectOptionDefPartial.cshtml" />
+    <Content Include="Views\Claim\_ClaimFieldsSubtotal.cshtml" />
+    <Content Include="Views\Character\_CharacterFieldsSubtotal.cshtml" />
+    <Content Include="Views\Acl\ForceSet.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\UserAvatar.cshtml" />
+    <Content Include="Views\Claim\RequestPreferentialFeeModal.cshtml" />
+    <Content Include="Views\AccommodationType\Index.cshtml" />
+    <Content Include="Views\AccommodationType\EditRoomType.cshtml" />
+    <Content Include="Views\AccommodationType\_RoomsList.cshtml" />
+    <Content Include="Views\AccommodationType\_RoomEditDlg.cshtml" />
+    <Content Include="Views\AccommodationType\_RoomTypeEdit.cshtml" />
+    <Content Include="Views\Claim\_ClaimAccommodation.cshtml" />
+    <Content Include="Views\AccommodationType\_RoomDetails.cshtml" />
+    <Content Include="Views\AccommodationType\_AddedRoomsList.cshtml" />
+    <Content Include="Views\AccommodationType\_RoomTypeDetails.cshtml" />
+    <Content Include="Views\AccommodationType\AddRoomType.cshtml" />
+    <Content Include="Views\AccommodationType\_RoomTypeOverview.cshtml" />
+    <Content Include="Views\AccommodationType\EditRoomTypeRooms.cshtml" />
+    <Content Include="Views\AccommodationType\_BackButton.cshtml" />
+    <Content Include="Views\Claim\_ClaimIncomingInvites.cshtml" />
+    <Content Include="Views\Claim\_ClaimOutgoingInvites.cshtml" />
+    <Content Include="Views\Claim\_ClaimAccommodationTypeChange.cshtml" />
+    <Content Include="Views\AccommodationType\_OccupationDlg.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\RequestParticipantViewModel.cshtml" />
+    <Content Include="Views\Claim\_RoomRequest.cshtml" />
+    <Content Include="Views\Claim\_RoomInhabitant.cshtml" />
+    <Content Include="Views\Shared\_RoomInhabitant.cshtml" />
+    <Content Include="Views\Shared\_RoomRequest.cshtml" />
+    <Content Include="Views\Plot\_PublishPlotElementDlg.cshtml" />
+    <Content Include="Views\Plot\_DeletePlotElementDlg.cshtml" />
+    <Content Include="Views\Plot\_UnpublishPlotElementDlg.cshtml" />
+    <Content Include="Views\Shared\ErrorNotActiveProject.cshtml" />
+    <Content Include="Views\Plot\_RestorePlotElementDlg.cshtml" />
+    <Content Include="Views\Claim\MasterDenialOperationPartial.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\ClaimFullStatusView.cshtml" />
+    <Content Include="Views\Finances\_Transfers.cshtml" />
+    <Content Include="Views\Finances\ByMaster.cshtml" />
+    <Content Include="Views\Finances\_Operations.cshtml" />
+    <Content Include="Views\Finances\_MasterBalance.cshtml" />
+    <Content Include="Views\Finances\_PaymentTypes.cshtml" />
+    <Content Include="Views\Transfer\Create.cshtml" />
+    <Content Include="Views\Finances\_ApproveTransferDialog.cshtml" />
+    <Content Include="Views\Finances\_DeclineTransferDialog.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Views\Account\DisplayTemplates\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\JoinRpg.CommonUI.Models\JoinRpg.CommonUI.Models.csproj">
+      <Project>{81185840-6da0-440b-813a-e32d6ccad34e}</Project>
+      <Name>JoinRpg.CommonUI.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JoinRpg.Dal.Impl\JoinRpg.Dal.Impl.csproj">
+      <Project>{2FDC4A55-3A3D-445B-9916-2F3ED898168B}</Project>
+      <Name>JoinRpg.Dal.Impl</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JoinRpg.Data.Interfaces\JoinRpg.Data.Interfaces.csproj">
+      <Project>{633AFDDE-92F4-4630-B971-EA5A4E14D0CA}</Project>
+      <Name>JoinRpg.Data.Interfaces</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JoinRpg.Data.Write.Interfaces\JoinRpg.Data.Write.Interfaces.csproj">
+      <Project>{1DA9ABCA-67FE-4E37-B97D-7A5CCC5CDB46}</Project>
+      <Name>JoinRpg.Data.Write.Interfaces</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JoinRpg.DataModel\JoinRpg.DataModel.csproj">
+      <Project>{bd1358f0-8c7b-4205-84bc-b1c954364df0}</Project>
+      <Name>JoinRpg.DataModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JoinRpg.DI\JoinRpg.DI.csproj">
+      <Project>{5af87445-9fa0-4176-b937-5d3fc2a31a7e}</Project>
+      <Name>JoinRpg.DI</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JoinRpg.Domain\JoinRpg.Domain.csproj">
+      <Project>{fee778a6-b9e7-4305-b985-3c4fa5f1b1d8}</Project>
+      <Name>JoinRpg.Domain</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JoinRpg.Experimental.Plugin.DeusEx\JoinRpg.Experimental.Plugin.DeusEx.csproj">
+      <Project>{75c5529a-a892-4692-9b5f-8d01290bf1b3}</Project>
+      <Name>JoinRpg.Experimental.Plugin.DeusEx</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JoinRpg.Experimental.Plugin.HelloWorld\JoinRpg.Experimental.Plugin.HelloWorld.csproj">
+      <Project>{9F1CFABD-18B1-47CF-8F6B-767F1DE5FEE3}</Project>
+      <Name>JoinRpg.Experimental.Plugin.HelloWorld</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JoinRpg.Experimental.Plugin.Interfaces\JoinRpg.Experimental.Plugin.Interfaces.csproj">
+      <Project>{6C11AE85-E1F7-47B8-8B1A-A9B4D8EDF8F4}</Project>
+      <Name>JoinRpg.Experimental.Plugin.Interfaces</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JoinRpg.Experimental.Plugin.PlayerIdCard\JoinRpg.Experimental.Plugin.PlayerIdCard.csproj">
+      <Project>{18686e89-984c-45c8-8d2b-da9cdfd64e89}</Project>
+      <Name>JoinRpg.Experimental.Plugin.PlayerIdCard</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JoinRpg.Experimental.Plugin.SteampunkDetective\JoinRpg.Experimental.Plugin.SteampunkDetective.csproj">
+      <Project>{FBF44C48-6861-4662-B808-2C154A5C3CAE}</Project>
+      <Name>JoinRpg.Experimental.Plugin.SteampunkDetective</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JoinRpg.Helpers.Web\JoinRpg.Helpers.Web.csproj">
+      <Project>{DFE0D0A8-980E-49A1-9D9F-C7866FAF4C05}</Project>
+      <Name>JoinRpg.Helpers.Web</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JoinRpg.Helpers\JoinRpg.Helpers.csproj">
+      <Project>{011fe918-5653-4a6d-bf65-bb0e01dd74ac}</Project>
+      <Name>JoinRpg.Helpers</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Joinrpg.Markdown\Joinrpg.Markdown.csproj">
+      <Project>{9e52df40-a040-47c2-91dc-2413270ff9b1}</Project>
+      <Name>Joinrpg.Markdown</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JoinRpg.PluginHost.Interfaces\JoinRpg.PluginHost.Interfaces.csproj">
+      <Project>{916C67F2-50B1-45DA-B970-222CEE4FC8D8}</Project>
+      <Name>JoinRpg.PluginHost.Interfaces</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JoinRpg.Services.Interfaces\JoinRpg.Services.Interfaces.csproj">
+      <Project>{7032C5D8-131D-4E84-ADF4-263399F9626A}</Project>
+      <Name>JoinRpg.Services.Interfaces</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JoinRpg.Web.XGameApi.Contract\JoinRpg.Web.XGameApi.Contract.csproj">
+      <Project>{5EDF70DA-E612-4514-80FF-8F72AAB87DA8}</Project>
+      <Name>JoinRpg.Web.XGameApi.Contract</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <DocumentationFile>bin\JoinRpg.Web.xml</DocumentationFile>
+    <NoWarn>CS1591</NoWarn>
+  </PropertyGroup>
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <SaveServerSettingsInUserFile>True</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>
