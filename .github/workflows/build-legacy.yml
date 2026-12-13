@@ -95,7 +95,16 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.select.outputs.matrix) }}
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       - uses: microsoft/setup-msbuild@v3
       - uses: nuget/setup-nuget@v4
       - name: Install the missing .NET Framework targeting pack
@@ -226,7 +235,16 @@ jobs:
     if: contains(fromJSON(needs.select.outputs.groups), 'eshop-mvc')
     runs-on: windows-latest
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
@@ -259,7 +277,16 @@ jobs:
     if: contains(fromJSON(needs.select.outputs.groups), 'eshop-webforms')
     runs-on: windows-latest
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
@@ -292,7 +319,16 @@ jobs:
     if: contains(fromJSON(needs.select.outputs.groups), 'eshop-mvc')
     runs-on: windows-latest
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       # Pinned like the recorder checkout above. quelvo ADR 0029; `quelvo report` is quelvo ADR 0040. Moved to the
       # caching and redirect classification of quelvo ADR 0131 and ADR 0132, then to --save-expected (quelvo ADR 0197).
       - name: Check out quelvo for the replay command
@@ -395,7 +431,16 @@ jobs:
     if: contains(fromJSON(needs.select.outputs.groups), 'eshop-mvc')
     runs-on: windows-latest
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       # quelvo main with `quelvo replay-suite` (quelvo ADR 0198). The replay job keeps its pin.
       - name: Check out quelvo for the replay command
         uses: actions/checkout@v4
@@ -473,7 +518,16 @@ jobs:
     if: contains(fromJSON(needs.select.outputs.groups), 'eshop-webforms')
     runs-on: windows-latest
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       # quelvo main with Web Forms postback replay (quelvo ADR 0193) and its page rules (ADR 0194). The other jobs keep
       # their pin.
       - name: Check out quelvo for the replay command
@@ -566,7 +620,16 @@ jobs:
     if: contains(fromJSON(needs.select.outputs.groups), 'static-context')
     runs-on: windows-latest
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       # Pinned like the other quelvo checkouts. Sign-in replay is quelvo ADR 0038.
       - name: Check out quelvo for the replay command
         uses: actions/checkout@v4
@@ -620,7 +683,16 @@ jobs:
     if: contains(fromJSON(needs.select.outputs.groups), 'static-context')
     runs-on: windows-latest
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       # Pinned like the other quelvo checkouts. The migration is quelvo's output at this commit: first where
       # static-context builds migrated (quelvo ADR 0126), now with MVC 5 Json() dates (quelvo ADR 0129),
       # X-Frame-Options with every antiforgery token (quelvo ADR 0130), System.Web's Cache-Control: private
@@ -691,7 +763,16 @@ jobs:
     if: contains(fromJSON(needs.select.outputs.groups), 'fat-controller')
     runs-on: windows-latest
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       # Pinned like the other quelvo checkouts. Side-effect stubs are quelvo ADR 0053; `quelvo stubs` is ADR 0054.
       - name: Check out quelvo for the stubs, recorder and replay command
         uses: actions/checkout@v4
@@ -746,7 +827,16 @@ jobs:
     if: contains(fromJSON(needs.select.outputs.groups), 'fat-controller')
     runs-on: windows-latest
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       # Pinned like the other quelvo checkouts. The platform module as middleware the app registers from Web.config,
       # and that sets up the package's own holders, is quelvo ADR 0190; mail, required parameters and private caching are
       # quelvo ADR 0191. This job is quelvo ADR 0190.
