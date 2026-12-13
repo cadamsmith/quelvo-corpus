@@ -103,7 +103,7 @@ Check(large.Response.BodyTruncated && large.Response.BodyBytes == 2 * 1024 * 102
 
 // Scrubbing (quelvo ADR 0023). probe.ps1 planted these; none may reach a recording file, in any form.
 var planted = new[] { "PROBE-PASSWORD-1", "PROBE-PASSWORD-2", "PROBE-CSRF-1", "PROBE-TOKEN-1", "PROBE-ACCESS-1",
-    "PROBE-NOTE-1", "PROBE-NOTE-2", "PROBE-QUERY-1", "probe-person@example.invalid", "probe-person%40example.invalid" };
+    "PROBE-NOTE-1", "PROBE-NOTE-2", "PROBE-QUERY-1", "PROBE-HEADER-1", "probe-person@example.invalid", "probe-person%40example.invalid" };
 var files = Directory.GetFiles(directory, "*.json").Select(File.ReadAllText).ToList();
 foreach (var secret in planted)
 {
@@ -135,9 +135,9 @@ var session = Require("GET", "/QuelvoProbe.ashx?mode=session");
 Check(session.SessionKey is { Length: 64 } && session.SessionKey.All(Uri.IsHexDigit), $"session: a keyed hash is recorded ({session.SessionKey})");
 Check(marker.SessionKey == session.SessionKey, "session: a later request in the same session gets the same key");
 Check(marker.Request.Headers.GetValueOrDefault("Cookie") == "[REDACTED]", "session: the Cookie header is redacted");
-var lane = Require("GET", "/api/v1/surcharges/forport");
-Check(lane.Request.Redacted.Any(n => n.StartsWith("header:X-Harborline-", StringComparison.OrdinalIgnoreCase)),
-    $"headers: the read-only API's custom input headers are redacted and listed ({string.Join(", ", lane.Request.Redacted)})");
+Check(marker.Request.Headers.GetValueOrDefault("X-Probe-Depot") == "[REDACTED]"
+    && marker.Request.Redacted.Contains("header:X-Probe-Depot", StringComparer.OrdinalIgnoreCase),
+    $"headers: a custom input header is redacted and listed ({string.Join(", ", marker.Request.Redacted)})");
 
 // Known gaps: report what is recorded.
 Console.WriteLine();

@@ -53,7 +53,10 @@ $secretJson = '{"probe":"secrets","password":"PROBE-PASSWORD-2","apiToken":"PROB
 Assert-True ((Send POST "ignore&case=secrets" $secretJson) -eq "ignored") "probe ignores a JSON body with secrets"
 Assert-True ((Send GET token).Contains("PROBE-ACCESS-1")) "probe returns a token"
 Assert-True ((Send GET session) -eq "session") "probe starts a session"
-Send GET "marker&secret=PROBE-QUERY-1" | Out-Null
+# The last request carries a custom input header, which the recorder must redact and list (it keeps only listed headers).
+$marker = [System.Net.Http.HttpRequestMessage]::new([System.Net.Http.HttpMethod]::Get, "$BaseUrl/QuelvoProbe.ashx?mode=marker&secret=PROBE-QUERY-1")
+$marker.Headers.Add("X-Probe-Depot", "PROBE-HEADER-1")
+$client.SendAsync($marker).GetAwaiter().GetResult() | Out-Null
 
 # Wait for the last request's file, then for writes in flight to finish.
 $deadline = (Get-Date).AddSeconds(30)
