@@ -65,6 +65,12 @@ msbuild $project /p:Configuration=Release /p:SolutionDir="$legacySource\" /v:min
 $site = "$Work\site"
 msbuild $project /p:Configuration=Release /p:SolutionDir="$legacySource\" /t:PipelinePreDeployCopyAllFilesToOneFolder /p:_PackageTempDir="$site" /p:AutoParameterizationWebConfigConnectionStrings=false /v:minimal /nologo
 Check "Publishing the legacy app"
+# System.Data.SQLite's native SQLite.Interop.dll sits in bin\x86 and bin\x64, which the build fills but this publish
+# target does not copy; without it the first request fails (DllNotFoundException).
+foreach ($platform in "x86", "x64") {
+    Copy-Item "$legacySource\Bonobo.Git.Server\bin\$platform" "$site\bin\$platform" -Recurse -Force
+}
+if (-not (Test-Path "$site\bin\x64\SQLite.Interop.dll")) { throw "SQLite.Interop.dll is not in the published site." }
 # replay gets a copy of its own, as published; run-smoke.ps1 changes the one it runs.
 Copy-Item $site "$Work\legacy-site" -Recurse
 Done
