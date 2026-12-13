@@ -44,14 +44,21 @@ Copy-Item "$Work\refs\Microsoft.NETFramework.ReferenceAssemblies.net46\build\.NE
 Done
 
 Step "Build and publish the legacy app"
-# A copy: the web project lists the bundled Git for Windows (App_Data\Git) as content, and it was not imported
-# (UPSTREAM.md), so publishing would look for 143 missing files. The copy drops those items. Only the web project is
-# built: the test project's build downloads Git.
+# A copy: the web project lists files as content that were not imported (UPSTREAM.md): the bundled Git for Windows
+# (App_Data\Git) and ..\changelog.md. Publishing would look for them, so the copy drops every content item whose file
+# is missing. Only the web project is built: the test project's build downloads Git.
 $legacySource = "$Work\legacy-src"
 Copy-Item "Bonobo-Git-Server" $legacySource -Recurse
 $project = "$legacySource\Bonobo.Git.Server\Bonobo.Git.Server.csproj"
 $text = Get-Content $project -Raw
-$text = [regex]::Replace($text, '\s*<Content Include="App_Data\\Git\\[^"]*"\s*/>', "")
+$missing = 0
+$text = [regex]::Replace($text, '\s*<Content Include="([^"]*)"\s*(/>|>.*?</Content>)', {
+    param($item)
+    if (Test-Path (Join-Path "$legacySource\Bonobo.Git.Server" $item.Groups[1].Value)) { return $item.Value }
+    $script:missing++
+    ""
+}, [System.Text.RegularExpressions.RegexOptions]::Singleline)
+Write-Host "Dropped $missing content items whose files were not imported."
 Set-Content $project $text -NoNewline -Encoding UTF8
 nuget restore "$legacySource\Bonobo.Git.Server\packages.config" -PackagesDirectory "$legacySource\packages"; Check "nuget restore"
 msbuild $project /p:Configuration=Release /p:SolutionDir="$legacySource\" /v:minimal /nologo; Check "msbuild"
