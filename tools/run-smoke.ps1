@@ -1,5 +1,5 @@
 # Creates an app's database on LocalDB, serves its published site with IIS Express and runs its smoke.ps1.
-#   ./run-smoke.ps1 -App read-only-api -Site C:\temp\site -Database HarborlineRates
+#   ./run-smoke.ps1 -App fat-controller-app -Site C:\temp\site -Database MarloweFleet
 # An app without a db folder creates its own database on first use (EF6 initializer): only an old copy is dropped.
 param(
     [Parameter(Mandatory)][string]$App,
