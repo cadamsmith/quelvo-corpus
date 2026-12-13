@@ -1,7 +1,7 @@
 # Requests against a running copy of the eShop legacy MVC app (eShopLegacyMVCSolution), with UseMockData=false.
 # The app creates and seeds its own database on the first request (EF6 CreateDatabaseIfNotExists).
 param([Parameter(Mandatory)][string]$BaseUrl)
-. "$PSScriptRoot\..\..\..\synthetic\smoke-common.ps1"
+. "$PSScriptRoot\..\..\..\tools\smoke-common.ps1"
 
 function Get-Status([string]$url, [string]$method = "Get") {
     (Invoke-WebRequest -Uri $url -Method $method -UseBasicParsing -SkipHttpErrorCheck -MaximumRedirection 0).StatusCode

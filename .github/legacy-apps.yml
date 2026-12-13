@@ -40,71 +40,39 @@
   record-check: eShopModernizing/smoke/webforms/check-recording.cs
   # The published site, before run-smoke.ps1 changes its Web.config, for the replay-webforms job.
   keep-site: site-eshop-webforms
-- name: Synthetic platform module package
+- name: Tidewater.Platform (MarloweFleet's shared package)
   group: platform
-  solution: synthetic/platform-module/Tidewater.Platform.sln
+  solution: MarloweFleet/Platform/Tidewater.Platform.sln
   no-restore: true
-- name: Synthetic read-only API
-  group: read-only-api
-  solution: synthetic/read-only-api/Harborline.Rates.sln
-  web: synthetic/read-only-api/src/Harborline.Rates.Api/Harborline.Rates.Api.csproj
-  smoke-app: read-only-api
-  smoke-database: HarborlineRates
-  # Runs Quelvo's recorder inside the app, plus a probe handler, and checks what it wrote (quelvo #40).
-  # The allow-list is the probe's fields. "password" is listed on purpose: it must not be kept (quelvo ADR 0023).
-  record: probe
-  record-fields: mode,case,probe,n,pad,Quantity,contact,password
-  record-check: synthetic/recorder/check-recordings.cs
-  record-check-args: synthetic/recorder/QuelvoProbe.txt
-- name: Synthetic fat-controller app
+- name: Marlowe Fleet
   group: fat-controller
-  solution: synthetic/fat-controller-app/Marlowe.Fleet.sln
-  web: synthetic/fat-controller-app/src/Marlowe.Fleet.Web/Marlowe.Fleet.Web.csproj
+  solution: MarloweFleet/Fleet/Marlowe.Fleet.sln
+  web: MarloweFleet/Fleet/src/Marlowe.Fleet.Web/Marlowe.Fleet.Web.csproj
   needs-platform: true
   smoke-app: fat-controller-app
+  smoke-folder: MarloweFleet/Fleet
   smoke-database: MarloweFleet
   smoke-settings: Platform:Enabled=false
+  # Runs Quelvo's recorder inside the app, plus a probe handler, and checks what it wrote (quelvo #40). The allow-list
+  # is the probe's fields and the work order list's status filter. "password" is listed on purpose: it must not be
+  # kept (quelvo ADR 0023). Moved here from the read-only API when that app was dropped (quelvo ADR 0222).
+  record: probe
+  record-fields: mode,case,probe,n,pad,Quantity,contact,password,status
+  record-check: tools/recorder/check-recordings.cs
+  record-check-args: tools/recorder/QuelvoProbe.txt
   # The published site, before run-smoke.ps1 changes its Web.config, for the replay-stubs job.
   keep-site: site-fat-controller-app
-- name: Synthetic static-context app
+- name: Pinecrest Bookings
   group: static-context
-  solution: synthetic/static-context-app/Pinecrest.Bookings.sln
-  web: synthetic/static-context-app/src/Pinecrest.Bookings.Web/Pinecrest.Bookings.Web.csproj
-  tests: synthetic/static-context-app/src/Pinecrest.Bookings.Tests/bin/Release/Pinecrest.Bookings.Tests.dll
+  solution: PinecrestBookings/Pinecrest.Bookings.sln
+  web: PinecrestBookings/src/Pinecrest.Bookings.Web/Pinecrest.Bookings.Web.csproj
+  tests: PinecrestBookings/src/Pinecrest.Bookings.Tests/bin/Release/Pinecrest.Bookings.Tests.dll
   smoke-app: static-context-app
+  smoke-folder: PinecrestBookings
   smoke-database: PinecrestBookings
   # Records the smoke session, which signs in with the seed account, for the replay-sign-in job (quelvo
   # ADR 0038). UserName is left off the allow-list on purpose: replay must fill in a redacted one.
   record: session
   record-fields: date,ReturnUrl,RememberMe
-  record-check: synthetic/static-context-app/check-recording.cs
+  record-check: PinecrestBookings/check-recording.cs
   keep-site: site-static-context-app
-- name: Synthetic Web Forms app
-  group: webforms-app
-  solution: synthetic/webforms-app/Larkspur.Helpdesk.sln
-  web: synthetic/webforms-app/src/Larkspur.Helpdesk.Web/Larkspur.Helpdesk.Web.csproj
-  no-restore: true
-  smoke-app: webforms-app
-  smoke-database: LarkspurHelpdesk
-# The template family (quelvo ADR 0039, ADR 0041): compiled, published and every view compiled. No smoke
-# test yet: the db/ scripts have no seed data.
-- name: Template family, visitors (2015, MVC 5.2.3)
-  group: template-visitors
-  solution: synthetic/template-family/visitors/Fenwick.Visitors.sln
-  web: synthetic/template-family/visitors/src/Fenwick.Visitors.Web/Fenwick.Visitors.Web.csproj
-  targeting-pack: net461
-  targeting-pack-version: v4.6.1
-- name: Template family, training (2017, MVC 5.2.4)
-  group: template-training
-  solution: synthetic/template-family/training/Fenwick.Training.sln
-  web: synthetic/template-family/training/src/Fenwick.Training.Web/Fenwick.Training.Web.csproj
-- name: Template family, permits (2019, MVC 5.2.7)
-  group: template-permits
-  solution: synthetic/template-family/permits/Fenwick.Permits.sln
-  web: synthetic/template-family/permits/src/Fenwick.Permits.Web/Fenwick.Permits.Web.csproj
-  needs-platform: true
-- name: Template family, assets (2021, MVC 5.2.9)
-  group: template-assets
-  solution: synthetic/template-family/assets/Fenwick.Assets.sln
-  web: synthetic/template-family/assets/src/Fenwick.Assets.Web/Fenwick.Assets.Web.csproj
-  needs-platform: true

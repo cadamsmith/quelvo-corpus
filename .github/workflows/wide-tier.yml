@@ -22,7 +22,8 @@ on:
       - "Umbraco8/**"
       - "Orchard/**"
       - "eShopModernizing/eShopLegacy*/**"
-      - "synthetic/**"
+      - "MarloweFleet/**"
+      - "PinecrestBookings/**"
       - "!**/*.md"
       - ".github/workflows/wide-tier.yml"
 
@@ -59,10 +60,9 @@ jobs:
         # The imported wide-tier apps: NuGet Gallery, then Bonobo Git Server, BlogEngine.NET and YAF v2 (quelvo ADR 0150),
         # SmartStoreNET (quelvo ADR 0151), Chiro GAP and GeCo (quelvo ADR 0152),
         # Umbraco 8 and Orchard 1.10 (quelvo ADR 0205; they replaced the UC Davis apps of ADRs 0153 and 0154).
-        # Plus the legacy (unmigrated) eShop solutions and synthetic apps, which are also built and run by
-        # build-legacy.yml. synthetic/recorder is left out: it is a probe with no project. The hand migrations are
-        # left out too: the check is for legacy input. The template family (quelvo ADR 0039, ADR 0041): one starter,
-        # four apps that drifted apart. Every app runs even after one fails; the step fails at the end if any did.
+        # Plus the legacy (unmigrated) eShop solutions and the invented apps (MarloweFleet, PinecrestBookings), which are
+        # also built and run by build-legacy.yml. The hand migrations are left out: the check is for legacy input.
+        # Every app runs even after one fails; the step fails at the end if any did.
         run: |
           apps=(
             "NuGetGallery=NuGetGallery"
@@ -76,15 +76,9 @@ jobs:
             "Orchard=Orchard/src"
             "eShop-MVC=eShopModernizing/eShopLegacyMVCSolution"
             "eShop-WebForms=eShopModernizing/eShopLegacyWebFormsSolution"
-            "fat-controller-app=synthetic/fat-controller-app"
-            "platform-module=synthetic/platform-module"
-            "read-only-api=synthetic/read-only-api"
-            "static-context-app=synthetic/static-context-app"
-            "webforms-app=synthetic/webforms-app"
-            "family-visitors=synthetic/template-family/visitors"
-            "family-training=synthetic/template-family/training"
-            "family-permits=synthetic/template-family/permits"
-            "family-assets=synthetic/template-family/assets"
+            "fat-controller-app=MarloweFleet/Fleet"
+            "platform-module=MarloweFleet/Platform"
+            "static-context-app=PinecrestBookings"
           )
           mkdir -p "$RUNNER_TEMP/wide-tier"
           failed=()

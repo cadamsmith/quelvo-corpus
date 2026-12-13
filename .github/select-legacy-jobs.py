@@ -26,30 +26,23 @@ GROUP_PATHS = [
     ("eShopModernizing/eShopMigratedWebForms/", ["eshop-webforms"]),
     ("eShopModernizing/smoke/webforms/", ["eshop-webforms"]),
     ("eShopModernizing/smoke/webforms-migrated/", ["eshop-webforms"]),
-    ("synthetic/platform-module/", ["platform"]),
-    ("synthetic/pack-platform.ps1", ["platform"]),
-    ("synthetic/.feed/", ["platform"]),
-    ("synthetic/read-only-api/", ["read-only-api"]),
-    ("synthetic/recorder/", ["read-only-api"]),
-    ("synthetic/fat-controller-app/", ["fat-controller"]),
-    ("synthetic/static-context-app/", ["static-context"]),
-    ("synthetic/webforms-app/", ["webforms-app"]),
-    ("synthetic/template-family/visitors/", ["template-visitors"]),
-    ("synthetic/template-family/training/", ["template-training"]),
-    ("synthetic/template-family/permits/", ["template-permits"]),
-    ("synthetic/template-family/assets/", ["template-assets"]),
-    # Anything else in the family (stamp/, the shared files): all four apps.
-    ("synthetic/template-family/", ["template-visitors", "template-training", "template-permits", "template-assets"]),
+    ("MarloweFleet/Platform/", ["platform"]),
+    ("MarloweFleet/pack-platform.ps1", ["platform"]),
+    ("MarloweFleet/.feed/", ["platform"]),
+    ("MarloweFleet/", ["fat-controller"]),
+    # The recorder's probe and checks run on the Fleet job.
+    ("tools/recorder/", ["fat-controller"]),
+    ("PinecrestBookings/", ["static-context"]),
 ]
 
 # Groups whose builds use another group's output: the apps built against the Tidewater.Platform package.
 BRINGS_IN = {
-    "platform": ["fat-controller", "template-permits", "template-assets"],
+    "platform": ["fat-controller"],
 }
 
 # Folders the workflow watches. Outside them a path is not this workflow's business (the wide tier covers the
 # imported apps), so it neither selects a group nor runs everything.
-WATCHED = ("eShopModernizing/", "synthetic/", ".github/")
+WATCHED = ("eShopModernizing/", "MarloweFleet/", "PinecrestBookings/", "tools/", ".github/")
 
 
 def select(paths, all_groups):

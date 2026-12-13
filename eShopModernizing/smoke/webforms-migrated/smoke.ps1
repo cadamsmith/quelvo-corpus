@@ -5,7 +5,7 @@
 # 22 checks keep their meaning; the 4 that tested Web Forms mechanics (ViewState and event-validation fields,
 # control-tree names, and the two tampered postbacks) are replaced by what the rewritten pages do instead.
 param([Parameter(Mandatory)][string]$BaseUrl)
-. "$PSScriptRoot\..\..\..\synthetic\smoke-common.ps1"
+. "$PSScriptRoot\..\..\..\tools\smoke-common.ps1"
 
 # One request, no redirects followed. With MaximumRedirection 0, PowerShell 7 reports a redirect as an error, so the
 # error is silenced and the 302 comes back as a response.
