@@ -167,14 +167,14 @@ jobs:
       # Pinned to a commit, like the corpus manifests in quelvo, so a change there cannot break this run unseen.
       - name: Check out quelvo for the recorder
         if: matrix.record
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: cadamsmith/quelvo
           # quelvo main, past v0.2.0's recorder settings (quelvo ADR 0143): every pin moved together once
           # Microsoft.Bcl.Cryptography 10.0.15 was flagged (GHSA-jhxf-6qff-p2jg), which fails the older builds.
           ref: 762d335200e475722e35ec34591eb7839585c609
           path: quelvo
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         if: matrix.record
         with:
           global-json-file: quelvo/global.json
@@ -205,7 +205,7 @@ jobs:
         run: ./tools/recorder/safety.ps1 -Site "$env:RUNNER_TEMP\site" -WorkDir "$env:RUNNER_TEMP\safety"
       - name: Keep the safety results
         if: always() && matrix.record == 'probe'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           retention-days: 7
           name: recorder-safety
@@ -214,7 +214,7 @@ jobs:
             ${{ runner.temp }}/safety/*.log
       - name: Keep the recording
         if: always() && matrix.record
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           retention-days: 7
           name: recording-${{ matrix.smoke-app }}
@@ -332,7 +332,7 @@ jobs:
       # Pinned like the recorder checkout above. quelvo ADR 0029; `quelvo report` is quelvo ADR 0040. Moved to the
       # caching and redirect classification of quelvo ADR 0131 and ADR 0132, then to --save-expected (quelvo ADR 0197).
       - name: Check out quelvo for the replay command
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: cadamsmith/quelvo
           ref: 762d335200e475722e35ec34591eb7839585c609
@@ -443,7 +443,7 @@ jobs:
             tools
       # quelvo main with `quelvo replay-suite` (quelvo ADR 0198). The replay job keeps its pin.
       - name: Check out quelvo for the replay command
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: cadamsmith/quelvo
           ref: 762d335200e475722e35ec34591eb7839585c609
@@ -531,7 +531,7 @@ jobs:
       # quelvo main with Web Forms postback replay (quelvo ADR 0193) and its page rules (ADR 0194). The other jobs keep
       # their pin.
       - name: Check out quelvo for the replay command
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: cadamsmith/quelvo
           ref: 762d335200e475722e35ec34591eb7839585c609
@@ -632,7 +632,7 @@ jobs:
             tools
       # Pinned like the other quelvo checkouts. Sign-in replay is quelvo ADR 0038.
       - name: Check out quelvo for the replay command
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: cadamsmith/quelvo
           ref: 762d335200e475722e35ec34591eb7839585c609
@@ -700,7 +700,7 @@ jobs:
       # model moves with no hand step (quelvo ADR 0187, 0188) and scripts compare by code (quelvo ADR 0189).
       # This job is quelvo ADR 0127.
       - name: Check out quelvo for the migrate and replay commands
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: cadamsmith/quelvo
           ref: 762d335200e475722e35ec34591eb7839585c609
@@ -775,7 +775,7 @@ jobs:
             tools
       # Pinned like the other quelvo checkouts. Side-effect stubs are quelvo ADR 0053; `quelvo stubs` is ADR 0054.
       - name: Check out quelvo for the stubs, recorder and replay command
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: cadamsmith/quelvo
           ref: 762d335200e475722e35ec34591eb7839585c609
@@ -841,7 +841,7 @@ jobs:
       # and that sets up the package's own holders, is quelvo ADR 0190; mail, required parameters and private caching are
       # quelvo ADR 0191. This job is quelvo ADR 0190.
       - name: Check out quelvo for the migrate and replay commands
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: cadamsmith/quelvo
           ref: 762d335200e475722e35ec34591eb7839585c609
