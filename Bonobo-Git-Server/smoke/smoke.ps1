@@ -21,8 +21,14 @@ function Submit-Form([string]$path, [hashtable]$values, $session) {
 
 $session = New-Object Microsoft.PowerShell.Commands.WebRequestSession
 
-# Anonymous: everything but the sign-in page sends you there.
-Assert-True ((Get-Status "$BaseUrl/") -eq 302) "an anonymous request for the home page is redirected"
+# Anonymous: everything but the sign-in page sends you there. The first request also starts the app (its database is
+# created then), so when it fails, the error page's text says why: customErrors is off here.
+$first = Invoke-WebRequest -Uri "$BaseUrl/" -UseBasicParsing -SkipHttpErrorCheck -MaximumRedirection 0
+if ($first.StatusCode -ne 302) {
+    $text = [regex]::Replace([System.Net.WebUtility]::HtmlDecode(($first.Content -replace '(?s)<(script|style)[^>]*>.*?</\1>', '')), '<[^>]+>', ' ')
+    Write-Host (($text -replace '\s+', ' ').Trim() | ForEach-Object { $_.Substring(0, [Math]::Min(3000, $_.Length)) })
+}
+Assert-True ($first.StatusCode -eq 302) "an anonymous request for the home page is redirected"
 $logOn = Get-Page "$BaseUrl/Home/LogOn" $session
 Assert-True ($logOn.Content -like '*name="Username"*' -and $logOn.Content -like '*name="Password"*') "the sign-in page has the user name and password fields"
 Assert-True ((Get-HiddenFields $logOn.Content).ContainsKey("__RequestVerificationToken")) "the sign-in form carries an anti-forgery token"
