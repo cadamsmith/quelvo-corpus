@@ -41,7 +41,7 @@ Copy-Item "$Work\refs\Microsoft.NETFramework.ReferenceAssemblies.net461\build\.N
 Done
 
 Step "Build and publish the legacy app"
-nuget restore $solution -ConfigFile synthetic\nuget.config; Check "nuget restore"
+nuget restore $solution -ConfigFile MarloweFleet\nuget.config; Check "nuget restore"
 msbuild $solution /p:Configuration=Release /m /v:minimal /nologo; Check "msbuild"
 $site = "$Work\site"
 msbuild $web /p:Configuration=Release /t:PipelinePreDeployCopyAllFilesToOneFolder /p:_PackageTempDir="$site" /p:AutoParameterizationWebConfigConnectionStrings=false /v:minimal /nologo
@@ -52,7 +52,7 @@ Done
 
 Step "Record the smoke session with quelvo's recorder"
 dotnet build "$quelvo\src\Quelvo.Recorder.Web\Quelvo.Recorder.Web.csproj" --configuration Release; Check "Building the recorder"
-./synthetic/run-smoke.ps1 -App eshop-mvc -Site $site -Database $database -AppFolder eShopModernizing\smoke\mvc `
+./tools/run-smoke.ps1 -App eshop-mvc -Site $site -Database $database -AppFolder eShopModernizing\smoke\mvc `
     -RecorderDll "$quelvo\src\Quelvo.Recorder.Web\bin\Release\net48\Quelvo.Recorder.Web.dll" -RecordTo "$Work\recording" `
     -RecorderTrace "$Work\recorder-trace.log" -RecordFields $recordFields -RecorderHashKey $hashKey
 $trace = Get-Content "$Work\recorder-trace.log" -ErrorAction SilentlyContinue | Where-Object { $_ -match "Quelvo recorder" }

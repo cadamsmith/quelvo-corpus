@@ -2,7 +2,7 @@
 # UseMockData=false. The app creates and seeds its own database on the first request (EF6 CreateDatabaseIfNotExists).
 # Every expectation here was first observed by running the app (a probe run in CI), then written down.
 param([Parameter(Mandatory)][string]$BaseUrl)
-. "$PSScriptRoot\..\..\..\synthetic\smoke-common.ps1"
+. "$PSScriptRoot\..\..\..\tools\smoke-common.ps1"
 
 # One request, no redirects followed. With MaximumRedirection 0, PowerShell 7 reports a redirect as an error, so the
 # error is silenced and the 302 comes back as a response.

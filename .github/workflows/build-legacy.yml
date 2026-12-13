@@ -2,7 +2,7 @@ name: Build legacy apps
 
 # Proves the legacy apps still compile on a Windows machine with Visual Studio build tools.
 # For web apps it also compiles every page and view with aspnet_compiler, and it runs the one legacy test project.
-# The synthetic web apps and the eShop MVC and Web Forms apps are then run on IIS Express with LocalDB and sent real requests.
+# The invented web apps (MarloweFleet, PinecrestBookings) and the eShop MVC and Web Forms apps are then run on IIS Express with LocalDB and sent real requests.
 # The "migrated" job does the same for the hand-migrated eShop MVC app on .NET 10, served by Kestrel, with the
 # legacy app's smoke.ps1 unchanged; "migrated-webforms" for the Web Forms app rewritten to Razor Pages, with
 # smoke/webforms-migrated/smoke.ps1 (the legacy checks, changed only where a rewrite has to). The replay jobs also compare
@@ -27,7 +27,9 @@ on:
   pull_request:
     paths:
       - "eShopModernizing/**"
-      - "synthetic/**"
+      - "MarloweFleet/**"
+      - "PinecrestBookings/**"
+      - "tools/**"
       - "!**/*.md"
       - ".github/workflows/build-legacy.yml"
       - ".github/legacy-apps.yml"
@@ -38,7 +40,7 @@ permissions:
 
 env:
   # The recorder's hash key for user and session keys (quelvo ADR 0023), shared by the jobs of one run so the replay
-  # job can match recorded users to test accounts (quelvo ADR 0038). It only hides invented names in synthetic apps.
+  # job can match recorded users to test accounts (quelvo ADR 0038). It only hides invented names in the invented apps.
   QUELVO_HASH_KEY: quelvo-ci-hash-${{ github.run_id }}
 
 # Windows minutes cost more than Linux ones: a newer push to the same PR cancels the older run. Manual runs are never
@@ -93,7 +95,16 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.select.outputs.matrix) }}
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       - uses: microsoft/setup-msbuild@v3
       - uses: nuget/setup-nuget@v4
       - name: Install the missing .NET Framework targeting pack
@@ -110,20 +121,20 @@ jobs:
       - name: Build the shared platform package into the local feed
         if: matrix.needs-platform
         shell: pwsh
-        run: ./synthetic/pack-platform.ps1
-      # The package, so it can be committed to synthetic/.feed for builds that cannot run msbuild (quelvo's eval).
+        run: ./MarloweFleet/pack-platform.ps1
+      # The package, so it can be committed to MarloweFleet/.feed for builds that cannot run msbuild (quelvo's eval).
       - name: Keep the platform package
-        if: matrix.needs-platform && matrix.solution == 'synthetic/fat-controller-app/Marlowe.Fleet.sln'
+        if: matrix.needs-platform && matrix.solution == 'MarloweFleet/Fleet/Marlowe.Fleet.sln'
         uses: actions/upload-artifact@v7
         with:
           retention-days: 7
           name: tidewater-platform-package
-          path: synthetic/.feed/*.nupkg
+          path: MarloweFleet/.feed/*.nupkg
           include-hidden-files: true
           if-no-files-found: error
       - name: Restore
         if: ${{ !matrix.no-restore }}
-        run: nuget restore "${{ matrix.solution }}" -ConfigFile synthetic/nuget.config
+        run: nuget restore "${{ matrix.solution }}" -ConfigFile MarloweFleet/nuget.config
       - name: Build
         run: msbuild "${{ matrix.solution }}" /p:Configuration=Release /m /v:minimal /nologo
       - name: Run the NUnit 2 tests
@@ -176,7 +187,7 @@ jobs:
         run: |
           $recorder = if ("${{ matrix.record }}") { "$env:GITHUB_WORKSPACE\quelvo\src\Quelvo.Recorder.Web\bin\Release\net48\Quelvo.Recorder.Web.dll" } else { "" }
           $probe = "${{ matrix.record }}" -eq "probe"
-          ./synthetic/run-smoke.ps1 -App "${{ matrix.smoke-app }}" -Site "$env:RUNNER_TEMP\site" -Database "${{ matrix.smoke-database }}" -AppFolder "${{ matrix.smoke-folder }}" -Settings "${{ matrix.smoke-settings }}" -Capture "${{ matrix.capture }}" -CaptureTo "$env:RUNNER_TEMP\responses" -RecorderDll $recorder -RecordTo "$env:RUNNER_TEMP\recording" -RecorderTrace "$env:RUNNER_TEMP\recorder-trace.log" -RecordFields "${{ matrix.record-fields }}" -RecorderHashKey $env:QUELVO_HASH_KEY -Probe:$probe
+          ./tools/run-smoke.ps1 -App "${{ matrix.smoke-app }}" -Site "$env:RUNNER_TEMP\site" -Database "${{ matrix.smoke-database }}" -AppFolder "${{ matrix.smoke-folder }}" -Settings "${{ matrix.smoke-settings }}" -Capture "${{ matrix.capture }}" -CaptureTo "$env:RUNNER_TEMP\responses" -RecorderDll $recorder -RecordTo "$env:RUNNER_TEMP\recording" -RecorderTrace "$env:RUNNER_TEMP\recorder-trace.log" -RecordFields "${{ matrix.record-fields }}" -RecorderHashKey $env:QUELVO_HASH_KEY -Probe:$probe
       - name: Check the recording with Quelvo's loader (.NET 10)
         if: matrix.record
         shell: pwsh
@@ -191,7 +202,7 @@ jobs:
       - name: Recorder safety and overhead on IIS Express
         if: matrix.record == 'probe'
         shell: pwsh
-        run: ./synthetic/recorder/safety.ps1 -Site "$env:RUNNER_TEMP\site" -WorkDir "$env:RUNNER_TEMP\safety"
+        run: ./tools/recorder/safety.ps1 -Site "$env:RUNNER_TEMP\site" -WorkDir "$env:RUNNER_TEMP\safety"
       - name: Keep the safety results
         if: always() && matrix.record == 'probe'
         uses: actions/upload-artifact@v4
@@ -224,7 +235,16 @@ jobs:
     if: contains(fromJSON(needs.select.outputs.groups), 'eshop-mvc')
     runs-on: windows-latest
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
@@ -236,7 +256,7 @@ jobs:
       - name: Run the app on Kestrel with LocalDB and make real requests
         shell: pwsh
         # Same database name as the legacy job: the app's sequence scripts name it.
-        run: ./synthetic/run-smoke-kestrel.ps1 -App eshop-mvc-migrated -AppFolder eShopModernizing/smoke/mvc -Site "$env:RUNNER_TEMP\site" -Assembly eShopLegacyMVC.dll -Database Microsoft.eShopOnContainers.Services.CatalogDb -Capture "api/files,bundles/jquery,bundles/jqueryval,bundles/modernizr,bundles/bootstrap,Content/css" -CaptureTo "$env:RUNNER_TEMP\responses"
+        run: ./tools/run-smoke-kestrel.ps1 -App eshop-mvc-migrated -AppFolder eShopModernizing/smoke/mvc -Site "$env:RUNNER_TEMP\site" -Assembly eShopLegacyMVC.dll -Database Microsoft.eShopOnContainers.Services.CatalogDb -Capture "api/files,bundles/jquery,bundles/jqueryval,bundles/modernizr,bundles/bootstrap,Content/css" -CaptureTo "$env:RUNNER_TEMP\responses"
       - name: Keep the saved responses
         uses: actions/upload-artifact@v7
         with:
@@ -257,7 +277,16 @@ jobs:
     if: contains(fromJSON(needs.select.outputs.groups), 'eshop-webforms')
     runs-on: windows-latest
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
@@ -270,7 +299,7 @@ jobs:
         shell: pwsh
         # Same database name as the legacy job: the app's sequence scripts name it. appsettings.json ships with
         # UseMockData=true, as legacy's Web.config did.
-        run: ./synthetic/run-smoke-kestrel.ps1 -App eshop-webforms-migrated -AppFolder eShopModernizing/smoke/webforms-migrated -Site "$env:RUNNER_TEMP\site" -Assembly eShopLegacyWebForms.dll -Database Microsoft.eShopOnContainers.Services.CatalogDb -Settings "UseMockData=false" -Capture "Pics/1.png,images/brand.png,favicon.ico,bundles/modernizr,Content/css" -CaptureTo "$env:RUNNER_TEMP\responses"
+        run: ./tools/run-smoke-kestrel.ps1 -App eshop-webforms-migrated -AppFolder eShopModernizing/smoke/webforms-migrated -Site "$env:RUNNER_TEMP\site" -Assembly eShopLegacyWebForms.dll -Database Microsoft.eShopOnContainers.Services.CatalogDb -Settings "UseMockData=false" -Capture "Pics/1.png,images/brand.png,favicon.ico,bundles/modernizr,Content/css" -CaptureTo "$env:RUNNER_TEMP\responses"
       - name: Keep the saved responses
         uses: actions/upload-artifact@v7
         with:
@@ -290,7 +319,16 @@ jobs:
     if: contains(fromJSON(needs.select.outputs.groups), 'eshop-mvc')
     runs-on: windows-latest
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       # Pinned like the recorder checkout above. quelvo ADR 0029; `quelvo report` is quelvo ADR 0040. Moved to the
       # caching and redirect classification of quelvo ADR 0131 and ADR 0132, then to --save-expected (quelvo ADR 0197).
       - name: Check out quelvo for the replay command
@@ -393,7 +431,16 @@ jobs:
     if: contains(fromJSON(needs.select.outputs.groups), 'eshop-mvc')
     runs-on: windows-latest
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       # quelvo main with `quelvo replay-suite` (quelvo ADR 0198). The replay job keeps its pin.
       - name: Check out quelvo for the replay command
         uses: actions/checkout@v4
@@ -471,7 +518,16 @@ jobs:
     if: contains(fromJSON(needs.select.outputs.groups), 'eshop-webforms')
     runs-on: windows-latest
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       # quelvo main with Web Forms postback replay (quelvo ADR 0193) and its page rules (ADR 0194). The other jobs keep
       # their pin.
       - name: Check out quelvo for the replay command
@@ -564,7 +620,16 @@ jobs:
     if: contains(fromJSON(needs.select.outputs.groups), 'static-context')
     runs-on: windows-latest
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       # Pinned like the other quelvo checkouts. Sign-in replay is quelvo ADR 0038.
       - name: Check out quelvo for the replay command
         uses: actions/checkout@v4
@@ -590,7 +655,7 @@ jobs:
         run: |
           # The recording artifact also holds the recorder's trace log; the exchanges are in its recording folder.
           $recording = (Get-ChildItem "$env:RUNNER_TEMP\recording-artifact" -Recurse -Filter *.json | Select-Object -First 1).DirectoryName
-          ./synthetic/static-context-app/replay-sign-in.ps1 -Recording $recording -Site "$env:RUNNER_TEMP\site" -Quelvo quelvo/src/Quelvo.Cli -Out "$env:RUNNER_TEMP\replay"
+          ./PinecrestBookings/replay-sign-in.ps1 -Recording $recording -Site "$env:RUNNER_TEMP\site" -Quelvo quelvo/src/Quelvo.Cli -Out "$env:RUNNER_TEMP\replay"
           foreach ($run in "recorded", "scripted") {
               "## quelvo replay --sign-in: static-context app, $run sign-in, two copies" | Add-Content $env:GITHUB_STEP_SUMMARY
               '```' | Add-Content $env:GITHUB_STEP_SUMMARY
@@ -618,7 +683,16 @@ jobs:
     if: contains(fromJSON(needs.select.outputs.groups), 'static-context')
     runs-on: windows-latest
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       # Pinned like the other quelvo checkouts. The migration is quelvo's output at this commit: first where
       # static-context builds migrated (quelvo ADR 0126), now with MVC 5 Json() dates (quelvo ADR 0129),
       # X-Frame-Options with every antiforgery token (quelvo ADR 0130), System.Web's Cache-Control: private
@@ -641,7 +715,7 @@ jobs:
         run: |
           $copy = "$env:RUNNER_TEMP\static-context-migrated"
           New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\replay" | Out-Null
-          Copy-Item synthetic/static-context-app $copy -Recurse
+          Copy-Item PinecrestBookings $copy -Recurse
           dotnet run --project quelvo/src/Quelvo.Cli -c Release --no-build -- migrate $copy | Tee-Object -FilePath "$env:RUNNER_TEMP\replay\migrate.txt"
           if ($LASTEXITCODE -ne 0) { throw "quelvo migrate exited with $LASTEXITCODE." }
           dotnet publish "$copy\src\Pinecrest.Bookings.Web\Pinecrest.Bookings.Web.csproj" -c Release -o "$env:RUNNER_TEMP\migrated-site"
@@ -658,7 +732,7 @@ jobs:
         shell: pwsh
         run: |
           $recording = (Get-ChildItem "$env:RUNNER_TEMP\recording-artifact" -Recurse -Filter *.json | Select-Object -First 1).DirectoryName
-          ./synthetic/static-context-app/replay-migrated.ps1 -Recording $recording -LegacySite "$env:RUNNER_TEMP\site" -MigratedSite "$env:RUNNER_TEMP\migrated-site" -Quelvo quelvo/src/Quelvo.Cli -Out "$env:RUNNER_TEMP\replay"
+          ./PinecrestBookings/replay-migrated.ps1 -Recording $recording -LegacySite "$env:RUNNER_TEMP\site" -MigratedSite "$env:RUNNER_TEMP\migrated-site" -Quelvo quelvo/src/Quelvo.Cli -Out "$env:RUNNER_TEMP\replay"
           foreach ($run in "recorded", "scripted") {
               $output = "$env:RUNNER_TEMP\replay\$run\output.txt"
               if (-not (Test-Path $output)) { continue }
@@ -689,7 +763,16 @@ jobs:
     if: contains(fromJSON(needs.select.outputs.groups), 'fat-controller')
     runs-on: windows-latest
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       # Pinned like the other quelvo checkouts. Side-effect stubs are quelvo ADR 0053; `quelvo stubs` is ADR 0054.
       - name: Check out quelvo for the stubs, recorder and replay command
         uses: actions/checkout@v4
@@ -711,7 +794,7 @@ jobs:
       - name: Record and replay with stubs
         shell: pwsh
         run: |
-          ./synthetic/fat-controller-app/replay-stubs.ps1 -Site "$env:RUNNER_TEMP\site" `
+          ./MarloweFleet/Fleet/replay-stubs.ps1 -Site "$env:RUNNER_TEMP\site" `
             -QuelvoCli "$env:GITHUB_WORKSPACE\quelvo\src\Quelvo.Cli\bin\Release\net10.0\quelvo.dll" `
             -RecorderDll "$env:GITHUB_WORKSPACE\quelvo\src\Quelvo.Recorder.Web\bin\Release\net48\Quelvo.Recorder.Web.dll" `
             -Out "$env:RUNNER_TEMP\replay"
@@ -744,7 +827,16 @@ jobs:
     if: contains(fromJSON(needs.select.outputs.groups), 'fat-controller')
     runs-on: windows-latest
     steps:
+      # Only what these jobs use. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters ("Filename too long"), and the imported apps are the wide tier's business, not this workflow's.
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github
+            eShopModernizing
+            MarloweFleet
+            PinecrestBookings
+            tools
       # Pinned like the other quelvo checkouts. The platform module as middleware the app registers from Web.config,
       # and that sets up the package's own holders, is quelvo ADR 0190; mail, required parameters and private caching are
       # quelvo ADR 0191. This job is quelvo ADR 0190.
@@ -765,19 +857,19 @@ jobs:
           # As quelvo's eval does it (quelvo ADR 0102): the package migrated and packed into a feed of its own, then
           # the app migrated with that package version, restored through a packages folder of this job's own.
           $quelvo = "$env:GITHUB_WORKSPACE\quelvo\src\Quelvo.Cli\bin\Release\net10.0\quelvo.dll"
-          $work = "$env:RUNNER_TEMP\fleet-migrated\synthetic"
+          $work = "$env:RUNNER_TEMP\fleet-migrated\MarloweFleet"
           New-Item -ItemType Directory -Force "$work\.feed", "$env:RUNNER_TEMP\replay" | Out-Null
-          Copy-Item synthetic/nuget.config $work
-          Copy-Item synthetic/platform-module "$work\platform-module" -Recurse
-          Copy-Item synthetic/fat-controller-app "$work\fat-controller-app" -Recurse
+          Copy-Item MarloweFleet/nuget.config $work
+          Copy-Item MarloweFleet/Platform "$work\Platform" -Recurse
+          Copy-Item MarloweFleet/Fleet "$work\Fleet" -Recurse
           $env:NUGET_PACKAGES = "$env:RUNNER_TEMP\nuget-fleet-migrated"
-          dotnet $quelvo migrate "$work\platform-module" | Tee-Object -FilePath "$env:RUNNER_TEMP\replay\migrate-platform.txt"
+          dotnet $quelvo migrate "$work\Platform" | Tee-Object -FilePath "$env:RUNNER_TEMP\replay\migrate-platform.txt"
           if ($LASTEXITCODE -ne 0) { throw "quelvo migrate (Tidewater.Platform) exited with $LASTEXITCODE." }
-          dotnet pack "$work\platform-module\src\Tidewater.Platform\Tidewater.Platform.csproj" -c Release -p:Version=3.0.0 -o "$work\.feed"
+          dotnet pack "$work\Platform\src\Tidewater.Platform\Tidewater.Platform.csproj" -c Release -p:Version=3.0.0 -o "$work\.feed"
           if ($LASTEXITCODE -ne 0) { throw "The ported Tidewater.Platform does not pack." }
-          dotnet $quelvo migrate "$work\fat-controller-app" --package Tidewater.Platform=3.0.0 | Tee-Object -FilePath "$env:RUNNER_TEMP\replay\migrate.txt"
+          dotnet $quelvo migrate "$work\Fleet" --package Tidewater.Platform=3.0.0 | Tee-Object -FilePath "$env:RUNNER_TEMP\replay\migrate.txt"
           if ($LASTEXITCODE -ne 0) { throw "quelvo migrate exited with $LASTEXITCODE." }
-          dotnet publish "$work\fat-controller-app\src\Marlowe.Fleet.Web\Marlowe.Fleet.Web.csproj" -c Release -o "$env:RUNNER_TEMP\migrated-site"
+          dotnet publish "$work\Fleet\src\Marlowe.Fleet.Web\Marlowe.Fleet.Web.csproj" -c Release -o "$env:RUNNER_TEMP\migrated-site"
           if ($LASTEXITCODE -ne 0) { throw "The migrated app does not publish." }
       - uses: actions/download-artifact@v8
         with:
@@ -790,7 +882,7 @@ jobs:
       - name: Replay legacy against migrated, with stubs
         shell: pwsh
         run: |
-          ./synthetic/fat-controller-app/replay-migrated.ps1 -Recording "$env:RUNNER_TEMP\stubs-run\recording" `
+          ./MarloweFleet/Fleet/replay-migrated.ps1 -Recording "$env:RUNNER_TEMP\stubs-run\recording" `
             -LegacySite "$env:RUNNER_TEMP\site" -MigratedSite "$env:RUNNER_TEMP\migrated-site" `
             -QuelvoCli "$env:GITHUB_WORKSPACE\quelvo\src\Quelvo.Cli\bin\Release\net10.0\quelvo.dll" -Out "$env:RUNNER_TEMP\replay"
           $output = "$env:RUNNER_TEMP\replay\output.txt"

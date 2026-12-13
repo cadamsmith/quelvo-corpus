@@ -23,7 +23,9 @@ private archive.
 | `CarrotCakeCMS-MVC/` | Imported copy of CarrotCake CMS (MVC 5) at its 2026 `master`, unmodified, without its `.gitattributes` files. Quelvo's first scouting **holdout** app (quelvo ADR 0215): only its totals are read. See [CarrotCakeCMS-MVC/UPSTREAM.md](CarrotCakeCMS-MVC/UPSTREAM.md). | MIT (upstream's) |
 | `ModernWorkplaceConcierge/` | Imported copy of ModernWorkplaceConcierge (Microsoft 365 automation over Microsoft Graph, MVC 5 with SignalR) at its 2022 head, unmodified, without `.gitattributes`/`.gitignore`. Quelvo's second scouting **tuning** app (quelvo ADR 0215). See [ModernWorkplaceConcierge/UPSTREAM.md](ModernWorkplaceConcierge/UPSTREAM.md). | MIT (upstream's) |
 | `joinrpg-net/` | Imported copy of JoinRPG (LARP organiser site) at a 2019 commit, the last before its move to `PackageReference`, unmodified, without `.gitattributes`/`.gitignore`. Quelvo's second scouting **holdout** app (quelvo ADR 0215): only its totals are read. See [joinrpg-net/UPSTREAM.md](joinrpg-net/UPSTREAM.md). | MIT (upstream's) |
-| `synthetic/` | Five synthetic legacy apps invented for this repo. See [synthetic/README.md](synthetic/README.md). | MIT ([synthetic/LICENSE](synthetic/LICENSE)) |
+| `MarloweFleet/` | **Invented** for this repo: vehicle maintenance for a made-up depot operator. `Fleet/` is one MVC 5 app with fat controllers, direct EF6 (EDMX) access, inline role checks, ELMAH and spreadsheet, PDF, email and file side effects; `Platform/` is `Tidewater.Platform`, the internal shared package it restores from a stand-in private feed (`.feed/`). Replayed end to end with side-effect stubs. See [MarloweFleet/README.md](MarloweFleet/README.md). | MIT ([LICENSE](MarloweFleet/LICENSE)) |
+| `PinecrestBookings/` | **Invented** for this repo: room bookings for a made-up community centre. MVC 5 with static helpers over `HttpContext.Current`, role filter attributes, two JSON serializers, ordered bundles and a small NUnit 2 project. Replayed signed in, against itself and against its migration. See [PinecrestBookings/README.md](PinecrestBookings/README.md). | MIT ([LICENSE](PinecrestBookings/LICENSE)) |
+| `tools/` | The scripts CI uses to run the apps and Quelvo's recorder in them. See [tools/README.md](tools/README.md). | MIT ([LICENSE](tools/LICENSE)) |
 
 ## Rules
 
@@ -31,11 +33,10 @@ private archive.
   Check the licence before importing, and again before publishing anything derived from it.
 - **Imported trees stay byte-for-byte as upstream.** `.gitattributes` turns off line-ending conversion for that reason.
   Migrated output goes on a branch or in a sibling folder, never over the original.
-- **Synthetic apps are invented.** No code, names, connection strings or keys copied from any real app.
+- **Invented apps are invented.** No code, names, connection strings or keys copied from any real app.
   Open-source libraries may appear as NuGet packages or as the library files a package installs.
 - **No customer code, recordings or secrets**, the same as in `quelvo`.
 
 ## Licence
 
-Each imported app keeps its upstream licence (table above). Everything else, the synthetic apps, scripts and
-workflows, is [MIT](synthetic/LICENSE).
+Each imported app keeps its upstream licence (table above). The invented apps, `tools/` and the workflows are MIT.
