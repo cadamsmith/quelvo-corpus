@@ -2,7 +2,7 @@
 # ADR 0238). The pattern of PinecrestBookings/replay-migrated.ps1, in one script, as eShop MVC's record-and-replay.ps1 is:
 #   1. build and publish the legacy app (with the .NET 4.6 targeting pack the hosted image lacks);
 #   2. run smoke.ps1 on IIS Express with quelvo's recorder switched on;
-#   3. migrate a copy with `quelvo migrate`, apply the one hand step (sign-in-hand-step.ps1) and publish it;
+#   3. migrate a copy with `quelvo migrate --build`, apply the one hand step (sign-in-hand-step.ps1) and publish it;
 #   4. replay the recording against both, signed in (replay-sign-in.json), comparing responses and the repositories
 #      each side writes to App_Data\Repositories.
 # Both sides start from no database: Bonobo creates its SQLite file, with the admin account, on its first start.
@@ -91,8 +91,10 @@ Step "Migrate a copy with quelvo, apply the hand step, publish"
 dotnet build "$quelvo\src\Quelvo.Cli\Quelvo.Cli.csproj" -c Release; Check "Building quelvo"
 $migratedSource = "$Work\migrated-src"
 Copy-Item "Bonobo-Git-Server" $migratedSource -Recurse
-dotnet run --project "$quelvo\src\Quelvo.Cli" -c Release --no-build -- migrate $migratedSource | Tee-Object -FilePath "$Out\migrate.txt"
-Check "quelvo migrate"
+# With --build: the build loop's deterministic fixers settle its package downgrades (NU1605), as the eval does. It
+# exits non-zero here because 99 of Bonobo's tests need a SQL Server, so the publish below is what must succeed.
+dotnet run --project "$quelvo\src\Quelvo.Cli" -c Release --no-build -- migrate $migratedSource --build | Tee-Object -FilePath "$Out\migrate.txt"
+Write-Host "quelvo migrate --build exited with $LASTEXITCODE."
 ./Bonobo-Git-Server/smoke/sign-in-hand-step.ps1 -Program "$migratedSource\Bonobo.Git.Server\Program.cs"
 dotnet publish "$migratedSource\Bonobo.Git.Server\Bonobo.Git.Server.csproj" -c Release -o "$Work\migrated-site"; Check "Publishing the migrated app"
 Done
