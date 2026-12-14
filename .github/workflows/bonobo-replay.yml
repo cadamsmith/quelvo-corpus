@@ -1,0 +1,72 @@
+name: Bonobo replay
+
+# Records a signed-in Bonobo Git Server session on IIS Express with quelvo's recorder, migrates a copy with
+# `quelvo migrate` plus one hand step (its sign-in, Bonobo-Git-Server/smoke/sign-in-hand-step.ps1) and replays the
+# session against both, comparing responses and the repositories each writes (quelvo ADR 0238). Everything is in
+# Bonobo-Git-Server/smoke/record-and-replay.ps1, on one Windows runner. Differences are reported, not failed on, until
+# they have been worked through; the job fails only when a step fails or replay cannot sign in on both sides.
+#
+# Runs on pull requests that touch it, plus workflow_dispatch, as build-legacy.yml does (quelvo ADR 0145).
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "Bonobo-Git-Server/**"
+      - "tools/run-smoke.ps1"
+      - "tools/smoke-common.ps1"
+      - "tools/recorder/**"
+      - "!**/*.md"
+      - ".github/workflows/bonobo-replay.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  replay:
+    name: Bonobo, record and replay against legacy and quelvo-migrated (.NET 10)
+    runs-on: windows-latest
+    env:
+      QUELVO_HASH_KEY: quelvo-ci-hash-${{ github.run_id }}
+    steps:
+      # Only what the script uses. A full checkout fails on Windows: ModernWorkplaceConcierge has paths over 260
+      # characters.
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            Bonobo-Git-Server
+            tools
+      # Pinned like the other quelvo checkouts: quelvo main once Bonobo's migration starts (quelvo ADR 0238).
+      - name: Check out quelvo for the recorder, migrate and replay commands
+        uses: actions/checkout@v4
+        with:
+          repository: cadamsmith/quelvo
+          ref: c76a1f3f18343f9316d0c3fd9bf640b9b45237ec
+          path: quelvo
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: quelvo/global.json
+      - uses: microsoft/setup-msbuild@v3
+      - uses: nuget/setup-nuget@v4
+      - name: Record and replay
+        shell: pwsh
+        run: |
+          ./Bonobo-Git-Server/smoke/record-and-replay.ps1 -Out "$env:RUNNER_TEMP\replay"
+          $code = $LASTEXITCODE
+          if (Test-Path "$env:RUNNER_TEMP\replay\output.txt") {
+              "## quelvo replay --sign-in: Bonobo, legacy against migrated" | Add-Content $env:GITHUB_STEP_SUMMARY
+              '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+              Get-Content "$env:RUNNER_TEMP\replay\output.txt" | Select-Object -First 200 | Add-Content $env:GITHUB_STEP_SUMMARY
+              '```' | Add-Content $env:GITHUB_STEP_SUMMARY
+          }
+          exit $code
+      - name: Keep the replay result, the recording and quelvo migrate's output
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          retention-days: 7
+          name: replay-bonobo
+          path: ${{ runner.temp }}/replay

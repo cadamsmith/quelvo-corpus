@@ -32,5 +32,9 @@ The `Wide tier` workflow runs quelvo's wide-tier check on it: `quelvo scan`, the
 It fails if a codemod throws or changes its own output. quelvo's eval runs it through the codemods, the build → fix
 loop and the tests (`evals/manifests/corpus.json`).
 
+The `Bonobo replay` workflow records a signed-in session of the legacy app on IIS Express (`smoke/`), migrates
+a copy with `quelvo migrate` plus one hand step, its cookie sign-in (`smoke/sign-in-hand-step.ps1`), and replays the
+session against both (quelvo ADR 0238). The files under `smoke/` are this repo's own, not upstream's.
+
 A secret sweep before import found nothing to remove. The connection strings use a SQLite file in `App_Data` or
 SQL Server with integrated security, and there are no keys or certificates.

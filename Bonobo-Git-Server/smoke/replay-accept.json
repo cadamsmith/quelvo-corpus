@@ -1,0 +1,7 @@
+// Differences between Bonobo and its quelvo migration that are expected for this app and accepted, each with its
+// reason. Read by `quelvo replay --accept` (quelvo ADR 0035) in record-and-replay.ps1. Caching, redirect-body and
+// charset noise is classed harmless by replay itself (quelvo ADR 0131). Everything else stays meaningful.
+// Empty on the first run: what it lists is decided from that run's differences.
+{
+  "accept": []
+}
