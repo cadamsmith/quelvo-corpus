@@ -1,7 +1,25 @@
 // Differences between Bonobo and its quelvo migration that are expected for this app and accepted, each with its
 // reason. Read by `quelvo replay --accept` (quelvo ADR 0035) in record-and-replay.ps1. Caching, redirect-body and
 // charset noise is classed harmless by replay itself (quelvo ADR 0131). Everything else stays meaningful.
-// Empty on the first run: what it lists is decided from that run's differences.
 {
-  "accept": []
+  "accept": [
+    {
+      "field": "header Set-Cookie __RequestVerificationToken → .AspNetCore.Antiforgery.*",
+      "legacy": "__RequestVerificationToken; httponly; path=/",
+      "migrated": ".AspNetCore.Antiforgery.*; httponly; path=/; samesite=strict",
+      "reason": "ASP.NET Core's antiforgery cookie, under its own name and SameSite=Strict by default: stricter than legacy, and Bonobo's forms post to the same site. As PinecrestBookings accepts it."
+    },
+    {
+      "field": "header Set-Cookie .AspNet.Cookies",
+      "legacy": "httponly; path=/",
+      "migrated": "httponly; path=/; samesite=lax",
+      "reason": "The sign-in cookie, now from ASP.NET Core cookie authentication (sign-in-hand-step.ps1), which sets SameSite=Lax. Top-level navigation from another site still carries it; Bonobo has no cross-site POSTs or frames. As PinecrestBookings accepts it."
+    },
+    {
+      "field": "header Set-Cookie .AspNet.Cookies",
+      "legacy": "path=/; persistent",
+      "migrated": "httponly; path=/; persistent; samesite=lax",
+      "reason": "Signing out: the cookie that expires the sign-in cookie. OWIN wrote it without HttpOnly; ASP.NET Core writes it with HttpOnly and SameSite=Lax, as the sign-in cookie itself. It carries no value either way."
+    }
+  ]
 }
