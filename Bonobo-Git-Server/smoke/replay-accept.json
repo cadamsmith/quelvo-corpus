@@ -20,6 +20,52 @@
       "legacy": "path=/; persistent",
       "migrated": "httponly; path=/; persistent; samesite=lax",
       "reason": "Signing out: the cookie that expires the sign-in cookie. OWIN wrote it without HttpOnly; ASP.NET Core writes it with HttpOnly and SameSite=Lax, as the sign-in cookie itself. It carries no value either way."
+    },
+    {
+      "field": "body line *",
+      "legacy": "*data-val-length-max=\"*\" name=\"*",
+      "migrated": "*data-val-length-max=\"*\" maxlength=\"*\" name=\"*",
+      "reason": "ASP.NET Core's input helpers add maxlength from [StringLength]; MVC 5's did not. The limit is the same either way (data-val-length-max, and the server checks it): the browser now stops typing at it instead of showing the validation message. Accepted as a line: a line with this and another difference is accepted too."
+    },
+    {
+      "field": "body line *",
+      "legacy": "*<textarea class=\"medium\" cols=\"20\" *rows=\"2\">*",
+      "migrated": "*<textarea class=\"medium\" *name=\"Description\">*",
+      "reason": "Html.TextAreaFor: MVC 5 wrote cols=\"20\" rows=\"2\", ASP.NET Core writes neither, and browsers default to the same 20 by 2."
+    },
+    {
+      "field": "body line *",
+      "legacy": "*<body class=\"*\">*",
+      "migrated": "*<body class=\"Home PageNotFound\">*",
+      "reason": "The 404 page's body class: legacy's layout reads the request's route (/Nothing/Here gives \"Nothing Here\"), the migrated one the route of the action that renders the page (Home PageNotFound). No CSS or script uses these classes. The same lines also differ by the bundle tags, as on every page."
+    },
+    {
+      "field": "header Content-Type",
+      "path": "/Nothing/Here",
+      "migrated": "text/html; charset=utf-8",
+      "reason": "Legacy sends its 404 page with no Content-Type: Application_Error clears the response and runs the error action by hand. The migrated app labels it HTML. Replay compares the text either way."
+    },
+    {
+      "field": "header Content-Type",
+      "path": "/quelvo-recording-marker",
+      "migrated": "text/html; charset=utf-8",
+      "reason": "The recorder's marker request is an unknown path, so it gets the 404 page above, with no Content-Type in legacy."
+    },
+    {
+      "field": "body line *",
+      "legacy": "*<input id=\"PostedSelected*",
+      "migrated": "*<input id=\"PostedSelected*",
+      "reason": "Checkbox-list ids (PostedSelectedUsers1 against 0): MvcCheckBoxList numbered them with a counter that ran for the life of the process, so legacy's number depends on what rendered before; quelvo's shim counts per request. Each label still points at its own box, and nothing else uses the ids."
+    },
+    {
+      "field": "body line *",
+      "migrated": "*data-val-regex=\"&quot;Email&quot; is not a valid email address.\"*",
+      "reason": "Bonobo's EmailAttribute derives from RegularExpressionAttribute. ASP.NET Core gives subclasses of the built-in attributes their client-side validation; MVC 5 only gave it to the exact types. The server checks the same pattern either way, so the browser now reports a bad address before it posts."
+    },
+    {
+      "field": "body line *",
+      "migrated": "*data-val-required=\"&quot;Name&quot; contains characters that can&#x27;t be in a file or directory name.\"*",
+      "reason": "Bonobo's FileNameAttribute derives from RequiredAttribute, so, as with EmailAttribute, ASP.NET Core adds its client-side required check. The server rejects an empty name with the same message either way."
     }
   ]
 }
