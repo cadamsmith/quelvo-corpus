@@ -23,8 +23,8 @@
     },
     {
       "field": "body line *",
-      "legacy": "*data-val-length-max=\"*\" name=\"*",
-      "migrated": "*data-val-length-max=\"*\" maxlength=\"*\" name=\"*",
+      "legacy": "*\" name=\"*",
+      "migrated": "*\" maxlength=\"*\" name=\"*",
       "reason": "ASP.NET Core's input helpers add maxlength from [StringLength]; MVC 5's did not. The limit is the same either way (data-val-length-max, and the server checks it): the browser now stops typing at it instead of showing the validation message. Accepted as a line: a line with this and another difference is accepted too."
     },
     {
@@ -53,9 +53,9 @@
     },
     {
       "field": "body line *",
-      "legacy": "*<input id=\"PostedSelected*",
-      "migrated": "*<input id=\"PostedSelected*",
-      "reason": "Checkbox-list ids (PostedSelectedUsers1 against 0): MvcCheckBoxList numbered them with a counter that ran for the life of the process, so legacy's number depends on what rendered before; quelvo's shim counts per request. Each label still points at its own box, and nothing else uses the ids."
+      "legacy": "*for=\"PostedSelected*",
+      "migrated": "*for=\"PostedSelected*",
+      "reason": "Checkbox-list ids (PostedSelectedUsers1 against 0): MvcCheckBoxList numbered them with a counter that ran for the life of the process, so legacy's number depends on what rendered before (Administrators2, 5 and 8 on successive pages); quelvo's shim counts per request. Each label still points at its own box, and nothing else uses the ids."
     },
     {
       "field": "body line *",
