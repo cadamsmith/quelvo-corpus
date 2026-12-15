@@ -73,11 +73,6 @@
       "legacy": "*<option value=\"*",
       "migrated": "*<option value=\"*",
       "reason": "The default-language list shows CultureInfo.DisplayName. With NLS (quelvo ADR 0239) the migrated app lists the same 605 cultures, but 145 English names differ (\"Arabic (U.A.E.)\" against \"Arabic (United Arab Emirates)\"): .NET Framework took them from its own table, not from Windows. The values saved (ar-AE) are the same."
-    },
-    {
-      "field": "body (more)",
-      "path": "/Settings/Index",
-      "reason": "The rest of the same culture-name differences, past the number replay lists one by one. In the run that set this up, every listed difference on this page was a culture name or the bundle tags."
     }
   ]
 }
