@@ -66,6 +66,18 @@
       "field": "body line *",
       "migrated": "*data-val-required=\"&quot;Name&quot; contains characters that can&#x27;t be in a file or directory name.\"*",
       "reason": "Bonobo's FileNameAttribute derives from RequiredAttribute, so, as with EmailAttribute, ASP.NET Core adds its client-side required check. The server rejects an empty name with the same message either way."
+    },
+    {
+      "field": "body line *",
+      "path": "/Settings/Index",
+      "legacy": "*<option value=\"*",
+      "migrated": "*<option value=\"*",
+      "reason": "The default-language list shows CultureInfo.DisplayName. With NLS (quelvo ADR 0239) the migrated app lists the same 605 cultures, but 145 English names differ (\"Arabic (U.A.E.)\" against \"Arabic (United Arab Emirates)\"): .NET Framework took them from its own table, not from Windows. The values saved (ar-AE) are the same."
+    },
+    {
+      "field": "body (more)",
+      "path": "/Settings/Index",
+      "reason": "The rest of the same culture-name differences, past the number replay lists one by one. In the run that set this up, every listed difference on this page was a culture name or the bundle tags."
     }
   ]
 }
