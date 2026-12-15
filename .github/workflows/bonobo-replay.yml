@@ -39,12 +39,12 @@ jobs:
           sparse-checkout: |
             Bonobo-Git-Server
             tools
-      # Pinned like the other quelvo checkouts: quelvo main with TempData in session (#70), forms without the tokens MVC 5 did not render and text sniffing (#71).
+      # Pinned like the other quelvo checkouts: quelvo main with TempData in session (#70), forms without the tokens MVC 5 did not render and text sniffing (#71), untyped pages as markup (#73), NLS culture data (#74).
       - name: Check out quelvo for the recorder, migrate and replay commands
         uses: actions/checkout@v4
         with:
           repository: cadamsmith/quelvo
-          ref: 6342da3ad069d43e9de2e3112a59457c386820aa
+          ref: f57e86bad4ba3dc6adaa40fd5127c8ba1b6a1b0d
           path: quelvo
       - uses: actions/setup-dotnet@v6
         with:
