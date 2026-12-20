@@ -41,7 +41,7 @@ jobs:
             tools
       # Pinned like the other quelvo checkouts: quelvo main with TempData in session (#70), forms without the tokens MVC 5 did not render and text sniffing (#71), untyped pages as markup (#73), NLS culture data (#74), clone URLs with a user and line breaks (#75).
       - name: Check out quelvo for the recorder, migrate and replay commands
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: cadamsmith/quelvo
           ref: e9ca0ad3c1ab16787334b1c2c0422aa7bd40efb9
