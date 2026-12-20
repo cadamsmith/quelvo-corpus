@@ -40,18 +40,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: corpus
       # quelvo is public, so no token is needed.
       # Pinned to a commit, like the corpus manifests in quelvo, so a change there cannot break this run unseen.
       - name: Check out quelvo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: cadamsmith/quelvo
           ref: 762d335200e475722e35ec34591eb7839585c609
           path: quelvo
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: quelvo/global.json
       - name: Build the wide-tier check
@@ -99,7 +99,7 @@ jobs:
           echo "All ${#apps[@]} apps passed."
       - name: Upload the results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: wide-tier
           path: ${{ runner.temp }}/wide-tier/*.json
